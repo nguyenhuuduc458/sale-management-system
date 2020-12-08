@@ -1,4 +1,4 @@
-# ToDo list app
+# Sale management
 > Subject: building software according to model classification model
 
 ### Prerequisites
