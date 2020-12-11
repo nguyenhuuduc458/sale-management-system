@@ -51,5 +51,35 @@ namespace Service
 
             return customer == null ? null : customer;
         }
+
+        public bool Register(Customer customer)
+        {
+            if (customer == null) return false;
+            if(isExistEmail(customer.Email))
+            {
+                return false;
+            }
+            //hash password before save info 
+            MD5 md5 = MD5.Create();
+            var hashPassword = GetMd5hash(md5, customer.C_Password);
+            customer.C_Password = hashPassword;
+            customerRepository.complete();
+
+            customerRepository.Add(customer);
+            return true;
+        }
+
+        public bool isExistEmail(string username)
+        {
+            var customers = customerRepository.GetAll();
+            foreach(var item in customers)
+            {
+                if(item.Email.Equals(username))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 }

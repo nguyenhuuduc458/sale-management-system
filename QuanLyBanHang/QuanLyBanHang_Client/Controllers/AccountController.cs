@@ -43,11 +43,25 @@ namespace QuanLyBanHang_Client.Controllers
             }
         }
 
+        [HttpPost]
+        public ActionResult Register(string firstname, string lastname, DateTime birthdate, string gender, string email, string address, string password)
+        {
+            Customer customer = new Customer { FirstName = firstname, LastName = lastname, Birthdate = birthdate, Gender = gender, Email = email, C_Address = address, C_Password = password };
+            bool sucess = _service.Register(customer);
+            if(sucess)
+            {
+                return Json(new { message = "Đăng kí tài khoản thành công", success = true});
+            } else
+            {
+                return Json(new { message = "Email đã tồn tại", success = false });
+            }
+        }
+
         public ActionResult Logout()
         {
             Session.Clear();
             Session.Abandon();
-            return RedirectToAction("Index", "Account");
+            return RedirectToAction("Index", "Home");
         }
     }
 }
