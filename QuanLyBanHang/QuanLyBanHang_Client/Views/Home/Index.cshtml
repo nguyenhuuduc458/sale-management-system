@@ -262,6 +262,16 @@
             $(this).addClass('active');
             var categoryId = $(this).attr("value");
             loadCategory(categoryId)
+            reloadScript()
         });
+
+        //reload script 
+        var reloadScript = function () {
+            $("#slickjs").remove();
+            $.getScript("/Content/js/slick.min.js", function () {
+                $('script:last').attr('id', 'slickjs');
+                console.log("load script successfully")
+            })
+        }
     })
 </script>
