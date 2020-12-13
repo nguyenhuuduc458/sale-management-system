@@ -77,29 +77,32 @@
                             <div class="products-slick" data-nav="#slick-nav-1">
                                 @foreach (var item in Model)
                                 {
-                                    var imgUrl = "/Content/img/" + @item.C_Image;
-                                    <div class="product">
-                                        <input type="hidden" id="@item.Id" />
-                                        <div class="product-img">
-                                            <img src=@Url.Content(@imgUrl) alt="">
-                                            <div class="product-label">
-                                                <span class="new">NEW</span>
+                                    if (item.Stock > 0)
+                                    {
+                                        var imgUrl = "/Content/img/" + @item.C_Image;
+                                        <div class="product">
+                                            <input type="hidden" id="@item.Id" />
+                                            <div class="product-img">
+                                                <img src=@Url.Content(@imgUrl) alt="">
+                                                <div class="product-label">
+                                                    <span class="new">NEW</span>
+                                                </div>
+                                            </div>
+                                            <div class="product-body">
+                                                <p class="product-category">Category</p>
+                                                <h3 class="product-name"><a href="#">@item.ProductName</a></h3>
+                                                <h4 class="product-price">@item.Price</h4>
+                                                <div class="product-btns">
+                                                    <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
+                                                    <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>
+                                                    <button class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp">quick view</span></button>
+                                                </div>
+                                            </div>
+                                            <div class="add-to-cart">
+                                                <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
                                             </div>
                                         </div>
-                                        <div class="product-body">
-                                            <p class="product-category">Category</p>
-                                            <h3 class="product-name"><a href="#">@item.ProductName</a></h3>
-                                            <h4 class="product-price">@item.Price</h4>
-                                            <div class="product-btns">
-                                                <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
-                                                <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>
-                                                <button class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp">quick view</span></button>
-                                            </div>
-                                        </div>
-                                        <div class="add-to-cart">
-                                            <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                                        </div>
-                                    </div>
+                                    }
                                 }
                             </div>
                             <div id="slick-nav-1" class="products-slick-nav"></div>
@@ -185,29 +188,33 @@
                             <div class="products-slick" data-nav="#slick-nav-2">
                                 @foreach (var item in Model)
                                 {
-                                    var imgUrl = "/Content/img/" + @item.C_Image;
-                                    <div class="product">
-                                        <input type="hidden" id="@item.Id" />
-                                        <div class="product-img">
-                                            <img src=@Url.Content(@imgUrl) alt="">
-                                            <div class="product-label">
-                                                <span class="new">NEW</span>
+                                    if (item.Stock > 0)
+                                    {
+                                        var imgUrl = "/Content/img/" + @item.C_Image;
+                                        <div class="product">
+                                            <input type="hidden" id="@item.Id" />
+                                            <div class="product-img">
+                                                <img src=@Url.Content(@imgUrl) alt="">
+                                                <div class="product-label">
+                                                    <span class="new">NEW</span>
+                                                </div>
+                                            </div>
+                                            <div class="product-body">
+                                                <p class="product-category">Category</p>
+                                                <h3 class="product-name"><a href="#">@item.ProductName</a></h3>
+                                                <h4 class="product-price">@item.Price</h4>
+                                                <div class="product-btns">
+                                                    <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
+                                                    <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>
+                                                    <button class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp">quick view</span></button>
+                                                </div>
+                                            </div>
+                                            <div class="add-to-cart">
+                                                <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
                                             </div>
                                         </div>
-                                        <div class="product-body">
-                                            <p class="product-category">Category</p>
-                                            <h3 class="product-name"><a href="#">@item.ProductName</a></h3>
-                                            <h4 class="product-price">@item.Price</h4>
-                                            <div class="product-btns">
-                                                <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
-                                                <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>
-                                                <button class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp">quick view</span></button>
-                                            </div>
-                                        </div>
-                                        <div class="add-to-cart">
-                                            <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                                        </div>
-                                    </div>
+                                    }
+
                                 }
                             </div>
                             <div id="slick-nav-2" class="products-slick-nav"></div>
@@ -224,9 +231,9 @@
 </div>
 <!-- /SECTION -->
 
-
-<script>
+<script type="text/javascript">
     $(document).ready(function () {
+
         //filter product
         $("#btnFilter").on('click', function () {
             var searchString = $("#txtSearchString").val();
@@ -241,13 +248,20 @@
         var loadCategory = function (categoryId) {
             $.ajax({
                 type: "Post",
-                url: "/Product/GetAllProduct",
-                data: { searchString: searchString },
+                url: "/Home/LoadCategoryById",
+                data: { categoryId: categoryId },
                 success: function (response) {
                     $("#divDisplayProduct").html(response);
                 }
             })
         }
-        loadCatgory(null)
+
+        //click event in nav-list
+        $('.nav-list').on('click', 'li', function () {
+            $('.nav-list li.active').removeClass('active');
+            $(this).addClass('active');
+            var categoryId = $(this).attr("value");
+            loadCategory(categoryId)
+        });
     })
 </script>

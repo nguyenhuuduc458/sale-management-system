@@ -26,8 +26,16 @@ namespace QuanLyBanHang_Client.Controllers
         [HttpPost]
         public ActionResult LoadCategoryById(int categoryId)
         {
-            IEnumerable<Product> products = _service.getProductByCategoryId(categoryId);
-            return PartialView("_Product", products);
+            if(categoryId != 5)
+            {
+                IEnumerable<Product> products = _service.getProductByCategoryId(categoryId);
+                return PartialView("_Product", products);
+            } else
+            {
+                IEnumerable<Combo> combos = _service.getAllCombo();
+                return PartialView("_Combo", combos);
+            }
+           
         }
     }
 }

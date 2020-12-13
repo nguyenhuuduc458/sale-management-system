@@ -12,9 +12,11 @@ namespace Service
     public class ProductService
     {
         private ProductRepository productRepository;
+        private ComboRepository comboRepository;
         public ProductService()
         {
             productRepository = new ProductRepository();
+            comboRepository = new ComboRepository();
         }
 
         /*HANDLE IN CLIENT*/
@@ -30,15 +32,22 @@ namespace Service
 
         public IEnumerable<Product> getProductByCategoryId(int productTypeId)
         {
-            if(productTypeId == 0)
+            if (productTypeId == 0)
             {
                 return productRepository.GetAll().ToList();
-            } else
+            }
+            else  // get product
             {
                 Expression<Func<Product, bool>> predicate = p => p.ProductTypeId == productTypeId;
                 return productRepository.Find(predicate).ToList();
             }
         }
+
+        public IEnumerable<Combo> getAllCombo()
+        {
+            return comboRepository.GetAll().ToList();
+        }
+
         /*HANDLE IN SERVER*/
 
     }
