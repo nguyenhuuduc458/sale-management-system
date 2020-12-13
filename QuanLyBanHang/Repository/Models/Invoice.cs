@@ -22,13 +22,12 @@ namespace Repository.Models
         }
     
         public int Id { get; set; }
-        public int EmployeeId { get; set; }
         public int CustomerId { get; set; }
+        public string C_Address { get; set; }
         public System.DateTime C_Date { get; set; }
         public double Total { get; set; }
     
         public virtual Customer Customer { get; set; }
-        public virtual Employee Employee { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<InvoiceDetail_Combo> InvoiceDetail_Combo { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

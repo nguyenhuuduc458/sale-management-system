@@ -52,8 +52,8 @@
                                 <option value="1">Category 01</option>
                                 <option value="1">Category 02</option>
                             </select>
-                            <input class="input" placeholder="Search here">
-                            <button class="search-btn">Search</button>
+                            <input class="input" id="txtSearchString" placeholder="Search here">
+                            <button id="btnFilter" class="search-btn">Search</button>
                         </form>
                     </div>
                 </div>
@@ -138,14 +138,12 @@
         <!-- responsive-nav -->
         <div id="responsive-nav">
             <!-- NAV -->
-            <ul class="main-nav nav navbar-nav">
-                <li class="active"><a href="#">Home</a></li>
-                <li><a href="#">Hot Deals</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Laptops</a></li>
-                <li><a href="#">Smartphones</a></li>
-                <li><a href="#">Cameras</a></li>
-                <li><a href="#">Accessories</a></li>
+            <ul class="main-nav nav navbar-nav nav-list">
+                <li  value ="0"class="active"><a href="#">Home</a></li>
+                <li value ="1"><a href="#">Laptops</a></li>
+                <li value ="2"><a href="#">Máy bộ</a></li>
+                <li value ="3"><a href="#">Link kiện</a></li>
+                <li value ="4"><a href="#">Phụ kiện</a></li>
             </ul>
             <!-- /NAV -->
         </div>
@@ -163,5 +161,24 @@
     //drop down menu
     $(document).ready(function () {
         $(".dropdown-toggle").dropdown();
+
+        var loadProduct = function (searchString) {
+            $.ajax({
+                type: "Post",
+                url: "/Product/getProductByCategoryId",
+                data: { searchString: searchString },
+                success: function (response) {
+                    $("#divDisplayProduct").html(resposne);
+                }
+            })
+        }
+
+        //click event in nav-list
+        $('.nav-list').on('click', 'li', function () {
+            $('.nav-list li.active').removeClass('active');
+            $(this).addClass('active');
+            var categoryId = $(this).attr("value");
+            loadProduct(categoryId)
+        });
     });
 </script>
