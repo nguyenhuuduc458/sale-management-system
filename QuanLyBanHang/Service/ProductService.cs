@@ -16,7 +16,7 @@ namespace Service
         {
             productRepository = new ProductRepository();
         }
-
+        #region CLIENT
         /*HANDLE IN CLIENT*/
         public IEnumerable<Product> getAllProduct(string searchString)
         {
@@ -39,7 +39,23 @@ namespace Service
                 return productRepository.Find(predicate).ToList();
             }
         }
-        /*HANDLE IN SERVER*/
+        #endregion
+        #region ADMIN
+        /*HANDLE IN ADMIN*/
+        public void Remove(Product product)
+        {
+            productRepository.Remove(product);
+        }
 
+        public void Update(Product product)
+        {
+            productRepository.Update(product);
+        }
+
+        public void Add(Product product)
+        {
+            productRepository.Add(product);
+        }
+        #endregion
     }
 }
