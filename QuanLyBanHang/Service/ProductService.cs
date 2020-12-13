@@ -17,7 +17,7 @@ namespace Service
             productRepository = new ProductRepository();
         }
 
-        /*HANDEL IN CLIENT*/
+        /*HANDLE IN CLIENT*/
         public IEnumerable<Product> getAllProduct(string searchString)
         {
             Expression<Func<Product, bool>> predicate = p => true;
@@ -39,7 +39,7 @@ namespace Service
                 return productRepository.Find(predicate).ToList();
             }
         }
-        /*HANDEL IN SERVER*/
+        /*HANDLE IN SERVER*/
 
     }
 }
