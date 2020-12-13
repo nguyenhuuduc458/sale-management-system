@@ -18,8 +18,7 @@ namespace Service
             productRepository = new ProductRepository();
             comboRepository = new ComboRepository();
         }
-
-        /*HANDLE IN CLIENT*/
+        #region CLIENT
         public IEnumerable<Product> getAllProduct(string searchString)
         {
             Expression<Func<Product, bool>> predicate = p => true;
@@ -48,7 +47,22 @@ namespace Service
             return comboRepository.GetAll().ToList();
         }
 
-        /*HANDLE IN SERVER*/
+        #endregion
+        #region ADMIN
+        public void Remove(Product product)
+        {
+            productRepository.Remove(product);
+        }
 
+        public void Update(Product product)
+        {
+            productRepository.Update(product);
+        }
+
+        public void Add(Product product)
+        {
+            productRepository.Add(product);
+        }
+        #endregion
     }
 }
