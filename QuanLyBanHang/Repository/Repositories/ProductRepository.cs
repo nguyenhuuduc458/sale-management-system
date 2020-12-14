@@ -15,5 +15,9 @@ namespace Repository.Repositories
         {
             get { return Context as SaleManagementEntities; }
         }
+        
+        #region CLIENT
+
+        #endregion
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Repository.Models;
 using Repository.Repositories;
+using Repository.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +23,7 @@ namespace Service
         public IEnumerable<Product> getAllProduct(string searchString)
         {
             Expression<Func<Product, bool>> predicate = p => true;
-            if(searchString != null)
+            if (searchString != null)
             {
                 predicate = p => p.ProductName.ToLower().Contains(searchString.ToLower());
             }
@@ -46,6 +47,42 @@ namespace Service
         {
             return comboRepository.GetAll().ToList();
         }
+
+        public Product getProductById(int? id)
+        {
+            if (id == null)
+                return null;
+            return productRepository.GetById(id.GetValueOrDefault());
+        }
+
+        public Combo getComboById(int? id)
+        {
+            if (id == null)
+                return null;
+            return comboRepository.GetById(id.GetValueOrDefault());
+        }
+
+        public bool checkQuantityProductOfCombo(Combo combo, int quantity) // quantity: số lượng combo
+        {
+            if (combo == null) return false;
+            IEnumerable<ComparativeModel> productOfCombo = comboRepository.getProductOfCombo(combo.Id, quantity);
+            if (productOfCombo.Count() <= 0)
+            {
+                return false;
+            }
+            else
+            {
+                for (int i = 0; i < productOfCombo.Count(); i++)
+                {
+                    if(productOfCombo.ElementAt(i).Quantity > productOfCombo.ElementAt(i).Stock)
+                    {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+
 
         #endregion
         #region ADMIN

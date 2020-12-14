@@ -173,9 +173,15 @@ VALUES ( N'Combo bàn phím và chuột Logitech K120', 'combo_ban_phim_va_chuot
 --TABLE Combo_Product
 SELECT * FROM dbo.Combo
 SELECT * FROM dbo.Product
+SELECT * FROM ProductType
 
 INSERT INTO dbo.Combo_Product ( ComboId, ProductId, Quantity, UnitPrice, Amount )
 VALUES (1, 16, 1, 160000, 160000 ),
 	   (1, 17, 1, 80000, 80000 ),
 	   (2, 18, 1, 1590000, 1590000 ),
 	   (2, 19, 1, 890000, 890000 )
+
+SELECT * FROM Combo
+select * from combo_product
+
+

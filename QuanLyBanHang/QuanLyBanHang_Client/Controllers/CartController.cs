@@ -1,61 +1,224 @@
-﻿//using System;
-//using System.Collections.Generic;
-//using System.Linq;
-//using System.Web;
-//using System.Web.Mvc;
+﻿using Repository.Models;
+using Repository.ViewModels;
+using Service;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
 
-//namespace QuanLyBanHang.Controllers
-//{
-//    public class CartController : Controller
-//    {
-//        public ActionResult Index()
-//        {
-//            return View();
-//        }
+namespace QuanLyBanHang.Controllers
+{
+    public class CartController : Controller
+    {
+        private ProductService _service;
+        public CartController()
+        {
+            _service = new ProductService();
+        }
+        public ActionResult Index()
+        {
+            return View();
+        }
 
-//        public ActionResult Buy(string id)
-//        {
-//            if (Session["cart"] == null)
-//            {
-//                List<Item> cart = new List<Item>();
-//                cart.Add(new Item { Product = productModel.find(id), Quantity = 1 });
-//                Session["cart"] = cart;
-//            }
-//            else
-//            {
-//                List<Item> cart = (List<Item>)Session["cart"];
-//                int index = isExist(id);
-//                if (index != -1)
-//                {
-//                    cart[index].Quantity++;
-//                }
-//                else
-//                {
-//                    cart.Add(new Item { Product = productModel.find(id), Quantity = 1 });
-//                }
-//                Session["cart"] = cart;
-//            }
-//            return RedirectToAction("Index");
-//        }
+        [HttpPost]
+        public ActionResult Buy(int id, int quantity, bool isCombo)
+        {
+            string message = null;
+            bool success = false;
+            if (Session["cart"] == null)
+            {
+                List<Item> cart = new List<Item>();
+                Item item = null;
+                if(!isCombo)
+                {
+                    //find product in db
+                    Product product = _service.getProductById(id);
+                    if(product == null)
+                    {
+                        return Json(new { message = "Không tồn tại sản phẩm", success = false, JsonRequestBehavior.AllowGet });
+                    } else
+                    {
+                        //check stock of product 
+                        if (quantity > product.Stock)
+                        {
+                            return Json(new { message = "Số lượng sản phẩm tồn kho hiện không đủ để thực hiện giao dịch", success = false, JsonRequestBehavior.AllowGet });
+                        }
 
-//        public ActionResult Remove(string id)
-//        {
-//            List<Item> cart = (List<Item>)Session["cart"];
-//            int index = isExist(id);
-//            cart.RemoveAt(index);
-//            Session["cart"] = cart;
-//            return RedirectToAction("Index");
-//        }
+                        // create item before add in list cart
+                        item = new Item
+                        {
+                            Product = product,
+                            Quantity = quantity,
+                            isCombo = false
+                           
+                        };
+                    }
+                } else
+                {
 
-//        private bool isExist(string id)
-//        {
-//            List<Item> carts = (List<Item>)Session["cart"];
-//            for (int i = 0; i < carts.Count; i++)
-//            {
-//                if (carts[i].Product.Id.Equals(id))
-//                    return return
-//            }
-//            return false;
-//        }
-//    }
-//}
+                    // find combo in db
+                    Combo combo = _service.getComboById(id);
+
+                    if(combo == null)
+                    {
+                        return Json(new { message = "Không tồn tại sản phẩm trong csdl", success = false, JsonRequestBehavior.AllowGet });
+                    } else
+                    {
+                        // check quantity of combo validate
+                        if(!_service.checkQuantityProductOfCombo(combo, quantity))
+                        {
+                            return Json(new { message = "Số lượng sản phẩm không đủ để đặt combo", success = false, JsonRequestBehavior.AllowGet });
+                        }
+
+                        //create new item to add in list cart
+                        item = new Item
+                        {
+                            Combo = combo,
+                            Quantity = quantity,
+                            isCombo = true
+                        };
+                    }
+                }
+                cart.Add(item);
+                Session["cart"] = cart;
+                return Json(new { message = "Thêm sản phẩm thành công", success = true, JsonRequestBehavior.AllowGet });
+            }
+            else
+            {
+                List<Item> cart = (List<Item>)Session["cart"];
+                int index = isExist(id, isCombo);
+                if (index != -1)
+                {
+                    cart[index].Quantity = cart[index].Quantity + quantity;
+                    int quantityItem = cart[index].Quantity;
+                    if(isCombo)
+                    {
+                        // check quantity of combo validate
+                        if (!_service.checkQuantityProductOfCombo(cart[index].Combo, quantityItem))
+                        {
+                            cart[index].Quantity = cart[index].Quantity - quantity;
+                            return Json(new { message = "Số lượng sản phẩm không đủ để đặt combo", success = false, JsonRequestBehavior.AllowGet });
+                        }
+                        
+                    } else
+                    {
+                        // check quantity of product validate
+                        if (cart[index].Product.Stock < quantityItem)
+                        {
+                            cart[index].Quantity = cart[index].Quantity - quantity;
+                            return Json(new { message = "Số lượng sản phẩm tồn kho hiện không đủ để thực hiện giao dịch", success = false, JsonRequestBehavior.AllowGet });
+                        }
+                    }
+                }
+                else
+                {
+                    if(isCombo)
+                    {
+                        Combo combo = _service.getComboById(id);
+                        if(combo == null)
+                        {
+                            return Json(new { message = "Combo không tồn tại", success = false, JsonRequestBehavior.AllowGet });
+                        } else
+                        {
+                            if (!_service.checkQuantityProductOfCombo(combo, quantity))
+                            {
+                                return Json(new { message = "Số lượng sản phẩm không đủ để đặt combo", success = false, JsonRequestBehavior.AllowGet });
+                            }
+                            else
+                            {
+                                cart.Add(new Item
+                                {
+                                    Combo = combo,
+                                    Quantity = quantity,
+                                    isCombo = true
+                                });
+                            }
+                        }
+                       
+                    }  else
+                    {
+                        Product product = _service.getProductById(id);
+                        if(product == null)
+                        {
+                            return Json(new { message = "Không tồn tại sản phẩm", success = false, JsonRequestBehavior.AllowGet });
+                        } else
+                        {
+                            if (product.Stock < quantity)
+                            {
+                                return Json(new { message = "Số lượng sản phẩm không đủ", success = false, JsonRequestBehavior.AllowGet });
+                            }
+                            else
+                            {
+                                cart.Add(new Item
+                                {
+                                    Product = product,
+                                    Quantity = quantity,
+                                    isCombo = false
+                                });
+                            }
+                        }
+                       
+                    }
+                   
+                }
+                Session["cart"] = cart;
+            }
+            return RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        public ActionResult Remove(int id, bool isCombo)
+        {
+            List<Item> cart = (List<Item>)Session["cart"];
+            int index = isExist(id, isCombo);
+            if(index != -1)
+            {
+                cart.RemoveAt(index);
+                if(cart.Count <= 0)
+                {
+                    Session["cart"] = null;
+                } else
+                {
+                    Session["cart"] = cart;
+                }
+                return Json(new { message = "Xóa sản phẩm thành công", success = true });
+            }
+            return Json(new { message = "Xóa sản phẩm thất bại", success = false });
+        }
+
+        private int isExist(int id, bool isCombo)
+        {
+            List<Item> carts = (List<Item>)Session["cart"];
+            for (int i = 0; i < carts.Count; i++)
+            {
+                if(isCombo)
+                {
+                    if(carts[i].Combo == null)
+                    {
+                        return -1;
+                    } else
+                    {
+                        if (carts[i].Combo.Id == id)
+                        {
+                            return i;
+                        }
+                    }
+                } else
+                {
+                    if(carts[i].Product == null)
+                    {
+                        return -1;
+                    } else
+                    {
+                        if (carts[i].Product.Id == id)
+                            return i;
+                    }
+                }
+            }
+            return -1;
+        }
+
+
+    }
+}
