@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Service;
+using Repository.Models;
 
 namespace QuanLyBanHang_Admin.UserControls
 {
@@ -14,16 +16,25 @@ namespace QuanLyBanHang_Admin.UserControls
     {
         #region CUSTOM VARIABLES
         private OpenFileDialog openFileDialog = new OpenFileDialog();
+        private ProductService productService = new ProductService();
+        private ProductTypeService productTypeService = new ProductTypeService();
         #endregion
 
         public ProductUserControl()
         {
             InitializeComponent();
         }
+        private void loadData()
+        {
+            bdsProduct.DataSource = productService.getAllProduct(null);
+            bdsProductType.DataSource = productTypeService.getAllProductType(null);
+            cbProductType.DataSource = bdsProductType;
+        }
 
         private void ProductUserControl_Load(object sender, EventArgs e)
         {
             tabControl.SelectedTab = productTab;
+            loadData();
         }
 
         #region PRODUCT
@@ -49,7 +60,8 @@ namespace QuanLyBanHang_Admin.UserControls
                     if (openFileDialog.CheckFileExists)
                     {
                         string path = System.IO.Path.GetFullPath(openFileDialog.FileName);
-                        txtProductImage.Text = path;
+                        string filename = System.IO.Path.GetFileName(openFileDialog.FileName);
+                        txtProductImage.Text = filename;
                     }
                 }
             }
@@ -59,10 +71,138 @@ namespace QuanLyBanHang_Admin.UserControls
                 MessageBox.Show(ex.Message);
             }
         }
+        private void txtSearchProduct_TextChanged(object sender, EventArgs e)
+        {
+            bdsProduct.DataSource = productService.getAllProduct(txtSearchProduct.Text);
+        }
+        private void SetEmpty()
+        {
+            txtProductId.Text = "";
+            txtProductName.Text = "";
+            txtProductDescription.Text = "";
+            txtProductImage.Text = "";
+            txtProductPrice.Text = "";
+            txtProductStock.Text = "";
+        }
 
+        private void dtgProductList_CurrentCellChanged(object sender, EventArgs e)
+        {
+            Product product = bdsProduct.Current as Product;
+            if (product != null)
+            {
+                txtProductId.Text = product.Id.ToString();
+                cbProductType.SelectedValue = product.ProductTypeId;
+                txtProductName.Text = product.ProductName;
+                txtProductDescription.Text = product.C_Description;
+                txtProductImage.Text = product.C_Image;
+                txtProductPrice.Text = product.Price.ToString();
+                txtProductStock.Text = product.Stock.ToString();
+            }
+            else
+            {
+                SetEmpty();
+            }
+        }
+        bool isValid()
+        {
+            return true;
+        }
+        private void btnInsertProduct_Click(object sender, EventArgs e)
+        {
+            Product product = new Product();
+            if (isValid()) //check input is valid
+            {
+                MessageBox.Show(cbProductType.SelectedValue.ToString());
+                product.ProductTypeId = Int32.Parse(cbProductType.SelectedValue.ToString());
+                product.ProductName = txtProductName.Text;
+                product.C_Description = txtProductDescription.Text;
+                product.C_Image = txtProductImage.Text;
+                product.Price = Double.Parse(txtProductPrice.Text);
+                product.Stock = Int32.Parse(txtProductStock.Text);
+                productService.Add(product);
+                MessageBox.Show("Thêm sản phẩm thành công.");
+                loadData();
+            }
+            else
+            {
+                MessageBox.Show("Giá trị chưa hợp lệ.");
+            }
+        }
+
+        private void btnUpdateProduct_Click(object sender, EventArgs e)
+        {
+            Product product = bdsProduct.Current as Product;
+            if (product != null)
+            {
+                product.ProductTypeId = Int32.Parse(cbProductType.SelectedValue.ToString());
+                product.ProductName = txtProductName.Text;
+                product.C_Description = txtProductDescription.Text;
+                product.C_Image = txtProductImage.Text;
+                product.Price = Double.Parse(txtProductPrice.Text);
+                product.Stock = Int32.Parse(txtProductStock.Text);
+                productService.Update(product);
+                MessageBox.Show("Sửa đổi sản phẩm thành công.");
+                loadData();
+            }
+            else
+            {
+                MessageBox.Show("Bạn chưa chọn cột sản phẩm.");
+            }
+        }
         #endregion
 
         #region PRODUCT TYPE
+        private void txtSearchProductType_TextChanged(object sender, EventArgs e)
+        {
+            bdsProductType.DataSource = productTypeService.getAllProductType(txtSearchProductType.Text);
+        }
+
+        private void dtgProductTypeList_CurrentCellChanged(object sender, EventArgs e)
+        {
+            ProductType productType = bdsProductType.Current as ProductType;
+            if (productType != null)
+            {
+                txtProductTypeId.Text = productType.Id.ToString();
+                txtProductTypeName.Text = productType.ProductTypeName;
+            }
+            else
+            {
+                txtProductTypeId.Text = "";
+                txtProductTypeName.Text = "";
+            }
+        }
+
+        private void btnInsertProductType_Click(object sender, EventArgs e)
+        {
+            ProductType productType = new ProductType();
+            if (!txtProductTypeName.Equals("") && txtProductTypeName != null)
+            {
+                productType.ProductTypeName = txtProductTypeName.Text;
+                productTypeService.Add(productType);
+                MessageBox.Show("Thêm loại sản phẩm thành công.");
+                loadData();
+            }
+            else
+            {
+                MessageBox.Show("Bạn chưa nhập tên loại sản phẩm.");
+            }
+        }
+
+        private void btnUpdateProductType_Click(object sender, EventArgs e)
+        {
+            ProductType productType = bdsProductType.Current as ProductType;
+            if (productType != null)
+            {
+                productType.ProductTypeName = txtProductTypeName.Text;
+                productTypeService.Update(productType);
+                MessageBox.Show("Sửa đổi loại sản phẩm thành công.");
+                loadData();
+            }
+            else
+            {
+                MessageBox.Show("Bạn chưa chọn cột loại sản phẩm.");
+            }
+        }
         #endregion
     }
 }
