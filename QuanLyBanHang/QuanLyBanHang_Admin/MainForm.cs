@@ -30,17 +30,16 @@ namespace QuanLyBanHang_Admin
 
         private void btnCombo_Click(object sender, EventArgs e)
         {
-
         }
 
         private void btnInvoice_Click(object sender, EventArgs e)
         {
-
+            loadUserControl(contentPanel, new InvoiceUserControl());
         }
 
         private void btnStatistic_Click(object sender, EventArgs e)
         {
-
+            loadUserControl(contentPanel, new StockStatisticUserControl());
         }
 
         // load user control into panel

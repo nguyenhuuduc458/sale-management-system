@@ -67,11 +67,23 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UserControls\InvoiceUserControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\InvoiceUserControl.Designer.cs">
+      <DependentUpon>InvoiceUserControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\ProductUserControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="UserControls\ProductUserControl.Designer.cs">
       <DependentUpon>ProductUserControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\StockStatisticUserControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\StockStatisticUserControl.Designer.cs">
+      <DependentUpon>StockStatisticUserControl.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -85,9 +97,18 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="UserControls\InvoiceUserControl.resx">
+      <DependentUpon>InvoiceUserControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UserControls\ProductUserControl.resx">
       <DependentUpon>ProductUserControl.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\StockStatisticUserControl.resx">
+      <DependentUpon>StockStatisticUserControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Properties\DataSources\Repository.Models.Invoice.datasource" />
+    <None Include="Properties\DataSources\Repository.Models.InvoiceDetail_Combo.datasource" />
+    <None Include="Properties\DataSources\Repository.Models.InvoiceDetail_Product.datasource" />
     <None Include="Properties\DataSources\Repository.Models.Product.datasource" />
     <None Include="Properties\DataSources\Repository.Models.ProductType.datasource" />
     <None Include="Properties\Settings.settings">
