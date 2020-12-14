@@ -22,7 +22,7 @@ namespace Service
         public IEnumerable<Product> getAllProduct(string searchString)
         {
             Expression<Func<Product, bool>> predicate = p => true;
-            if(searchString != null)
+            if(searchString != null && !searchString.Equals(""))
             {
                 predicate = p => p.ProductName.ToLower().Contains(searchString.ToLower());
             }
