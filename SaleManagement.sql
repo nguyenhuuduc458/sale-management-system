@@ -5,6 +5,7 @@ DROP DATABASE SaleManagement
 
 --Create database
 CREATE DATABASE SaleManagement
+GO
 USE SaleManagement
 
 --Create tables
@@ -92,6 +93,7 @@ CREATE TABLE Invoice
 	CustomerId INT NOT NULL,
 	C_Address NVARCHAR(255) NOT NULL, 
 	_Date DATETIME NOT NULL,
+	_Status NVARCHAR(50) NOT NULL, 
 	Total FLOAT NOT NULL,	--Tổng tiền
 	CONSTRAINT PK_InvoiceId PRIMARY KEY (Id),
 	CONSTRAINT FK_Invoice_Customer FOREIGN KEY (CustomerId) REFERENCES dbo.Customer(Id), 	 
@@ -179,3 +181,52 @@ VALUES (1, 16, 1, 160000, 160000 ),
 	   (1, 17, 1, 80000, 80000 ),
 	   (2, 18, 1, 1590000, 1590000 ),
 	   (2, 19, 1, 890000, 890000 )
+
+--TABLE StockLog
+CREATE FUNCTION FN_GenerateRandomDate(@RAND FLOAT)
+RETURNS DATETIME
+AS
+BEGIN
+	DECLARE @FromDate DATETIME, @ToDate DATETIME
+
+	SET @FromDate = '2020-11-30 08:30:00'
+	SET @ToDate = '2020-12-13 17:30:00'
+
+	DECLARE @Seconds INT = DATEDIFF(SECOND, @FromDate, @ToDate)
+	DECLARE @Random INT = ROUND(((@Seconds - 1) * @RAND), 0)
+	DECLARE @RandomDate DATETIME = DATEADD(SECOND, @Random, @FromDate)
+	
+	RETURN @RandomDate
+END
+
+CREATE PROC PROC_InitStockLog
+AS
+BEGIN
+	DECLARE @ProductRows INT
+	
+	SET @ProductRows = ( SELECT COUNT(*) FROM dbo.Product )
+
+	DECLARE @Iteration INT = 1
+	DECLARE @RandomDate DATETIME
+
+	WHILE @Iteration <= @ProductRows
+	BEGIN
+		SET @RandomDate = ( SELECT dbo.FN_GenerateRandomDate(RAND()) )
+
+		INSERT INTO dbo.StockLog( ProductId, Stock, [_TimeStamp] )
+		SELECT p.Id, p.Stock, @RandomDate
+		FROM dbo.Product AS p
+		WHERE p.Id = @Iteration
+
+		SET @Iteration = @Iteration + 1
+	END
+END
+
+EXECUTE PROC_InitStockLog
+
+SELECT * FROM dbo.StockLog
+ORDER BY [_TimeStamp]
+
+UPDATE dbo.StockLog
+SET Stock = 10
+WHERE Stock = 0

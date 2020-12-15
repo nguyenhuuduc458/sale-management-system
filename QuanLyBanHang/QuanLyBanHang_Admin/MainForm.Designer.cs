@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             this.menuPanel = new System.Windows.Forms.Panel();
+            this.lblMenu = new System.Windows.Forms.Label();
             this.buttonPanel = new System.Windows.Forms.TableLayoutPanel();
             this.btnStatistic = new System.Windows.Forms.Button();
             this.btnInvoice = new System.Windows.Forms.Button();
             this.btnCombo = new System.Windows.Forms.Button();
             this.btnProduct = new System.Windows.Forms.Button();
-            this.lblMenu = new System.Windows.Forms.Label();
             this.contentPanel = new System.Windows.Forms.Panel();
             this.menuPanel.SuspendLayout();
             this.buttonPanel.SuspendLayout();
@@ -44,11 +44,21 @@
             // 
             this.menuPanel.Controls.Add(this.lblMenu);
             this.menuPanel.Controls.Add(this.buttonPanel);
-            this.menuPanel.Dock = System.Windows.Forms.DockStyle.Left;
             this.menuPanel.Location = new System.Drawing.Point(0, 0);
             this.menuPanel.Name = "menuPanel";
-            this.menuPanel.Size = new System.Drawing.Size(292, 753);
+            this.menuPanel.Size = new System.Drawing.Size(292, 900);
             this.menuPanel.TabIndex = 0;
+            // 
+            // lblMenu
+            // 
+            this.lblMenu.AutoSize = true;
+            this.lblMenu.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMenu.Location = new System.Drawing.Point(3, 9);
+            this.lblMenu.Name = "lblMenu";
+            this.lblMenu.Size = new System.Drawing.Size(173, 38);
+            this.lblMenu.TabIndex = 1;
+            this.lblMenu.Text = "DANH MỤC";
+            this.lblMenu.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // buttonPanel
             // 
@@ -58,8 +68,7 @@
             this.buttonPanel.Controls.Add(this.btnInvoice, 0, 2);
             this.buttonPanel.Controls.Add(this.btnCombo, 0, 1);
             this.buttonPanel.Controls.Add(this.btnProduct, 0, 0);
-            this.buttonPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.buttonPanel.Location = new System.Drawing.Point(0, 51);
+            this.buttonPanel.Location = new System.Drawing.Point(0, 67);
             this.buttonPanel.Margin = new System.Windows.Forms.Padding(4);
             this.buttonPanel.Name = "buttonPanel";
             this.buttonPanel.RowCount = 5;
@@ -68,7 +77,7 @@
             this.buttonPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.buttonPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.buttonPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 25F));
-            this.buttonPanel.Size = new System.Drawing.Size(292, 702);
+            this.buttonPanel.Size = new System.Drawing.Size(292, 829);
             this.buttonPanel.TabIndex = 4;
             // 
             // btnStatistic
@@ -119,34 +128,21 @@
             this.btnProduct.UseVisualStyleBackColor = true;
             this.btnProduct.Click += new System.EventHandler(this.btnProduct_Click);
             // 
-            // lblMenu
-            // 
-            this.lblMenu.AutoSize = true;
-            this.lblMenu.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMenu.Location = new System.Drawing.Point(3, 9);
-            this.lblMenu.Name = "lblMenu";
-            this.lblMenu.Size = new System.Drawing.Size(173, 38);
-            this.lblMenu.TabIndex = 1;
-            this.lblMenu.Text = "DANH MỤC";
-            this.lblMenu.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // contentPanel
             // 
-            this.contentPanel.Dock = System.Windows.Forms.DockStyle.Right;
             this.contentPanel.Location = new System.Drawing.Point(296, 0);
             this.contentPanel.Name = "contentPanel";
-            this.contentPanel.Size = new System.Drawing.Size(1150, 753);
+            this.contentPanel.Size = new System.Drawing.Size(1150, 900);
             this.contentPanel.TabIndex = 1;
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1446, 753);
+            this.ClientSize = new System.Drawing.Size(1446, 931);
             this.Controls.Add(this.contentPanel);
             this.Controls.Add(this.menuPanel);
             this.Name = "MainForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quản lý bán hàng";
             this.Load += new System.EventHandler(this.MainForm_Load);
             this.menuPanel.ResumeLayout(false);
