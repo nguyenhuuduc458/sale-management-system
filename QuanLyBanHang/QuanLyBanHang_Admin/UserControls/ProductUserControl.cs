@@ -26,7 +26,7 @@ namespace QuanLyBanHang_Admin.UserControls
         }
         private void loadData()
         {
-            bdsProduct.DataSource = productService.getAllProduct(null);
+            bdsProductModel.DataSource = productService.getAllProductModel(null);
             bdsProductType.DataSource = productTypeService.getAllProductType(null);
             cbProductType.DataSource = bdsProductType;
         }
@@ -73,7 +73,7 @@ namespace QuanLyBanHang_Admin.UserControls
         }
         private void txtSearchProduct_TextChanged(object sender, EventArgs e)
         {
-            bdsProduct.DataSource = productService.getAllProduct(txtSearchProduct.Text);
+            bdsProductModel.DataSource = productService.getAllProductModel(txtSearchProduct.Text);
         }
         private void SetEmpty()
         {
@@ -87,7 +87,7 @@ namespace QuanLyBanHang_Admin.UserControls
 
         private void dtgProductList_CurrentCellChanged(object sender, EventArgs e)
         {
-            Product product = bdsProduct.Current as Product;
+            Product product = bdsProductModel.Current as Product;
             if (product != null)
             {
                 txtProductId.Text = product.Id.ToString();
@@ -112,7 +112,7 @@ namespace QuanLyBanHang_Admin.UserControls
             Product product = new Product();
             if (isValid()) //check input is valid
             {
-                MessageBox.Show(cbProductType.SelectedValue.ToString());
+                //MessageBox.Show(cbProductType.SelectedValue.ToString());
                 product.ProductTypeId = Int32.Parse(cbProductType.SelectedValue.ToString());
                 product.ProductName = txtProductName.Text;
                 product.C_Description = txtProductDescription.Text;
@@ -131,7 +131,7 @@ namespace QuanLyBanHang_Admin.UserControls
 
         private void btnUpdateProduct_Click(object sender, EventArgs e)
         {
-            Product product = bdsProduct.Current as Product;
+            Product product = bdsProductModel.Current as Product;
             if (product != null)
             {
                 product.ProductTypeId = Int32.Parse(cbProductType.SelectedValue.ToString());

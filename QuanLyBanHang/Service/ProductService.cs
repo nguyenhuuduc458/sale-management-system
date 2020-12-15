@@ -28,6 +28,12 @@ namespace Service
             }
             return productRepository.Find(predicate).ToList();
         }
+        public IEnumerable<ProductModel> getAllProductModel(string searchString)
+        {
+            if (searchString!=null && !searchString.Equals(""))
+                return productRepository.getAllProductModel(searchString);
+            return productRepository.getAllProductModel();
+        }
 
         public IEnumerable<Product> getProductByCategoryId(int productTypeId)
         {

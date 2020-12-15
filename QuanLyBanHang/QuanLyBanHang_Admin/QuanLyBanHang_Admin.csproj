@@ -113,6 +113,7 @@
     <None Include="Properties\DataSources\Repository.Models.InvoiceDetail_Combo.datasource" />
     <None Include="Properties\DataSources\Repository.Models.InvoiceDetail_Product.datasource" />
     <None Include="Properties\DataSources\Repository.Models.Product.datasource" />
+    <None Include="Properties\DataSources\Repository.Models.ProductModel.datasource" />
     <None Include="Properties\DataSources\Repository.Models.ProductType.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

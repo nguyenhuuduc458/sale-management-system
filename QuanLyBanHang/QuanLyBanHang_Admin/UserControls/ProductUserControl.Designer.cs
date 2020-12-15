@@ -33,6 +33,14 @@
             this.productTab = new MetroFramework.Controls.MetroTabPage();
             this.productList = new System.Windows.Forms.GroupBox();
             this.dtgProductList = new System.Windows.Forms.DataGridView();
+            this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cImageDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.stockDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.priceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cDescriptionDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bdsProductModel = new System.Windows.Forms.BindingSource(this.components);
             this.txtSearchProduct = new System.Windows.Forms.TextBox();
             this.lblSearchProduct = new System.Windows.Forms.Label();
             this.productInfo = new System.Windows.Forms.GroupBox();
@@ -51,12 +59,15 @@
             this.txtProductName = new System.Windows.Forms.TextBox();
             this.lblProductName = new System.Windows.Forms.Label();
             this.cbProductType = new System.Windows.Forms.ComboBox();
+            this.bdsProductType = new System.Windows.Forms.BindingSource(this.components);
             this.lblProductType = new System.Windows.Forms.Label();
             this.txtProductId = new System.Windows.Forms.TextBox();
             this.lblProductId = new System.Windows.Forms.Label();
             this.productTypeTab = new MetroFramework.Controls.MetroTabPage();
             this.productTypeList = new System.Windows.Forms.GroupBox();
             this.dtgProductTypeList = new System.Windows.Forms.DataGridView();
+            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productTypeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.txtSearchProductType = new System.Windows.Forms.TextBox();
             this.lblSearchProductType = new System.Windows.Forms.Label();
             this.productTypeInfo = new System.Windows.Forms.GroupBox();
@@ -66,28 +77,17 @@
             this.label7 = new System.Windows.Forms.Label();
             this.txtProductTypeId = new System.Windows.Forms.TextBox();
             this.lblProductTypeId = new System.Windows.Forms.Label();
-            this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.productNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.productTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cImageDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.stockDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.priceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cDescriptionDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bdsProduct = new System.Windows.Forms.BindingSource(this.components);
-            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.productTypeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bdsProductType = new System.Windows.Forms.BindingSource(this.components);
             this.tabControl.SuspendLayout();
             this.productTab.SuspendLayout();
             this.productList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgProductList)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsProductModel)).BeginInit();
             this.productInfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsProductType)).BeginInit();
             this.productTypeTab.SuspendLayout();
             this.productTypeList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgProductTypeList)).BeginInit();
             this.productTypeInfo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsProduct)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsProductType)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl
@@ -149,7 +149,7 @@
             this.stockDataGridViewTextBoxColumn,
             this.priceDataGridViewTextBoxColumn,
             this.cDescriptionDataGridViewTextBoxColumn});
-            this.dtgProductList.DataSource = this.bdsProduct;
+            this.dtgProductList.DataSource = this.bdsProductModel;
             this.dtgProductList.Location = new System.Drawing.Point(8, 58);
             this.dtgProductList.Margin = new System.Windows.Forms.Padding(2);
             this.dtgProductList.Name = "dtgProductList";
@@ -159,6 +159,52 @@
             this.dtgProductList.Size = new System.Drawing.Size(839, 223);
             this.dtgProductList.TabIndex = 4;
             this.dtgProductList.CurrentCellChanged += new System.EventHandler(this.dtgProductList_CurrentCellChanged);
+            // 
+            // idDataGridViewTextBoxColumn
+            // 
+            this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn.HeaderText = "Mã sản phẩm";
+            this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
+            // 
+            // productNameDataGridViewTextBoxColumn
+            // 
+            this.productNameDataGridViewTextBoxColumn.DataPropertyName = "ProductName";
+            this.productNameDataGridViewTextBoxColumn.HeaderText = "Tên sản phẩm";
+            this.productNameDataGridViewTextBoxColumn.Name = "productNameDataGridViewTextBoxColumn";
+            // 
+            // productTypeIdDataGridViewTextBoxColumn
+            // 
+            this.productTypeIdDataGridViewTextBoxColumn.DataPropertyName = "ProductTypeName";
+            this.productTypeIdDataGridViewTextBoxColumn.HeaderText = "Loại sản phẩm";
+            this.productTypeIdDataGridViewTextBoxColumn.Name = "productTypeIdDataGridViewTextBoxColumn";
+            // 
+            // cImageDataGridViewTextBoxColumn
+            // 
+            this.cImageDataGridViewTextBoxColumn.DataPropertyName = "C_Image";
+            this.cImageDataGridViewTextBoxColumn.HeaderText = "Tên hình ảnh";
+            this.cImageDataGridViewTextBoxColumn.Name = "cImageDataGridViewTextBoxColumn";
+            // 
+            // stockDataGridViewTextBoxColumn
+            // 
+            this.stockDataGridViewTextBoxColumn.DataPropertyName = "Stock";
+            this.stockDataGridViewTextBoxColumn.HeaderText = "Số lượng tồn";
+            this.stockDataGridViewTextBoxColumn.Name = "stockDataGridViewTextBoxColumn";
+            // 
+            // priceDataGridViewTextBoxColumn
+            // 
+            this.priceDataGridViewTextBoxColumn.DataPropertyName = "Price";
+            this.priceDataGridViewTextBoxColumn.HeaderText = "Giá";
+            this.priceDataGridViewTextBoxColumn.Name = "priceDataGridViewTextBoxColumn";
+            // 
+            // cDescriptionDataGridViewTextBoxColumn
+            // 
+            this.cDescriptionDataGridViewTextBoxColumn.DataPropertyName = "C_Description";
+            this.cDescriptionDataGridViewTextBoxColumn.HeaderText = "Mô tả";
+            this.cDescriptionDataGridViewTextBoxColumn.Name = "cDescriptionDataGridViewTextBoxColumn";
+            // 
+            // bdsProductModel
+            // 
+            this.bdsProductModel.DataSource = typeof(Repository.Models.ProductModel);
             // 
             // txtSearchProduct
             // 
@@ -375,6 +421,10 @@
             this.cbProductType.TabIndex = 1;
             this.cbProductType.ValueMember = "Id";
             // 
+            // bdsProductType
+            // 
+            this.bdsProductType.DataSource = typeof(Repository.Models.ProductType);
+            // 
             // lblProductType
             // 
             this.lblProductType.AutoSize = true;
@@ -458,6 +508,18 @@
             this.dtgProductTypeList.Size = new System.Drawing.Size(527, 393);
             this.dtgProductTypeList.TabIndex = 4;
             this.dtgProductTypeList.CurrentCellChanged += new System.EventHandler(this.dtgProductTypeList_CurrentCellChanged);
+            // 
+            // idDataGridViewTextBoxColumn1
+            // 
+            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn1.HeaderText = "Mã loại sản phẩm";
+            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
+            // 
+            // productTypeNameDataGridViewTextBoxColumn
+            // 
+            this.productTypeNameDataGridViewTextBoxColumn.DataPropertyName = "ProductTypeName";
+            this.productTypeNameDataGridViewTextBoxColumn.HeaderText = "Tên loại sản phẩm";
+            this.productTypeNameDataGridViewTextBoxColumn.Name = "productTypeNameDataGridViewTextBoxColumn";
             // 
             // txtSearchProductType
             // 
@@ -564,68 +626,6 @@
             this.lblProductTypeId.Text = "Mã loại sản phẩm:";
             this.lblProductTypeId.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // idDataGridViewTextBoxColumn
-            // 
-            this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn.HeaderText = "Mã sản phẩm";
-            this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
-            // 
-            // productNameDataGridViewTextBoxColumn
-            // 
-            this.productNameDataGridViewTextBoxColumn.DataPropertyName = "ProductName";
-            this.productNameDataGridViewTextBoxColumn.HeaderText = "Tên sản phẩm";
-            this.productNameDataGridViewTextBoxColumn.Name = "productNameDataGridViewTextBoxColumn";
-            // 
-            // productTypeIdDataGridViewTextBoxColumn
-            // 
-            this.productTypeIdDataGridViewTextBoxColumn.DataPropertyName = "ProductTypeId";
-            this.productTypeIdDataGridViewTextBoxColumn.HeaderText = "Loại sản phẩm";
-            this.productTypeIdDataGridViewTextBoxColumn.Name = "productTypeIdDataGridViewTextBoxColumn";
-            // 
-            // cImageDataGridViewTextBoxColumn
-            // 
-            this.cImageDataGridViewTextBoxColumn.DataPropertyName = "C_Image";
-            this.cImageDataGridViewTextBoxColumn.HeaderText = "Tên hình ảnh";
-            this.cImageDataGridViewTextBoxColumn.Name = "cImageDataGridViewTextBoxColumn";
-            // 
-            // stockDataGridViewTextBoxColumn
-            // 
-            this.stockDataGridViewTextBoxColumn.DataPropertyName = "Stock";
-            this.stockDataGridViewTextBoxColumn.HeaderText = "Số lượng tồn";
-            this.stockDataGridViewTextBoxColumn.Name = "stockDataGridViewTextBoxColumn";
-            // 
-            // priceDataGridViewTextBoxColumn
-            // 
-            this.priceDataGridViewTextBoxColumn.DataPropertyName = "Price";
-            this.priceDataGridViewTextBoxColumn.HeaderText = "Giá";
-            this.priceDataGridViewTextBoxColumn.Name = "priceDataGridViewTextBoxColumn";
-            // 
-            // cDescriptionDataGridViewTextBoxColumn
-            // 
-            this.cDescriptionDataGridViewTextBoxColumn.DataPropertyName = "C_Description";
-            this.cDescriptionDataGridViewTextBoxColumn.HeaderText = "Mô tả";
-            this.cDescriptionDataGridViewTextBoxColumn.Name = "cDescriptionDataGridViewTextBoxColumn";
-            // 
-            // bdsProduct
-            // 
-            this.bdsProduct.DataSource = typeof(Repository.Models.Product);
-            // 
-            // idDataGridViewTextBoxColumn1
-            // 
-            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn1.HeaderText = "Mã loại sản phẩm";
-            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
-            // 
-            // productTypeNameDataGridViewTextBoxColumn
-            // 
-            this.productTypeNameDataGridViewTextBoxColumn.DataPropertyName = "ProductTypeName";
-            this.productTypeNameDataGridViewTextBoxColumn.HeaderText = "Tên loại sản phẩm";
-            this.productTypeNameDataGridViewTextBoxColumn.Name = "productTypeNameDataGridViewTextBoxColumn";
-            // 
-            // bdsProductType
-            // 
-            this.bdsProductType.DataSource = typeof(Repository.Models.ProductType);
-            // 
             // ProductUserControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -640,16 +640,16 @@
             this.productList.ResumeLayout(false);
             this.productList.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgProductList)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsProductModel)).EndInit();
             this.productInfo.ResumeLayout(false);
             this.productInfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsProductType)).EndInit();
             this.productTypeTab.ResumeLayout(false);
             this.productTypeList.ResumeLayout(false);
             this.productTypeList.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgProductTypeList)).EndInit();
             this.productTypeInfo.ResumeLayout(false);
             this.productTypeInfo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsProduct)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsProductType)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -672,14 +672,6 @@
         private System.Windows.Forms.TextBox txtSearchProduct;
         private System.Windows.Forms.Label lblSearchProduct;
         private System.Windows.Forms.DataGridView dtgProductList;
-        private System.Windows.Forms.BindingSource bdsProduct;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn productNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn productTypeIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cImageDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn stockDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn priceDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cDescriptionDataGridViewTextBoxColumn;
         private System.Windows.Forms.Label lblProductImage;
         private System.Windows.Forms.TextBox txtProductStock;
         private System.Windows.Forms.Label lblProductStock;
@@ -704,5 +696,13 @@
         private System.Windows.Forms.BindingSource bdsProductType;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn productTypeNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productTypeIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cImageDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn stockDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn priceDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cDescriptionDataGridViewTextBoxColumn;
+        private System.Windows.Forms.BindingSource bdsProductModel;
     }
 }

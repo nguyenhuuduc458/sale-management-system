@@ -119,6 +119,7 @@ MigrationBackup/
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudio
 ToDoList/obj/Debug/ToDoList.dll
-bin
-obj
-config
+bin/
+obj/
+config/
+Debug/
