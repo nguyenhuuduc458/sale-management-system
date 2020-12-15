@@ -29,68 +29,6 @@
 
 <!-- SECTION -->
 <div class="section" id="divDisplayProduct">
-    <!-- container -->
-    <div class="container">
-        <!-- row -->
-        <div class="row">
-            <!-- section title -->
-            <div class="col-md-12">
-                <div class="section-title">
-                    <h3 class="title">Danh sách sản phẩm</h3>
-                </div>
-            </div>
-            <!-- /section title -->
-            <!-- Products tab & slick -->
-            <div class="col-md-12">
-                <div class="row">
-                    <div class="products-tabs">
-                        <!-- tab -->
-                        <div id="tab1" class="tab-pane fade in active">
-                            <div class="products-slick" data-nav="#slick-nav-1">
-                                @foreach (var item in Model)
-                                {
-                                        var imgUrl = "/Content/img/" + @item.C_Image;
-                                        <div class="product">
-                                            <div class="product-img">
-                                                <img src=@Url.Content(@imgUrl) alt="">
-                                                <div class="product-label">
-                                                    @if (item.Stock == 0)
-                                                    {
-                                                        <span class="p-3 mb-2 bg-secondary text-white">HẾT HÀNG</span>
-                                                    }
-                                                    else
-                                                    {
-                                                        <span class="new">NEW</span>
-                                                    }
-                                                </div>
-                                            </div>
-                                            <div class="product-body">
-                                                <p class="product-category">Danh mục</p>
-                                                <h3 class="product-name">@Html.ActionLink(@item.ProductName, "Detail", "Product", new { id = @item.Id}, null)</h3>
-                                                <h4 class="product-price">@item.Price.ToString("N2")đ</h4>
-                                                <div class="product-btns">
-                                                    <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
-                                                    <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>
-                                                    <button class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp">quick view</span></button>
-                                                </div>
-                                            </div>
-                                            <div class="add-to-cart">
-                                                <button class="add-to-cart-btn btnAddToCart" data-productId="@item.Id.ToString()"><i class="fa fa-shopping-cart"></i>Thêm vào giỏ hàng</button>
-                                            </div>
-                                        </div>
-                                }
-                            </div>
-                            <div id="slick-nav-1" class="products-slick-nav"></div>
-                        </div>
-                        <!-- /tab -->
-                    </div>
-                </div>
-            </div>
-            <!-- Products tab & slick -->
-        </div>
-        <!-- /row -->
-    </div>
-    <!-- /container -->
 </div>
 <!-- /SECTION -->
 
@@ -271,7 +209,7 @@
 
         //active tab by localstorage
         var activeIndex = localStorage.getItem('activeTab');
-        if (isNaN(activeIndex)) {
+        if (Number.isNaN(activeIndex)) {
             console.log('nothing stored');
             $('.nav-list li:nth-child(' + 1 + ')').addClass('active');
         } else {

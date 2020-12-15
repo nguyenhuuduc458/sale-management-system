@@ -24,8 +24,6 @@ namespace QuanLyBanHang.Controllers
         [HttpPost]
         public ActionResult Buy(int id, int quantity, bool isCombo)
         {
-            string message = null;
-            bool success = false;
             if (Session["cart"] == null)
             {
                 List<Item> cart = new List<Item>();
@@ -219,6 +217,11 @@ namespace QuanLyBanHang.Controllers
             return -1;
         }
 
+        //Cart detail information
+        public ActionResult Detail()
+        {
+            return View();
+        }
 
     }
 }

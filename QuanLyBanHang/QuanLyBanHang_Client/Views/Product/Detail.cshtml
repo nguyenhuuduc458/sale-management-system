@@ -59,32 +59,39 @@
                     </div>
                     <div>
                         <h3 class="product-price">@productPrice.ToString("N2")đ</h3>
-                        <span class="product-available">Số lượng tồn: @stock</span>
+                        @if (stock <= 0)
+                        {
+                            <span class="product-available">HẾT HÀNG</span>
+                        }
+                        else
+                        {
+                            <span class="product-available text-success">Còn hàng</span>
+                        }
                     </div>
                     <p style="word-break: break-all">
 
                     </p>
 
                     @*<div class="product-options">
-                        <label>
-                            Size
-                            <select class="input-select">
-                                <option value="0">X</option>
-                            </select>
-                        </label>
-                        <label>
-                            Color
-                            <select class="input-select">
-                                <option value="0">Red</option>
-                            </select>
-                        </label>
-                    </div>*@
+                            <label>
+                                Size
+                                <select class="input-select">
+                                    <option value="0">X</option>
+                                </select>
+                            </label>
+                            <label>
+                                Color
+                                <select class="input-select">
+                                    <option value="0">Red</option>
+                                </select>
+                            </label>
+                        </div>*@
 
                     <div class="add-to-cart">
                         <div class="qty-label">
                             Qty
                             <div class="input-number">
-                                <input type="number" value="1" id="quantity">
+                                <input type="number" value="1" id="quantity" min="1" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" />
                                 <span class="qty-up">+</span>
                                 <span class="qty-down">-</span>
                             </div>
@@ -99,7 +106,7 @@
 
                     <ul class="product-links">
                         <li>Danh mục:</li>
-                        <li><a href="#">@item.ProductType.ProductTypeName</a></li>
+                        <li id="productType" data-productTypeId="@item.ProductTypeId"><a href="#" id="proudctTypeClick">@item.ProductType.ProductTypeName</a></li>
                     </ul>
 
                     <ul class="product-links">
@@ -145,30 +152,51 @@
 <!-- /SECTION -->
 <script>
     $(document).ready(function () {
+        //add to cart
         $(".btnAddToCart").on('click', function () {
             const startTime = performance.now();
             event.preventDefault();
             var productId = $(this).attr('data-productId');
             var quantity = $("#quantity").val();
-            $.ajax({
-                type: "Post",
-                url: "/Cart/Buy",
-                data: { id: productId, quantity: quantity, isCombo: false },
-                success: function (response) {
-                    if (response.success) {
-                        alert(response.message)
-                        const duration = performance.now() - startTime;
-                        console.log(`request add item to cart took ${duration}ms`);
+            if (quantity <= 0) {
+                alert("Số lượng sản phẩm không hợp lệ")
+            } else {
+                $.ajax({
+                    type: "Post",
+                    url: "/Cart/Buy",
+                    data: { id: productId, quantity: quantity, isCombo: false },
+                    success: function (response) {
+                        if (response.success) {
+                            alert(response.message)
+                            const duration = performance.now() - startTime;
+                            console.log(`request add item to cart took ${duration}ms`);
+                            location.reload();
+                        } else {
+                            alert(response.message)
+                        }
+                    },
+                    error: function (response) {
+                        alert("Thêm sản phẩm thành công")
                         location.reload();
-                    } else {
-                        alert(response.message)
                     }
-                },
-                error: function (response) {
-                    alert("Thêm sản phẩm thành công")
-                    location.reload();
-                }
-            })
+                })
+
+            }
         });
+
+        //redirect page to index with specific tab
+        $(".product-links li").on('click', function () {
+            var productTypeId = $(this).attr("data-productTypeId");
+            if (productTypeId == 1) {
+                localStorage.setItem("activeTab", productTypeId)
+            } else if (productTypeId == 2) {
+                localStorage.setItem("activeTab", productTypeId)
+            } else if (productTypeId == 3) {
+                localStorage.setItem("activeTab", productTypeId)
+            } else if (productTypeId == 4) {
+                localStorage.setItem("activeTab", productTypeId)
+            }
+            window.location.href = "/Home/Index"
+        })
     })
 </script>

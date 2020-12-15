@@ -5,6 +5,7 @@
     var productName = item.ComboName;
     var productPrice = item.Total;
     var productType = item.Combo_Product.Select(t => t.Product.ProductType.ProductTypeName).Distinct();
+    var productOfCombo = item.Combo_Product.Select(t => t.Product);
 }
 <!-- BREADCRUMB -->
 <div id="breadcrumb" class="section">
@@ -82,7 +83,7 @@
                         <div class="qty-label">
                             Qty
                             <div class="input-number">
-                                <input type="number" value="1" id="quantity">
+                                <input type="number" value="1" id="quantity" min="1" step="1" />
                                 <span class="qty-up">+</span>
                                 <span class="qty-down">-</span>
                             </div>
@@ -102,7 +103,13 @@
                             <li><a href="#">@t</a></li>
                         }
                     </ul>
-
+                    <ul class="product-links">
+                        <li>Sản phẩm của combo:</li>
+                        @foreach (var t in productOfCombo)
+                        {
+                            @Html.ActionLink(@t.ProductName + ", " , "Detail", "Product", new { id = t.Id}, null)
+                        }
+                    </ul>
                     <ul class="product-links">
                         <li>Share:</li>
                         <li><a href="#"><i class="fa fa-facebook"></i></a></li>
@@ -151,25 +158,29 @@
             event.preventDefault();
             var productId = $(this).attr('data-productId');
             var quantity = $("#quantity").val();
-            $.ajax({
-                type: "Post",
-                url: "/Cart/Buy",
-                data: { id: productId, quantity: quantity, isCombo: true },
-                success: function (response) {
-                    if (response.success) {
-                        alert(response.message)
-                        const duration = performance.now() - startTime;
-                        console.log(`request add item to cart took ${duration}ms`);
+            if (quantity <= 0) {
+                alert("Số lượng sản phẩm không hợp lệ")
+            } else {
+                $.ajax({
+                    type: "Post",
+                    url: "/Cart/Buy",
+                    data: { id: productId, quantity: quantity, isCombo: true },
+                    success: function (response) {
+                        if (response.success) {
+                            alert(response.message)
+                            const duration = performance.now() - startTime;
+                            console.log(`request add item to cart took ${duration}ms`);
+                            location.reload();
+                        } else {
+                            alert(response.message)
+                        }
+                    },
+                    error: function (response) {
+                        alert("Thêm sản phẩm thành công")
                         location.reload();
-                    } else {
-                        alert(response.message)
                     }
-                },
-                error: function (response) {
-                    alert("Thêm sản phẩm thành công")
-                    location.reload();
-                }
-            })
+                })
+            }
         })
     })
 </script>

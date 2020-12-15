@@ -11,7 +11,7 @@
                 <li><a href="#"><i class="fa fa-dollar"></i> USD</a></li>
                 @if (Session["username"] == null)
                 {
-                    <li><a data-toggle="modal" href="#loginAndRegisterModal"><i class="fa fa-user-o"></i> My Account</a></li>
+                    <li><a data-toggle="modal" href="#loginAndRegisterModal"><i class="fa fa-user-o"></i>Tài khoản của tôi</a></li>
                 }
                 else
                 {
@@ -48,7 +48,7 @@
                     <div class="header-search">
                         <form>
                             <input class="input" id="txtSearchString" placeholder="Nhập tên sản phẩm....">
-                            <button id="btnFilter" class="search-btn">Search</button>
+                            <button id="btnFilter" class="search-btn">Tìm kiếm</button>
                         </form>
                     </div>
                 </div>
@@ -57,13 +57,13 @@
                 <div class="col-md-3 clearfix">
                     <div class="header-ctn">
                         <!-- Wishlist -->
-                        <div>
+                        @*<div>
                             <a href="#">
                                 <i class="fa fa-heart-o"></i>
-                                <span>Your Wishlist</span>
+                                <span>Yêu thích</span>
                                 <div class="qty">0</div>
                             </a>
-                        </div>
+                        </div>*@
                         <!-- /Wishlist -->
                         <!-- Cart -->
                         @{
@@ -74,11 +74,23 @@
                         }
                         }
                         <div class="dropdown">
-                            <a class="dropdown-toggle" href="" data-toggle="dropdown" aria-expanded="true">
-                                <i class="fa fa-shopping-cart"></i>
-                                <span>Your Cart</span>
-                                <div class="qty" id="quantityItemCart">0</div>
-                            </a>
+                            @if (Session["cart"] == null || @carts == null)
+                            {
+                                <a class="dropdown-toggle" href="" data-toggle="tooltip" title="Chưa có sản phẩm nào trong giỏ hàng" aria-expanded="true">
+                                    <i class="fa fa-shopping-cart"></i>
+                                    <span>Giỏ hàng</span>
+                                    <div class="qty" id="quantityItemCart">0</div>
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="dropdown-toggle" href="" data-toggle="dropdown" aria-expanded="true">
+                                    <i class="fa fa-shopping-cart"></i>
+                                    <span>Giỏ hàng</span>
+                                    <div class="qty" id="quantityItemCart">0</div>
+                                </a>
+                            }
+                           
                             @if (Session["cart"] != null && @carts != null)
                             {
                                 if (carts.Count > 0)
@@ -131,7 +143,7 @@
                                         </div>
                                         <input type="hidden" value="@cartSize" id="productNumber" />
                                         <div class="cart-btns">
-                                            <a href="#">Xem giỏ hàng</a>
+                                            @Html.ActionLink("Xem giỏ hàng", "Detail", "Cart", null, null)
                                             <a href="#">Thanh toán<i class="fa fa-arrow-circle-right"></i></a>
                                         </div>
                                     </div>
@@ -178,22 +190,25 @@
         $(".delete").on('click', function () {
             var productId = $(this).attr("data-productId")
             var isCombo = $(this).attr("data-isCombo")
-            $.ajax({    
-                type: "Post",
-                url: "/Cart/Remove",
-                data: { id: productId, isCombo: isCombo },
-                success: function (response) {
-                    if (response.success) {
-                        alert(response.message)
-                        location.reload();
-                    } else {
-                        alert(response.message)
+            var isComfirm = confirm("Bạn có chắc muốn xóa sản phẩm?")
+            if (isComfirm) {
+                $.ajax({
+                    type: "Post",
+                    url: "/Cart/Remove",
+                    data: { id: productId, isCombo: isCombo },
+                    success: function (response) {
+                        if (response.success) {
+                            alert(response.message)
+                            location.reload();
+                        } else {
+                            alert(response.message)
+                        }
+                    },
+                    error: function (response) {
+                        console.log(reponse)
                     }
-                },
-                error: function (response) {
-                    console.log(reponse)
-                }
-            })
+                })
+            }
         })
     });
 </script>
