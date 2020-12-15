@@ -52,18 +52,18 @@
                                 }
                                 totalPrice += amount;
                                 <tr>
-                                    <td><img src=@Url.Content(img) /> </td>
-                                    <td>@productName</td>
-                                    <td><span class="badge badge-success">Còn hàng</span></td>
-                                    <td>
+                                    <td><img src=@Url.Content(img) style="width:100px; height:100px"/> </td>
+                                    <td style="vertical-align:middle">@productName</td>
+                                    <td style="vertical-align:middle"><span class="badge badge-success">Còn hàng</span></td>
+                                    <td style="vertical-align:middle">
                                         <div class="input-number">
                                             <input type="number" value="@quantity" id="quantity" min="1" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" />
                                             <span class="qty-up">+</span>
                                             <span class="qty-down">-</span>
                                         </div>
                                     </td>
-                                    <td class="text-right">@amount.ToString("N2")đ</td>
-                                    <td class="text-right"><button class="btn btn-sm btn-danger"><i class="fa fa-trash"></i> </button> </td>
+                                    <td style="vertical-align:middle" class="text-right">@amount.ToString("N2")đ</td>
+                                    <td style="vertical-align:middle" class="text-right"><button class="btn btn-sm btn-danger" style="margin-right: 10px"><i class="fa fa-trash"></i> </button> </td>
                                 </tr>
                             }
                             <tr>
