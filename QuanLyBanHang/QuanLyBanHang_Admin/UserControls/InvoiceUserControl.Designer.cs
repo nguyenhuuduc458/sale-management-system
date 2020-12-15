@@ -31,44 +31,32 @@
             this.components = new System.ComponentModel.Container();
             this.invoiceList = new System.Windows.Forms.GroupBox();
             this.dtgInvoiceList = new System.Windows.Forms.DataGridView();
+            this.txtSearchInvoice = new System.Windows.Forms.TextBox();
+            this.lblSearchInvoice = new System.Windows.Forms.Label();
+            this.invoiceDetailInfo = new System.Windows.Forms.GroupBox();
+            this.invoiceDetailProductList = new System.Windows.Forms.GroupBox();
+            this.dtgInvoiceDetail = new System.Windows.Forms.DataGridView();
+            this.ProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.invoiceIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.quantityDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.unitPriceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.amountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bdsInvoiceDetailModel = new System.Windows.Forms.BindingSource(this.components);
             this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.customerIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.CustomerName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.fullNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.addressDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cAddressDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.totalDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsInvoice = new System.Windows.Forms.BindingSource(this.components);
-            this.txtSearchInvoice = new System.Windows.Forms.TextBox();
-            this.lblSearchInvoice = new System.Windows.Forms.Label();
-            this.invoiceDetailInfo = new System.Windows.Forms.GroupBox();
-            this.invoiceDetailComboList = new System.Windows.Forms.GroupBox();
-            this.dtgInvoiceDetailCombo = new System.Windows.Forms.DataGridView();
-            this.invoiceIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.comboIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ComboName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.quantityDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.unitPriceDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.amountDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bdsInvoiceDetailCombo = new System.Windows.Forms.BindingSource(this.components);
-            this.invoiceDetailProductList = new System.Windows.Forms.GroupBox();
-            this.dtgInvoiceDetailProduct = new System.Windows.Forms.DataGridView();
-            this.invoiceIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.productIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.quantityDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.unitPriceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.amountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bdsInvoiceDetailProduct = new System.Windows.Forms.BindingSource(this.components);
             this.invoiceList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceList)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoice)).BeginInit();
             this.invoiceDetailInfo.SuspendLayout();
-            this.invoiceDetailComboList.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceDetailCombo)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoiceDetailCombo)).BeginInit();
             this.invoiceDetailProductList.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceDetailProduct)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoiceDetailProduct)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceDetail)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoiceDetailModel)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoice)).BeginInit();
             this.SuspendLayout();
             // 
             // invoiceList
@@ -95,7 +83,8 @@
             this.dtgInvoiceList.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.idDataGridViewTextBoxColumn,
             this.customerIdDataGridViewTextBoxColumn,
-            this.CustomerName,
+            this.fullNameDataGridViewTextBoxColumn,
+            this.addressDataGridViewTextBoxColumn,
             this.cAddressDataGridViewTextBoxColumn,
             this.cDateDataGridViewTextBoxColumn,
             this.totalDataGridViewTextBoxColumn});
@@ -107,45 +96,7 @@
             this.dtgInvoiceList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtgInvoiceList.Size = new System.Drawing.Size(1127, 275);
             this.dtgInvoiceList.TabIndex = 4;
-            // 
-            // idDataGridViewTextBoxColumn
-            // 
-            this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn.HeaderText = "Mã hóa đơn";
-            this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
-            // 
-            // customerIdDataGridViewTextBoxColumn
-            // 
-            this.customerIdDataGridViewTextBoxColumn.DataPropertyName = "CustomerId";
-            this.customerIdDataGridViewTextBoxColumn.HeaderText = "Mã KH";
-            this.customerIdDataGridViewTextBoxColumn.Name = "customerIdDataGridViewTextBoxColumn";
-            // 
-            // CustomerName
-            // 
-            this.CustomerName.HeaderText = "Họ và tên KH";
-            this.CustomerName.Name = "CustomerName";
-            // 
-            // cAddressDataGridViewTextBoxColumn
-            // 
-            this.cAddressDataGridViewTextBoxColumn.DataPropertyName = "C_Address";
-            this.cAddressDataGridViewTextBoxColumn.HeaderText = "Địa chỉ KH";
-            this.cAddressDataGridViewTextBoxColumn.Name = "cAddressDataGridViewTextBoxColumn";
-            // 
-            // cDateDataGridViewTextBoxColumn
-            // 
-            this.cDateDataGridViewTextBoxColumn.DataPropertyName = "C_Date";
-            this.cDateDataGridViewTextBoxColumn.HeaderText = "Ngày lập HĐ";
-            this.cDateDataGridViewTextBoxColumn.Name = "cDateDataGridViewTextBoxColumn";
-            // 
-            // totalDataGridViewTextBoxColumn
-            // 
-            this.totalDataGridViewTextBoxColumn.DataPropertyName = "Total";
-            this.totalDataGridViewTextBoxColumn.HeaderText = "Tổng tiền";
-            this.totalDataGridViewTextBoxColumn.Name = "totalDataGridViewTextBoxColumn";
-            // 
-            // bdsInvoice
-            // 
-            this.bdsInvoice.DataSource = typeof(Repository.Models.Invoice);
+            this.dtgInvoiceList.CurrentCellChanged += new System.EventHandler(this.dtgInvoiceList_CurrentCellChanged);
             // 
             // txtSearchInvoice
             // 
@@ -154,6 +105,7 @@
             this.txtSearchInvoice.Name = "txtSearchInvoice";
             this.txtSearchInvoice.Size = new System.Drawing.Size(290, 31);
             this.txtSearchInvoice.TabIndex = 2;
+            this.txtSearchInvoice.TextChanged += new System.EventHandler(this.txtSearchInvoice_TextChanged);
             // 
             // lblSearchInvoice
             // 
@@ -168,7 +120,6 @@
             // invoiceDetailInfo
             // 
             this.invoiceDetailInfo.BackColor = System.Drawing.Color.Transparent;
-            this.invoiceDetailInfo.Controls.Add(this.invoiceDetailComboList);
             this.invoiceDetailInfo.Controls.Add(this.invoiceDetailProductList);
             this.invoiceDetailInfo.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.invoiceDetailInfo.Location = new System.Drawing.Point(3, 370);
@@ -178,135 +129,50 @@
             this.invoiceDetailInfo.TabStop = false;
             this.invoiceDetailInfo.Text = "Chi tiết hóa đơn";
             // 
-            // invoiceDetailComboList
-            // 
-            this.invoiceDetailComboList.BackColor = System.Drawing.Color.Transparent;
-            this.invoiceDetailComboList.Controls.Add(this.dtgInvoiceDetailCombo);
-            this.invoiceDetailComboList.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.invoiceDetailComboList.Location = new System.Drawing.Point(579, 30);
-            this.invoiceDetailComboList.Name = "invoiceDetailComboList";
-            this.invoiceDetailComboList.Size = new System.Drawing.Size(559, 344);
-            this.invoiceDetailComboList.TabIndex = 7;
-            this.invoiceDetailComboList.TabStop = false;
-            this.invoiceDetailComboList.Text = "Combo";
-            // 
-            // dtgInvoiceDetailCombo
-            // 
-            this.dtgInvoiceDetailCombo.AllowUserToAddRows = false;
-            this.dtgInvoiceDetailCombo.AllowUserToDeleteRows = false;
-            this.dtgInvoiceDetailCombo.AutoGenerateColumns = false;
-            this.dtgInvoiceDetailCombo.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dtgInvoiceDetailCombo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dtgInvoiceDetailCombo.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.invoiceIdDataGridViewTextBoxColumn1,
-            this.comboIdDataGridViewTextBoxColumn,
-            this.ComboName,
-            this.quantityDataGridViewTextBoxColumn1,
-            this.unitPriceDataGridViewTextBoxColumn1,
-            this.amountDataGridViewTextBoxColumn1});
-            this.dtgInvoiceDetailCombo.DataSource = this.bdsInvoiceDetailCombo;
-            this.dtgInvoiceDetailCombo.Location = new System.Drawing.Point(6, 30);
-            this.dtgInvoiceDetailCombo.Name = "dtgInvoiceDetailCombo";
-            this.dtgInvoiceDetailCombo.RowHeadersVisible = false;
-            this.dtgInvoiceDetailCombo.RowTemplate.Height = 24;
-            this.dtgInvoiceDetailCombo.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgInvoiceDetailCombo.Size = new System.Drawing.Size(545, 308);
-            this.dtgInvoiceDetailCombo.TabIndex = 5;
-            // 
-            // invoiceIdDataGridViewTextBoxColumn1
-            // 
-            this.invoiceIdDataGridViewTextBoxColumn1.DataPropertyName = "InvoiceId";
-            this.invoiceIdDataGridViewTextBoxColumn1.HeaderText = "InvoiceId";
-            this.invoiceIdDataGridViewTextBoxColumn1.Name = "invoiceIdDataGridViewTextBoxColumn1";
-            this.invoiceIdDataGridViewTextBoxColumn1.Visible = false;
-            // 
-            // comboIdDataGridViewTextBoxColumn
-            // 
-            this.comboIdDataGridViewTextBoxColumn.DataPropertyName = "ComboId";
-            this.comboIdDataGridViewTextBoxColumn.HeaderText = "Mã CB";
-            this.comboIdDataGridViewTextBoxColumn.Name = "comboIdDataGridViewTextBoxColumn";
-            // 
-            // ComboName
-            // 
-            this.ComboName.DataPropertyName = "InvoiceId";
-            this.ComboName.HeaderText = "Tên CB";
-            this.ComboName.Name = "ComboName";
-            // 
-            // quantityDataGridViewTextBoxColumn1
-            // 
-            this.quantityDataGridViewTextBoxColumn1.DataPropertyName = "Quantity";
-            this.quantityDataGridViewTextBoxColumn1.HeaderText = "Số lượng";
-            this.quantityDataGridViewTextBoxColumn1.Name = "quantityDataGridViewTextBoxColumn1";
-            // 
-            // unitPriceDataGridViewTextBoxColumn1
-            // 
-            this.unitPriceDataGridViewTextBoxColumn1.DataPropertyName = "UnitPrice";
-            this.unitPriceDataGridViewTextBoxColumn1.HeaderText = "Đơn giá";
-            this.unitPriceDataGridViewTextBoxColumn1.Name = "unitPriceDataGridViewTextBoxColumn1";
-            // 
-            // amountDataGridViewTextBoxColumn1
-            // 
-            this.amountDataGridViewTextBoxColumn1.DataPropertyName = "Amount";
-            this.amountDataGridViewTextBoxColumn1.HeaderText = "Thành tiền";
-            this.amountDataGridViewTextBoxColumn1.Name = "amountDataGridViewTextBoxColumn1";
-            // 
-            // bdsInvoiceDetailCombo
-            // 
-            this.bdsInvoiceDetailCombo.DataSource = typeof(Repository.Models.InvoiceDetail_Combo);
-            // 
             // invoiceDetailProductList
             // 
             this.invoiceDetailProductList.BackColor = System.Drawing.Color.Transparent;
-            this.invoiceDetailProductList.Controls.Add(this.dtgInvoiceDetailProduct);
+            this.invoiceDetailProductList.Controls.Add(this.dtgInvoiceDetail);
             this.invoiceDetailProductList.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.invoiceDetailProductList.Location = new System.Drawing.Point(11, 30);
             this.invoiceDetailProductList.Name = "invoiceDetailProductList";
-            this.invoiceDetailProductList.Size = new System.Drawing.Size(559, 344);
+            this.invoiceDetailProductList.Size = new System.Drawing.Size(1127, 344);
             this.invoiceDetailProductList.TabIndex = 6;
             this.invoiceDetailProductList.TabStop = false;
-            this.invoiceDetailProductList.Text = "Sản phẩm";
             // 
-            // dtgInvoiceDetailProduct
+            // dtgInvoiceDetail
             // 
-            this.dtgInvoiceDetailProduct.AllowUserToAddRows = false;
-            this.dtgInvoiceDetailProduct.AllowUserToDeleteRows = false;
-            this.dtgInvoiceDetailProduct.AutoGenerateColumns = false;
-            this.dtgInvoiceDetailProduct.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dtgInvoiceDetailProduct.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dtgInvoiceDetailProduct.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dtgInvoiceDetail.AllowUserToAddRows = false;
+            this.dtgInvoiceDetail.AllowUserToDeleteRows = false;
+            this.dtgInvoiceDetail.AutoGenerateColumns = false;
+            this.dtgInvoiceDetail.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dtgInvoiceDetail.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dtgInvoiceDetail.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.invoiceIdDataGridViewTextBoxColumn,
-            this.productIdDataGridViewTextBoxColumn,
             this.ProductName,
             this.quantityDataGridViewTextBoxColumn,
             this.unitPriceDataGridViewTextBoxColumn,
             this.amountDataGridViewTextBoxColumn});
-            this.dtgInvoiceDetailProduct.DataSource = this.bdsInvoiceDetailProduct;
-            this.dtgInvoiceDetailProduct.Location = new System.Drawing.Point(6, 30);
-            this.dtgInvoiceDetailProduct.Name = "dtgInvoiceDetailProduct";
-            this.dtgInvoiceDetailProduct.RowHeadersVisible = false;
-            this.dtgInvoiceDetailProduct.RowTemplate.Height = 24;
-            this.dtgInvoiceDetailProduct.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgInvoiceDetailProduct.Size = new System.Drawing.Size(545, 308);
-            this.dtgInvoiceDetailProduct.TabIndex = 5;
-            // 
-            // invoiceIdDataGridViewTextBoxColumn
-            // 
-            this.invoiceIdDataGridViewTextBoxColumn.DataPropertyName = "InvoiceId";
-            this.invoiceIdDataGridViewTextBoxColumn.HeaderText = "InvoiceId";
-            this.invoiceIdDataGridViewTextBoxColumn.Name = "invoiceIdDataGridViewTextBoxColumn";
-            this.invoiceIdDataGridViewTextBoxColumn.Visible = false;
-            // 
-            // productIdDataGridViewTextBoxColumn
-            // 
-            this.productIdDataGridViewTextBoxColumn.DataPropertyName = "ProductId";
-            this.productIdDataGridViewTextBoxColumn.HeaderText = "Mã SP";
-            this.productIdDataGridViewTextBoxColumn.Name = "productIdDataGridViewTextBoxColumn";
+            this.dtgInvoiceDetail.DataSource = this.bdsInvoiceDetailModel;
+            this.dtgInvoiceDetail.Location = new System.Drawing.Point(6, 0);
+            this.dtgInvoiceDetail.Name = "dtgInvoiceDetail";
+            this.dtgInvoiceDetail.RowHeadersVisible = false;
+            this.dtgInvoiceDetail.RowTemplate.Height = 24;
+            this.dtgInvoiceDetail.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dtgInvoiceDetail.Size = new System.Drawing.Size(1115, 338);
+            this.dtgInvoiceDetail.TabIndex = 5;
             // 
             // ProductName
             // 
-            this.ProductName.DataPropertyName = "InvoiceId";
-            this.ProductName.HeaderText = "Tên SP";
+            this.ProductName.DataPropertyName = "Name";
+            this.ProductName.HeaderText = "Tên";
             this.ProductName.Name = "ProductName";
+            // 
+            // invoiceIdDataGridViewTextBoxColumn
+            // 
+            this.invoiceIdDataGridViewTextBoxColumn.DataPropertyName = "ItemId";
+            this.invoiceIdDataGridViewTextBoxColumn.HeaderText = "Mã";
+            this.invoiceIdDataGridViewTextBoxColumn.Name = "invoiceIdDataGridViewTextBoxColumn";
             // 
             // quantityDataGridViewTextBoxColumn
             // 
@@ -326,9 +192,57 @@
             this.amountDataGridViewTextBoxColumn.HeaderText = "Thành tiền";
             this.amountDataGridViewTextBoxColumn.Name = "amountDataGridViewTextBoxColumn";
             // 
-            // bdsInvoiceDetailProduct
+            // bdsInvoiceDetailModel
             // 
-            this.bdsInvoiceDetailProduct.DataSource = typeof(Repository.Models.InvoiceDetail_Product);
+            this.bdsInvoiceDetailModel.DataSource = typeof(Repository.ViewModels.InvoiceDetailModel);
+            // 
+            // idDataGridViewTextBoxColumn
+            // 
+            this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn.HeaderText = "Mã hóa đơn";
+            this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
+            // 
+            // customerIdDataGridViewTextBoxColumn
+            // 
+            this.customerIdDataGridViewTextBoxColumn.DataPropertyName = "CustomerId";
+            this.customerIdDataGridViewTextBoxColumn.HeaderText = "Mã khách hàng";
+            this.customerIdDataGridViewTextBoxColumn.Name = "customerIdDataGridViewTextBoxColumn";
+            // 
+            // fullNameDataGridViewTextBoxColumn
+            // 
+            this.fullNameDataGridViewTextBoxColumn.DataPropertyName = "FullName";
+            this.fullNameDataGridViewTextBoxColumn.HeaderText = "Họ và tên KH";
+            this.fullNameDataGridViewTextBoxColumn.Name = "fullNameDataGridViewTextBoxColumn";
+            this.fullNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // addressDataGridViewTextBoxColumn
+            // 
+            this.addressDataGridViewTextBoxColumn.DataPropertyName = "Address";
+            this.addressDataGridViewTextBoxColumn.HeaderText = "Địa chỉ KH";
+            this.addressDataGridViewTextBoxColumn.Name = "addressDataGridViewTextBoxColumn";
+            // 
+            // cAddressDataGridViewTextBoxColumn
+            // 
+            this.cAddressDataGridViewTextBoxColumn.DataPropertyName = "C_Address";
+            this.cAddressDataGridViewTextBoxColumn.HeaderText = "Địa chỉ KH";
+            this.cAddressDataGridViewTextBoxColumn.Name = "cAddressDataGridViewTextBoxColumn";
+            this.cAddressDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // cDateDataGridViewTextBoxColumn
+            // 
+            this.cDateDataGridViewTextBoxColumn.DataPropertyName = "C_Date";
+            this.cDateDataGridViewTextBoxColumn.HeaderText = "Ngày";
+            this.cDateDataGridViewTextBoxColumn.Name = "cDateDataGridViewTextBoxColumn";
+            // 
+            // totalDataGridViewTextBoxColumn
+            // 
+            this.totalDataGridViewTextBoxColumn.DataPropertyName = "Total";
+            this.totalDataGridViewTextBoxColumn.HeaderText = "Tổng tiền";
+            this.totalDataGridViewTextBoxColumn.Name = "totalDataGridViewTextBoxColumn";
+            // 
+            // bdsInvoice
+            // 
+            this.bdsInvoice.DataSource = typeof(Repository.ViewModels.InvoiceModel);
             // 
             // InvoiceUserControl
             // 
@@ -342,14 +256,11 @@
             this.invoiceList.ResumeLayout(false);
             this.invoiceList.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceList)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoice)).EndInit();
             this.invoiceDetailInfo.ResumeLayout(false);
-            this.invoiceDetailComboList.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceDetailCombo)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoiceDetailCombo)).EndInit();
             this.invoiceDetailProductList.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceDetailProduct)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoiceDetailProduct)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceDetail)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoiceDetailModel)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoice)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -360,31 +271,23 @@
         private System.Windows.Forms.DataGridView dtgInvoiceList;
         private System.Windows.Forms.TextBox txtSearchInvoice;
         private System.Windows.Forms.Label lblSearchInvoice;
+        private System.Windows.Forms.GroupBox invoiceDetailInfo;
+        private System.Windows.Forms.GroupBox invoiceDetailProductList;
+        private System.Windows.Forms.DataGridView dtgInvoiceDetail;
+        private System.Windows.Forms.BindingSource bdsInvoice;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn customerIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn CustomerName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn fullNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn addressDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn cAddressDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn cDateDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn totalDataGridViewTextBoxColumn;
-        private System.Windows.Forms.BindingSource bdsInvoice;
-        private System.Windows.Forms.GroupBox invoiceDetailInfo;
-        private System.Windows.Forms.GroupBox invoiceDetailProductList;
-        private System.Windows.Forms.DataGridView dtgInvoiceDetailProduct;
-        private System.Windows.Forms.BindingSource bdsInvoiceDetailProduct;
-        private System.Windows.Forms.GroupBox invoiceDetailComboList;
-        private System.Windows.Forms.DataGridView dtgInvoiceDetailCombo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn invoiceIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.BindingSource bdsInvoiceDetailModel;
         private System.Windows.Forms.DataGridViewTextBoxColumn productIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn invoiceIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn ProductName;
         private System.Windows.Forms.DataGridViewTextBoxColumn quantityDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn unitPriceDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn amountDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn invoiceIdDataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn comboIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ComboName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn quantityDataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn unitPriceDataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn amountDataGridViewTextBoxColumn1;
-        private System.Windows.Forms.BindingSource bdsInvoiceDetailCombo;
     }
 }

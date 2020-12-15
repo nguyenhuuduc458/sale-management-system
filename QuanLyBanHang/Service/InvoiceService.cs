@@ -1,4 +1,6 @@
-﻿using Repository.Repositories;
+﻿using Repository.Models;
+using Repository.Repositories;
+using Repository.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,7 +26,15 @@ namespace Service
         #endregion
 
         #region ADMIN
+        public List<InvoiceModel> getInvoiceModels()
+        {
+            return invoiceRepository.getInvoiceModels();
+        }
 
+        public List<InvoiceDetailModel> getInvoiceDetailProductModelsByInvoiceId(int invoiceId)
+        {
+            return invoiceRepository.getInvoiceDetailProductByInvoiceId(invoiceId);
+        }
         #endregion
 
     }
