@@ -1,1 +1,2 @@
 D:\Tien\Study\All_Project\SaleManagement\QuanLyBanHang\QuanLyBanHang_Admin\bin\Debug\EntityFramework.dll
+E:\Baitap\HK7\PhanLop\SaleManager\QuanLyBanHang\QuanLyBanHang_Admin\bin\Debug\System.Web.Mvc.dll

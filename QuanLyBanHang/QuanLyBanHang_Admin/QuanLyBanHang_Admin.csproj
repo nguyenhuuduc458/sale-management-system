@@ -114,6 +114,9 @@
     <None Include="Properties\DataSources\Repository.Models.InvoiceDetail_Product.datasource" />
     <None Include="Properties\DataSources\Repository.Models.Product.datasource" />
     <None Include="Properties\DataSources\Repository.Models.ProductType.datasource" />
+    <None Include="Properties\DataSources\Repository.Models.StockLog.datasource" />
+    <None Include="Properties\DataSources\Repository.ViewModels.InvoiceDetailProductModel.datasource" />
+    <None Include="Properties\DataSources\Repository.ViewModels.InvoiceModel.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -130,6 +133,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\QuanLyBanHang_Client\QuanLyBanHang_Client.csproj">
+      <Project>{03ab9545-f8c3-44f8-9177-eff1ed3ef498}</Project>
+      <Name>QuanLyBanHang_Client</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Repository\Repository.csproj">
       <Project>{11700395-9536-46d3-b704-e80f7cd9bada}</Project>
       <Name>Repository</Name>
