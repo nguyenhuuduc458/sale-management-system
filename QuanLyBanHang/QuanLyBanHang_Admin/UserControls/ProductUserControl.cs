@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Service;
 using Repository.Models;
+using System.Drawing.Imaging;
 
 namespace QuanLyBanHang_Admin.UserControls
 {
@@ -44,9 +45,6 @@ namespace QuanLyBanHang_Admin.UserControls
             // to where your opendialog box get starting location
             openFileDialog.InitialDirectory = "C://Desktop";
 
-            // opendialog box title name
-            openFileDialog.Title = "Chọn hình ảnh";
-
             // which type image format you want to upload in database
             openFileDialog.Filter = "Image Only(*.jpg; *.jpeg; *.gif; *.bmp; *.png)|*.jpg; *.jpeg; *.gif; *.bmp; *.png";
 
@@ -62,6 +60,10 @@ namespace QuanLyBanHang_Admin.UserControls
                         string path = System.IO.Path.GetFullPath(openFileDialog.FileName);
                         string filename = System.IO.Path.GetFileName(openFileDialog.FileName);
                         txtProductImage.Text = filename;
+
+                        //pictureBox.Image = Image.FromFile(openFileDialog.FileName);
+                        pictureBox.ImageLocation = openFileDialog.FileName;
+                        pictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
                     }
                 }
             }
@@ -75,22 +77,12 @@ namespace QuanLyBanHang_Admin.UserControls
         {
             bdsProductModel.DataSource = productService.getAllProductModel(txtSearchProduct.Text);
         }
-        private void SetEmpty()
-        {
-            txtProductId.Text = "";
-            txtProductName.Text = "";
-            txtProductDescription.Text = "";
-            txtProductImage.Text = "";
-            txtProductPrice.Text = "";
-            txtProductStock.Text = "";
-        }
 
         private void dtgProductList_CurrentCellChanged(object sender, EventArgs e)
         {
             Product product = bdsProductModel.Current as Product;
             if (product != null)
             {
-                txtProductId.Text = product.Id.ToString();
                 cbProductType.SelectedValue = product.ProductTypeId;
                 txtProductName.Text = product.ProductName;
                 txtProductDescription.Text = product.C_Description;
@@ -103,10 +95,7 @@ namespace QuanLyBanHang_Admin.UserControls
                 SetEmpty();
             }
         }
-        bool isValid()
-        {
-            return true;
-        }
+        
         private void btnInsertProduct_Click(object sender, EventArgs e)
         {
             Product product = new Product();
@@ -203,6 +192,24 @@ namespace QuanLyBanHang_Admin.UserControls
                 MessageBox.Show("Bạn chưa chọn cột loại sản phẩm.");
             }
         }
+        #endregion
+
+        #region CUSTOM FUNCTIONS
+
+        private void SetEmpty()
+        {
+            txtProductName.Text = "";
+            txtProductDescription.Text = "";
+            txtProductImage.Text = "";
+            txtProductPrice.Text = "";
+            txtProductStock.Text = "";
+        }
+
+        private bool isValid()
+        {
+            return true;
+        }
+
         #endregion
     }
 }
