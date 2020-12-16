@@ -82,7 +82,7 @@ CREATE TABLE StockLog
 	Id INT IDENTITY(1,1),
 	ProductId INT NOT NULL,
 	Stock INT NOT NULL,
-	_TimeStamp DATETIME NOT NULL,
+	_TimeStamp DATE NOT NULL,
 	CONSTRAINT PK_StockLogId PRIMARY KEY (Id),
 	CONSTRAINT FK_StockLog_Product FOREIGN KEY (ProductId) REFERENCES dbo.Product(Id)
 )
@@ -183,35 +183,23 @@ VALUES (1, 16, 1, 160000, 160000 ),
 	   (2, 19, 1, 890000, 890000 )
 
 --TABLE StockLog
-CREATE FUNCTION FN_GenerateRandomDate(@RAND FLOAT)
-RETURNS DATETIME
-AS
-BEGIN
-	DECLARE @FromDate DATETIME, @ToDate DATETIME
-
-	SET @FromDate = '2020-11-30 08:30:00'
-	SET @ToDate = '2020-12-13 17:30:00'
-
-	DECLARE @Seconds INT = DATEDIFF(SECOND, @FromDate, @ToDate)
-	DECLARE @Random INT = ROUND(((@Seconds - 1) * @RAND), 0)
-	DECLARE @RandomDate DATETIME = DATEADD(SECOND, @Random, @FromDate)
-	
-	RETURN @RandomDate
-END
+DROP FUNCTION FN_GenerateRandomDate
 
 CREATE PROC PROC_InitStockLog
 AS
 BEGIN
+	DECLARE @RandomDate DATE, @FromDate DATE, @ToDate DATE
+	DECLARE @Iteration INT
 	DECLARE @ProductRows INT
 	
+	SET @FromDate = '2020-11-30'
+	SET @ToDate = '2020-12-13'
 	SET @ProductRows = ( SELECT COUNT(*) FROM dbo.Product )
-
-	DECLARE @Iteration INT = 1
-	DECLARE @RandomDate DATETIME
+	SET @Iteration = 1
 
 	WHILE @Iteration <= @ProductRows
 	BEGIN
-		SET @RandomDate = ( SELECT dbo.FN_GenerateRandomDate(RAND()) )
+		SET @RandomDate = DATEADD(DAY, RAND(CHECKSUM(NEWID())) * (1 + DATEDIFF(DAY, @FromDate, @ToDate)), @FromDate)
 
 		INSERT INTO dbo.StockLog( ProductId, Stock, [_TimeStamp] )
 		SELECT p.Id, p.Stock, @RandomDate

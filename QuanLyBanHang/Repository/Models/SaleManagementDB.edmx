@@ -58,6 +58,7 @@
           <Property Name="CustomerId" Type="int" Nullable="false" />
           <Property Name="C_Address" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="_Date" Type="datetime" Nullable="false" />
+          <Property Name="_Status" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Total" Type="float" Nullable="false" />
         </EntityType>
         <EntityType Name="InvoiceDetail_Combo">
@@ -108,7 +109,7 @@
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ProductId" Type="int" Nullable="false" />
           <Property Name="Stock" Type="int" Nullable="false" />
-          <Property Name="_TimeStamp" Type="datetime" Nullable="false" />
+          <Property Name="_TimeStamp" Type="date" Nullable="false" />
         </EntityType>
         <Association Name="FK_ComboProduct_Combo">
           <End Role="Combo" Type="Self.Combo" Multiplicity="1" />
@@ -329,6 +330,7 @@
           <Property Name="CustomerId" Type="Int32" Nullable="false" />
           <Property Name="C_Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="C_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="C_Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Total" Type="Double" Nullable="false" />
           <NavigationProperty Name="Customer" Relationship="Self.FK_Invoice_Customer" FromRole="Invoice" ToRole="Customer" />
           <NavigationProperty Name="InvoiceDetail_Combo" Relationship="Self.FK_InvoiceDetailCombo_Invoice" FromRole="Invoice" ToRole="InvoiceDetail_Combo" />
@@ -391,7 +393,7 @@
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="ProductId" Type="Int32" Nullable="false" />
           <Property Name="Stock" Type="Int32" Nullable="false" />
-          <Property Name="C_TimeStamp" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="C_TimeStamp" Type="DateTime" Nullable="false" Precision="0" />
           <NavigationProperty Name="Product" Relationship="Self.FK_StockLog_Product" FromRole="StockLog" ToRole="Product" />
         </EntityType>
         <Association Name="FK_ComboProduct_Combo">
@@ -611,6 +613,7 @@
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
                 <ScalarProperty Name="C_Address" ColumnName="C_Address" />
                 <ScalarProperty Name="C_Date" ColumnName="_Date" />
+                <ScalarProperty Name="C_Status" ColumnName="_Status" />
                 <ScalarProperty Name="Total" ColumnName="Total" />
               </MappingFragment>
             </EntityTypeMapping>

@@ -60,10 +60,6 @@ namespace QuanLyBanHang_Admin.UserControls
                         string path = System.IO.Path.GetFullPath(openFileDialog.FileName);
                         string filename = System.IO.Path.GetFileName(openFileDialog.FileName);
                         txtProductImage.Text = filename;
-
-                        //pictureBox.Image = Image.FromFile(openFileDialog.FileName);
-                        pictureBox.ImageLocation = openFileDialog.FileName;
-                        pictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
                     }
                 }
             }
@@ -87,7 +83,7 @@ namespace QuanLyBanHang_Admin.UserControls
                 txtProductName.Text = product.ProductName;
                 txtProductDescription.Text = product.C_Description;
                 txtProductImage.Text = product.C_Image;
-                txtProductPrice.Text = product.Price.ToString();
+                txtProductPrice.Text = product.Price.ToString("N0");
                 txtProductStock.Text = product.Stock.ToString();
             }
             else

@@ -51,7 +51,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Models\ProductModel.cs" />
     <Compile Include="Models\Combo.cs">
       <DependentUpon>SaleManagementDB.tt</DependentUpon>
     </Compile>
@@ -76,6 +75,7 @@
     <Compile Include="Models\Product.cs">
       <DependentUpon>SaleManagementDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\ProductModel.cs" />
     <Compile Include="Models\ProductType.cs">
       <DependentUpon>SaleManagementDB.tt</DependentUpon>
     </Compile>
@@ -112,7 +112,6 @@
     <Compile Include="ViewModels\InvoiceModel.cs" />
     <Compile Include="ViewModels\Item.cs" />
   </ItemGroup>
-  <ItemGroup />
   <ItemGroup>
     <None Include="App.Config" />
     <EntityDeploy Include="Models\SaleManagementDB.edmx">

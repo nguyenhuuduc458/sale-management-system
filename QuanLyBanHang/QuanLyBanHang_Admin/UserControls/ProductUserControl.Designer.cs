@@ -35,6 +35,8 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tabControl = new MetroFramework.Controls.MetroTabControl();
             this.productTab = new MetroFramework.Controls.MetroTabPage();
             this.productList = new System.Windows.Forms.GroupBox();
@@ -81,8 +83,6 @@
             this.label7 = new System.Windows.Forms.Label();
             this.txtProductTypeId = new System.Windows.Forms.TextBox();
             this.lblProductTypeId = new System.Windows.Forms.Label();
-            this.lblProductImagePreview = new System.Windows.Forms.Label();
-            this.pictureBox = new System.Windows.Forms.PictureBox();
             this.tabControl.SuspendLayout();
             this.productTab.SuspendLayout();
             this.productList.SuspendLayout();
@@ -94,7 +94,6 @@
             this.productTypeList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgProductTypeList)).BeginInit();
             this.productTypeInfo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl
@@ -105,7 +104,7 @@
             this.tabControl.Location = new System.Drawing.Point(0, 0);
             this.tabControl.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tabControl.Name = "tabControl";
-            this.tabControl.SelectedIndex = 1;
+            this.tabControl.SelectedIndex = 0;
             this.tabControl.Size = new System.Drawing.Size(1150, 839);
             this.tabControl.TabIndex = 0;
             this.tabControl.UseSelectable = true;
@@ -149,6 +148,7 @@
             this.dtgProductList.AllowUserToDeleteRows = false;
             this.dtgProductList.AutoGenerateColumns = false;
             this.dtgProductList.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dtgProductList.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -167,14 +167,14 @@
             this.priceDataGridViewTextBoxColumn,
             this.cDescriptionDataGridViewTextBoxColumn});
             this.dtgProductList.DataSource = this.bdsProductModel;
-            this.dtgProductList.Location = new System.Drawing.Point(8, 58);
+            this.dtgProductList.Location = new System.Drawing.Point(8, 83);
             this.dtgProductList.Margin = new System.Windows.Forms.Padding(2);
             this.dtgProductList.Name = "dtgProductList";
             this.dtgProductList.ReadOnly = true;
             this.dtgProductList.RowHeadersVisible = false;
             this.dtgProductList.RowTemplate.Height = 24;
             this.dtgProductList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgProductList.Size = new System.Drawing.Size(1119, 274);
+            this.dtgProductList.Size = new System.Drawing.Size(1119, 265);
             this.dtgProductList.TabIndex = 4;
             this.dtgProductList.CurrentCellChanged += new System.EventHandler(this.dtgProductList_CurrentCellChanged);
             // 
@@ -190,7 +190,10 @@
             // 
             // productNameDataGridViewTextBoxColumn
             // 
+            this.productNameDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells;
             this.productNameDataGridViewTextBoxColumn.DataPropertyName = "ProductName";
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.productNameDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle3;
             this.productNameDataGridViewTextBoxColumn.HeaderText = "Tên SP";
             this.productNameDataGridViewTextBoxColumn.Name = "productNameDataGridViewTextBoxColumn";
             this.productNameDataGridViewTextBoxColumn.ReadOnly = true;
@@ -198,8 +201,8 @@
             // productTypeIdDataGridViewTextBoxColumn
             // 
             this.productTypeIdDataGridViewTextBoxColumn.DataPropertyName = "ProductTypeId";
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.productTypeIdDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.productTypeIdDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle4;
             this.productTypeIdDataGridViewTextBoxColumn.HeaderText = "ProductTypeId";
             this.productTypeIdDataGridViewTextBoxColumn.Name = "productTypeIdDataGridViewTextBoxColumn";
             this.productTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
@@ -207,35 +210,43 @@
             // 
             // cImageDataGridViewTextBoxColumn
             // 
+            this.cImageDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells;
             this.cImageDataGridViewTextBoxColumn.DataPropertyName = "C_Image";
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.cImageDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle5;
             this.cImageDataGridViewTextBoxColumn.HeaderText = "File ảnh";
             this.cImageDataGridViewTextBoxColumn.Name = "cImageDataGridViewTextBoxColumn";
             this.cImageDataGridViewTextBoxColumn.ReadOnly = true;
+            this.cImageDataGridViewTextBoxColumn.Width = 109;
             // 
             // stockDataGridViewTextBoxColumn
             // 
             this.stockDataGridViewTextBoxColumn.DataPropertyName = "Stock";
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.stockDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.stockDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle6;
             this.stockDataGridViewTextBoxColumn.HeaderText = "SL tồn";
             this.stockDataGridViewTextBoxColumn.Name = "stockDataGridViewTextBoxColumn";
             this.stockDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // priceDataGridViewTextBoxColumn
             // 
+            this.priceDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells;
             this.priceDataGridViewTextBoxColumn.DataPropertyName = "Price";
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle5.Format = "N0";
-            this.priceDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.Format = "N0";
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.priceDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle7;
             this.priceDataGridViewTextBoxColumn.HeaderText = "Giá";
             this.priceDataGridViewTextBoxColumn.Name = "priceDataGridViewTextBoxColumn";
             this.priceDataGridViewTextBoxColumn.ReadOnly = true;
+            this.priceDataGridViewTextBoxColumn.Width = 70;
             // 
             // cDescriptionDataGridViewTextBoxColumn
             // 
             this.cDescriptionDataGridViewTextBoxColumn.DataPropertyName = "C_Description";
             this.cDescriptionDataGridViewTextBoxColumn.HeaderText = "Mô tả";
             this.cDescriptionDataGridViewTextBoxColumn.Name = "cDescriptionDataGridViewTextBoxColumn";
+            this.cDescriptionDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // bdsProductModel
             // 
@@ -264,8 +275,6 @@
             // productInfo
             // 
             this.productInfo.BackColor = System.Drawing.Color.Transparent;
-            this.productInfo.Controls.Add(this.pictureBox);
-            this.productInfo.Controls.Add(this.lblProductImagePreview);
             this.productInfo.Controls.Add(this.btnUpdateProduct);
             this.productInfo.Controls.Add(this.btnInsertProduct);
             this.productInfo.Controls.Add(this.txtProductStock);
@@ -295,7 +304,7 @@
             // btnUpdateProduct
             // 
             this.btnUpdateProduct.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnUpdateProduct.Location = new System.Drawing.Point(572, 385);
+            this.btnUpdateProduct.Location = new System.Drawing.Point(604, 385);
             this.btnUpdateProduct.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnUpdateProduct.Name = "btnUpdateProduct";
             this.btnUpdateProduct.Size = new System.Drawing.Size(127, 33);
@@ -307,7 +316,7 @@
             // btnInsertProduct
             // 
             this.btnInsertProduct.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnInsertProduct.Location = new System.Drawing.Point(439, 385);
+            this.btnInsertProduct.Location = new System.Drawing.Point(471, 385);
             this.btnInsertProduct.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnInsertProduct.Name = "btnInsertProduct";
             this.btnInsertProduct.Size = new System.Drawing.Size(127, 33);
@@ -319,16 +328,16 @@
             // txtProductStock
             // 
             this.txtProductStock.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtProductStock.Location = new System.Drawing.Point(157, 343);
+            this.txtProductStock.Location = new System.Drawing.Point(811, 225);
             this.txtProductStock.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtProductStock.Name = "txtProductStock";
-            this.txtProductStock.Size = new System.Drawing.Size(216, 31);
+            this.txtProductStock.Size = new System.Drawing.Size(212, 31);
             this.txtProductStock.TabIndex = 14;
             // 
             // lblProductStock
             // 
             this.lblProductStock.AutoSize = true;
-            this.lblProductStock.Location = new System.Drawing.Point(5, 346);
+            this.lblProductStock.Location = new System.Drawing.Point(669, 228);
             this.lblProductStock.Name = "lblProductStock";
             this.lblProductStock.Size = new System.Drawing.Size(135, 25);
             this.lblProductStock.TabIndex = 15;
@@ -339,7 +348,7 @@
             // 
             this.lblCurrency.AutoSize = true;
             this.lblCurrency.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCurrency.Location = new System.Drawing.Point(379, 309);
+            this.lblCurrency.Location = new System.Drawing.Point(1029, 191);
             this.lblCurrency.Name = "lblCurrency";
             this.lblCurrency.Size = new System.Drawing.Size(30, 20);
             this.lblCurrency.TabIndex = 13;
@@ -348,16 +357,16 @@
             // txtProductPrice
             // 
             this.txtProductPrice.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtProductPrice.Location = new System.Drawing.Point(157, 302);
+            this.txtProductPrice.Location = new System.Drawing.Point(811, 184);
             this.txtProductPrice.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtProductPrice.Name = "txtProductPrice";
-            this.txtProductPrice.Size = new System.Drawing.Size(216, 31);
+            this.txtProductPrice.Size = new System.Drawing.Size(212, 31);
             this.txtProductPrice.TabIndex = 11;
             // 
             // lblProductPrice
             // 
             this.lblProductPrice.AutoSize = true;
-            this.lblProductPrice.Location = new System.Drawing.Point(5, 305);
+            this.lblProductPrice.Location = new System.Drawing.Point(669, 187);
             this.lblProductPrice.Name = "lblProductPrice";
             this.lblProductPrice.Size = new System.Drawing.Size(136, 25);
             this.lblProductPrice.TabIndex = 12;
@@ -384,7 +393,7 @@
             this.txtProductImage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtProductImage.Multiline = true;
             this.txtProductImage.Name = "txtProductImage";
-            this.txtProductImage.Size = new System.Drawing.Size(212, 99);
+            this.txtProductImage.Size = new System.Drawing.Size(212, 123);
             this.txtProductImage.TabIndex = 9;
             // 
             // lblProductImage
@@ -405,7 +414,7 @@
             this.txtProductDescription.Multiline = true;
             this.txtProductDescription.Name = "txtProductDescription";
             this.txtProductDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtProductDescription.Size = new System.Drawing.Size(409, 132);
+            this.txtProductDescription.Size = new System.Drawing.Size(469, 185);
             this.txtProductDescription.TabIndex = 5;
             // 
             // lblProductDescription
@@ -425,7 +434,7 @@
             this.txtProductName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtProductName.Multiline = true;
             this.txtProductName.Name = "txtProductName";
-            this.txtProductName.Size = new System.Drawing.Size(409, 62);
+            this.txtProductName.Size = new System.Drawing.Size(469, 62);
             this.txtProductName.TabIndex = 3;
             // 
             // lblProductName
@@ -502,14 +511,14 @@
             // 
             this.dtgProductTypeList.AutoGenerateColumns = false;
             this.dtgProductTypeList.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgProductTypeList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgProductTypeList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
             this.dtgProductTypeList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dtgProductTypeList.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.idDataGridViewTextBoxColumn1,
@@ -639,25 +648,6 @@
             this.lblProductTypeId.Text = "Mã loại sản phẩm:";
             this.lblProductTypeId.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // lblProductImagePreview
-            // 
-            this.lblProductImagePreview.AutoSize = true;
-            this.lblProductImagePreview.Location = new System.Drawing.Point(604, 228);
-            this.lblProductImagePreview.Name = "lblProductImagePreview";
-            this.lblProductImagePreview.Size = new System.Drawing.Size(201, 25);
-            this.lblProductImagePreview.TabIndex = 18;
-            this.lblProductImagePreview.Text = "(Xem trước hình ảnh)";
-            this.lblProductImagePreview.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // pictureBox
-            // 
-            this.pictureBox.BackColor = System.Drawing.Color.LightGray;
-            this.pictureBox.Location = new System.Drawing.Point(811, 145);
-            this.pictureBox.Name = "pictureBox";
-            this.pictureBox.Size = new System.Drawing.Size(310, 229);
-            this.pictureBox.TabIndex = 19;
-            this.pictureBox.TabStop = false;
-            // 
             // ProductUserControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -682,7 +672,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.dtgProductTypeList)).EndInit();
             this.productTypeInfo.ResumeLayout(false);
             this.productTypeInfo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -727,6 +716,7 @@
         private System.Windows.Forms.BindingSource bdsProductType;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn productTypeNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.BindingSource bdsProductModel;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn productNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn productTypeIdDataGridViewTextBoxColumn;
@@ -734,8 +724,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn stockDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn priceDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn cDescriptionDataGridViewTextBoxColumn;
-        private System.Windows.Forms.BindingSource bdsProductModel;
-        private System.Windows.Forms.PictureBox pictureBox;
-        private System.Windows.Forms.Label lblProductImagePreview;
     }
 }

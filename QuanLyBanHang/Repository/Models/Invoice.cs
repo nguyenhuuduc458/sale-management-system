@@ -25,6 +25,7 @@ namespace Repository.Models
         public int CustomerId { get; set; }
         public string C_Address { get; set; }
         public System.DateTime C_Date { get; set; }
+        public string C_Status { get; set; }
         public double Total { get; set; }
     
         public virtual Customer Customer { get; set; }

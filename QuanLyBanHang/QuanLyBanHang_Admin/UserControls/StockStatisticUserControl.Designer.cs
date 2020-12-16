@@ -28,30 +28,42 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.productList = new System.Windows.Forms.GroupBox();
             this.txtSearchProduct = new System.Windows.Forms.TextBox();
             this.lblSearchProduct = new System.Windows.Forms.Label();
             this.dtgProductList = new System.Windows.Forms.DataGridView();
+            this.bdsProduct = new System.Windows.Forms.BindingSource(this.components);
             this.statisticList = new System.Windows.Forms.GroupBox();
             this.btnStatistic = new System.Windows.Forms.Button();
             this.dtpTo = new System.Windows.Forms.DateTimePicker();
             this.lblTo = new System.Windows.Forms.Label();
             this.dtpFrom = new System.Windows.Forms.DateTimePicker();
             this.lblFrom = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Stock = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Date = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dtgStockLog = new System.Windows.Forms.DataGridView();
+            this.bdsStockLog = new System.Windows.Forms.BindingSource(this.components);
+            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cTimeStampDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.stockDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cDescriptionDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cImageDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.stockDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.priceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.productList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgProductList)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsProduct)).BeginInit();
             this.statisticList.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtgStockLog)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsStockLog)).BeginInit();
             this.SuspendLayout();
             // 
             // productList
@@ -90,7 +102,7 @@
             // 
             this.dtgProductList.AllowUserToAddRows = false;
             this.dtgProductList.AllowUserToDeleteRows = false;
-            this.dtgProductList.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dtgProductList.AutoGenerateColumns = false;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -101,9 +113,14 @@
             this.dtgProductList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dtgProductList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dtgProductList.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Id,
-            this.ProductName,
-            this.Stock});
+            this.idDataGridViewTextBoxColumn,
+            this.productNameDataGridViewTextBoxColumn,
+            this.cDescriptionDataGridViewTextBoxColumn,
+            this.cImageDataGridViewTextBoxColumn,
+            this.stockDataGridViewTextBoxColumn,
+            this.priceDataGridViewTextBoxColumn,
+            this.productTypeIdDataGridViewTextBoxColumn});
+            this.dtgProductList.DataSource = this.bdsProduct;
             this.dtgProductList.Location = new System.Drawing.Point(11, 71);
             this.dtgProductList.Name = "dtgProductList";
             this.dtgProductList.RowHeadersVisible = false;
@@ -111,6 +128,10 @@
             this.dtgProductList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtgProductList.Size = new System.Drawing.Size(1124, 374);
             this.dtgProductList.TabIndex = 4;
+            // 
+            // bdsProduct
+            // 
+            this.bdsProduct.DataSource = typeof(Repository.Models.Product);
             // 
             // statisticList
             // 
@@ -120,7 +141,7 @@
             this.statisticList.Controls.Add(this.lblTo);
             this.statisticList.Controls.Add(this.dtpFrom);
             this.statisticList.Controls.Add(this.lblFrom);
-            this.statisticList.Controls.Add(this.dataGridView1);
+            this.statisticList.Controls.Add(this.dtgStockLog);
             this.statisticList.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.statisticList.Location = new System.Drawing.Point(6, 460);
             this.statisticList.Name = "statisticList";
@@ -138,6 +159,7 @@
             this.btnStatistic.TabIndex = 19;
             this.btnStatistic.Text = "Xem";
             this.btnStatistic.UseVisualStyleBackColor = true;
+            this.btnStatistic.Click += new System.EventHandler(this.btnStatistic_Click);
             // 
             // dtpTo
             // 
@@ -179,11 +201,12 @@
             this.lblFrom.Text = "Từ:";
             this.lblFrom.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // dataGridView1
+            // dtgStockLog
             // 
-            this.dataGridView1.AllowUserToAddRows = false;
-            this.dataGridView1.AllowUserToDeleteRows = false;
-            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dtgStockLog.AllowUserToAddRows = false;
+            this.dtgStockLog.AllowUserToDeleteRows = false;
+            this.dtgStockLog.AutoGenerateColumns = false;
+            this.dtgStockLog.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -191,58 +214,118 @@
             dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Date,
-            this.dataGridViewTextBoxColumn3});
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle4;
-            this.dataGridView1.Location = new System.Drawing.Point(11, 71);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersVisible = false;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(1124, 285);
-            this.dataGridView1.TabIndex = 4;
+            this.dtgStockLog.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            this.dtgStockLog.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dtgStockLog.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.idDataGridViewTextBoxColumn1,
+            this.productIdDataGridViewTextBoxColumn,
+            this.cTimeStampDataGridViewTextBoxColumn,
+            this.stockDataGridViewTextBoxColumn1});
+            this.dtgStockLog.DataSource = this.bdsStockLog;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgStockLog.DefaultCellStyle = dataGridViewCellStyle5;
+            this.dtgStockLog.Location = new System.Drawing.Point(11, 71);
+            this.dtgStockLog.Name = "dtgStockLog";
+            this.dtgStockLog.RowHeadersVisible = false;
+            this.dtgStockLog.RowTemplate.Height = 24;
+            this.dtgStockLog.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dtgStockLog.Size = new System.Drawing.Size(1124, 285);
+            this.dtgStockLog.TabIndex = 4;
             // 
-            // Id
+            // bdsStockLog
             // 
-            this.Id.FillWeight = 71.36485F;
-            this.Id.HeaderText = "ProductId";
-            this.Id.Name = "Id";
-            this.Id.Visible = false;
+            this.bdsStockLog.DataSource = typeof(Repository.Models.StockLog);
             // 
-            // ProductName
+            // idDataGridViewTextBoxColumn1
             // 
-            this.ProductName.FillWeight = 131.458F;
-            this.ProductName.HeaderText = "Tên sản phẩm";
-            this.ProductName.Name = "ProductName";
+            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn1.HeaderText = "Id";
+            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
+            this.idDataGridViewTextBoxColumn1.Visible = false;
             // 
-            // Stock
+            // productIdDataGridViewTextBoxColumn
             // 
+            this.productIdDataGridViewTextBoxColumn.DataPropertyName = "ProductId";
+            this.productIdDataGridViewTextBoxColumn.HeaderText = "ProductId";
+            this.productIdDataGridViewTextBoxColumn.Name = "productIdDataGridViewTextBoxColumn";
+            this.productIdDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // cTimeStampDataGridViewTextBoxColumn
+            // 
+            this.cTimeStampDataGridViewTextBoxColumn.DataPropertyName = "C_TimeStamp";
+            dataGridViewCellStyle4.Format = "dd/MM/yyyy";
+            dataGridViewCellStyle4.NullValue = null;
+            this.cTimeStampDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle4;
+            this.cTimeStampDataGridViewTextBoxColumn.HeaderText = "Thời gian thay đổi";
+            this.cTimeStampDataGridViewTextBoxColumn.Name = "cTimeStampDataGridViewTextBoxColumn";
+            // 
+            // stockDataGridViewTextBoxColumn1
+            // 
+            this.stockDataGridViewTextBoxColumn1.DataPropertyName = "Stock";
+            this.stockDataGridViewTextBoxColumn1.HeaderText = "Số lượng tồn";
+            this.stockDataGridViewTextBoxColumn1.Name = "stockDataGridViewTextBoxColumn1";
+            // 
+            // idDataGridViewTextBoxColumn
+            // 
+            this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn.HeaderText = "Id";
+            this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
+            this.idDataGridViewTextBoxColumn.Visible = false;
+            this.idDataGridViewTextBoxColumn.Width = 81;
+            // 
+            // productNameDataGridViewTextBoxColumn
+            // 
+            this.productNameDataGridViewTextBoxColumn.DataPropertyName = "ProductName";
+            this.productNameDataGridViewTextBoxColumn.HeaderText = "Tên sản phẩm";
+            this.productNameDataGridViewTextBoxColumn.Name = "productNameDataGridViewTextBoxColumn";
+            this.productNameDataGridViewTextBoxColumn.Width = 600;
+            // 
+            // cDescriptionDataGridViewTextBoxColumn
+            // 
+            this.cDescriptionDataGridViewTextBoxColumn.DataPropertyName = "C_Description";
+            this.cDescriptionDataGridViewTextBoxColumn.HeaderText = "C_Description";
+            this.cDescriptionDataGridViewTextBoxColumn.Name = "cDescriptionDataGridViewTextBoxColumn";
+            this.cDescriptionDataGridViewTextBoxColumn.Visible = false;
+            this.cDescriptionDataGridViewTextBoxColumn.Width = 81;
+            // 
+            // cImageDataGridViewTextBoxColumn
+            // 
+            this.cImageDataGridViewTextBoxColumn.DataPropertyName = "C_Image";
+            this.cImageDataGridViewTextBoxColumn.HeaderText = "C_Image";
+            this.cImageDataGridViewTextBoxColumn.Name = "cImageDataGridViewTextBoxColumn";
+            this.cImageDataGridViewTextBoxColumn.Visible = false;
+            this.cImageDataGridViewTextBoxColumn.Width = 82;
+            // 
+            // stockDataGridViewTextBoxColumn
+            // 
+            this.stockDataGridViewTextBoxColumn.DataPropertyName = "Stock";
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.Stock.DefaultCellStyle = dataGridViewCellStyle2;
-            this.Stock.FillWeight = 144.28F;
-            this.Stock.HeaderText = "Số lượng tồn (hiện tại)";
-            this.Stock.Name = "Stock";
+            this.stockDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
+            this.stockDataGridViewTextBoxColumn.HeaderText = "SL tồn (hiện tại)";
+            this.stockDataGridViewTextBoxColumn.Name = "stockDataGridViewTextBoxColumn";
+            this.stockDataGridViewTextBoxColumn.Width = 223;
             // 
-            // Date
+            // priceDataGridViewTextBoxColumn
             // 
-            this.Date.HeaderText = "Thời gian thay đổi";
-            this.Date.Name = "Date";
+            this.priceDataGridViewTextBoxColumn.DataPropertyName = "Price";
+            this.priceDataGridViewTextBoxColumn.HeaderText = "Price";
+            this.priceDataGridViewTextBoxColumn.Name = "priceDataGridViewTextBoxColumn";
+            this.priceDataGridViewTextBoxColumn.Visible = false;
+            this.priceDataGridViewTextBoxColumn.Width = 82;
             // 
-            // dataGridViewTextBoxColumn3
+            // productTypeIdDataGridViewTextBoxColumn
             // 
-            this.dataGridViewTextBoxColumn3.FillWeight = 144.28F;
-            this.dataGridViewTextBoxColumn3.HeaderText = "Số lượng tồn";
-            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            this.productTypeIdDataGridViewTextBoxColumn.DataPropertyName = "ProductTypeId";
+            this.productTypeIdDataGridViewTextBoxColumn.HeaderText = "ProductTypeId";
+            this.productTypeIdDataGridViewTextBoxColumn.Name = "productTypeIdDataGridViewTextBoxColumn";
+            this.productTypeIdDataGridViewTextBoxColumn.Visible = false;
+            this.productTypeIdDataGridViewTextBoxColumn.Width = 81;
             // 
             // StockStatisticUserControl
             // 
@@ -256,9 +339,11 @@
             this.productList.ResumeLayout(false);
             this.productList.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgProductList)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsProduct)).EndInit();
             this.statisticList.ResumeLayout(false);
             this.statisticList.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtgStockLog)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsStockLog)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -270,16 +355,24 @@
         private System.Windows.Forms.TextBox txtSearchProduct;
         private System.Windows.Forms.Label lblSearchProduct;
         private System.Windows.Forms.GroupBox statisticList;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dtgStockLog;
         private System.Windows.Forms.Button btnStatistic;
         private System.Windows.Forms.DateTimePicker dtpTo;
         private System.Windows.Forms.Label lblTo;
         private System.Windows.Forms.DateTimePicker dtpFrom;
         private System.Windows.Forms.Label lblFrom;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Id;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ProductName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Stock;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Date;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private System.Windows.Forms.BindingSource bdsProduct;
+        private System.Windows.Forms.BindingSource bdsStockLog;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cTimeStampDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn stockDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cDescriptionDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cImageDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn stockDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn priceDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productTypeIdDataGridViewTextBoxColumn;
     }
 }
