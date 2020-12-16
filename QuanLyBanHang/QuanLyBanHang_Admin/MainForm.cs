@@ -1,4 +1,5 @@
 ﻿using QuanLyBanHang_Admin.UserControls;
+using QuanLyBanHang_Admin.UserControls.ComboUserControl;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -30,6 +31,7 @@ namespace QuanLyBanHang_Admin
 
         private void btnCombo_Click(object sender, EventArgs e)
         {
+            loadUserControl(contentPanel, new ComboUserControl());
         }
 
         private void btnInvoice_Click(object sender, EventArgs e)

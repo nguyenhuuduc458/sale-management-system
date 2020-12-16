@@ -70,6 +70,24 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UserControls\ComboUserControl\ComboDetailInsertForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserControls\ComboUserControl\ComboDetailInsertForm.Designer.cs">
+      <DependentUpon>ComboDetailInsertForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ComboUserControl\ComboDetailUpdateForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserControls\ComboUserControl\ComboDetailUpdateForm.Designer.cs">
+      <DependentUpon>ComboDetailUpdateForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ComboUserControl\ComboUserControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\ComboUserControl\ComboUserControl.Designer.cs">
+      <DependentUpon>ComboUserControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\InvoiceUserControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -100,6 +118,15 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="UserControls\ComboUserControl\ComboDetailInsertForm.resx">
+      <DependentUpon>ComboDetailInsertForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\ComboUserControl\ComboDetailUpdateForm.resx">
+      <DependentUpon>ComboDetailUpdateForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\ComboUserControl\ComboUserControl.resx">
+      <DependentUpon>ComboUserControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UserControls\InvoiceUserControl.resx">
       <DependentUpon>InvoiceUserControl.cs</DependentUpon>
     </EmbeddedResource>
@@ -109,6 +136,7 @@
     <EmbeddedResource Include="UserControls\StockStatisticUserControl.resx">
       <DependentUpon>StockStatisticUserControl.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="Properties\DataSources\Repository.Models.Combo.datasource" />
     <None Include="Properties\DataSources\Repository.Models.Invoice.datasource" />
     <None Include="Properties\DataSources\Repository.Models.InvoiceDetail_Combo.datasource" />
     <None Include="Properties\DataSources\Repository.Models.InvoiceDetail_Product.datasource" />
