@@ -7,7 +7,7 @@
 <!-- NAVIGATION -->
 <nav id="navigation">
     <!-- container -->
-    <div class="container-fluid" >
+    <div class="container-fluid">
         <!-- responsive-nav -->
         <div id="responsive-nav">
             <!-- NAV -->
@@ -26,12 +26,10 @@
     <!-- /container -->
 </nav>
 <!-- /NAVIGATION -->
-
 <!-- SECTION -->
 <div class="section" id="divDisplayProduct">
 </div>
 <!-- /SECTION -->
-
 <!-- HOT DEAL SECTION -->
 <div id="hot-deal" class="section">
     <!-- container -->
@@ -77,7 +75,6 @@
     <!-- /container -->
 </div>
 <!-- /HOT DEAL SECTION -->
-
 <!-- SECTION -->
 <div class="section">
     <!-- container -->
@@ -104,27 +101,27 @@
                                     if (item.Stock > 0)
                                     {
                                         var imgUrl = "/Content/img/" + @item.C_Image;
-                                        <div class="product">
-                                            <div class="product-img">
-                                                <img src=@Url.Content(@imgUrl) alt="">
-                                                <div class="product-label">
-                                                    <span class="new">NEW</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-body">
-                                                <p class="product-category">Danh mục</p>
-                                                <h3 class="product-name"><a href="@Url.Action("Detail", "Product", new { id = @item.Id})">@item.ProductName</a></h3>
-                                                <h4 class="product-price">@item.Price.ToString("N0")đ</h4>
-                                                <div class="product-btns">
-                                                    <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
-                                                    <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>
-                                                    <button class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp">quick view</span></button>
-                                                </div>
-                                            </div>
-                                            <div class="add-to-cart">
-                                                <button class="add-to-cart-btn btnAddToCart" data-productId="@item.Id.ToString()"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                                            </div>
+                                <div class="product">
+                                    <div class="product-img">
+                                        <img src=@Url.Content(@imgUrl) alt="">
+                                        <div class="product-label">
+                                            <span class="new">NEW</span>
                                         </div>
+                                    </div>
+                                    <div class="product-body">
+                                        <p class="product-category">Danh mục</p>
+                                        <h3 class="product-name"><a href="@Url.Action("Detail", "Product", new { id = @item.Id})">@item.ProductName</a></h3>
+                                        <h4 class="product-price">@item.Price.ToString("N0")đ</h4>
+                                        <div class="product-btns">
+                                            <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
+                                            <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>
+                                            <button class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp">quick view</span></button>
+                                        </div>
+                                    </div>
+                                    <div class="add-to-cart">
+                                        <button class="add-to-cart-btn btnAddToCart" data-productId="@item.Id.ToString()"><i class="fa fa-shopping-cart"></i> add to cart</button>
+                                    </div>
+                                </div>
                                     }
 
                                 }
@@ -147,14 +144,33 @@
     $(document).ready(function () {
 
         //filter product
-        $("#btnFilter").on('click', function () {
+        $("#btnFilter").on('click', function (e) {
+            e.preventDefault()
             var searchString = $("#txtSearchString").val();
-            if (searchString == "") {
-                loadProduct(null)
+            if (searchString != "") {
+               loadProduct3(searchString);
             } else {
-                loadProduct(searchString);
+                localStorage.setItem("activeTab", 0)
             }
         })
+
+        //load product
+        var loadProduct3 = function (searchString) {
+            $.ajax({
+                type: "Post",
+                url: "/Home/FilterItem",
+                data: { productName: searchString },
+                success: function (response) {
+                    if (response == "") {
+                        $("#divDisplayProduct").html("<h4 style='text-align:center'><i>Không có sản phẩm phù hợp với nội dung tìm kiếm</i></h4>");
+                    } else {
+                        $("#divDisplayProduct").html(response);
+                        $.rloader({ src: '/Content/js/slick.min.js' });
+                    }
+
+                }
+            })
+        }
 
         //load category when click navigation
         var loadCategory = function (categoryId) {
@@ -174,11 +190,11 @@
             $('.nav-list li.active').removeClass('active');
             $(this).addClass('active');
             var activeIndex = $(this).index();
-            localStorage.setItem('activeTab',activeIndex);
+            localStorage.setItem('activeTab', activeIndex);
             var categoryId = $(this).attr("value");
             loadCategory(categoryId)
         });
-   
+
 
         // add to cart
         $(".btnAddToCart").click(function (e) {
@@ -204,20 +220,23 @@
                     location.reload();
                 }
             })
-          
+
         })
 
         //active tab by localstorage
-        var activeIndex = localStorage.getItem('activeTab');
-        if (Number.isNaN(activeIndex)) {
-            console.log('nothing stored');
-            $('.nav-list li:nth-child(' + 1 + ')').addClass('active');
-        } else {
-            $(".nav-list li.active").removeClass("active");
-            ++activeIndex
-            $('.nav-list li:nth-child(' + activeIndex + ')').addClass('active');
-            var categoryId = $(".nav-list li.active").attr("value");
-            loadCategory(categoryId)
+        var searchString = $("#txtSearchString").val();
+        if (searchString == "") {
+            var activeIndex = localStorage.getItem('activeTab');
+            if (Number.isNaN(activeIndex)) {
+                console.log('nothing stored');
+                $('.nav-list li:nth-child(' + 1 + ')').addClass('active');
+            } else {
+                $(".nav-list li.active").removeClass("active");
+                ++activeIndex
+                $('.nav-list li:nth-child(' + activeIndex + ')').addClass('active');
+                var categoryId = $(".nav-list li.active").attr("value");
+                loadCategory(categoryId)
+            }
         }
     })
 </script>

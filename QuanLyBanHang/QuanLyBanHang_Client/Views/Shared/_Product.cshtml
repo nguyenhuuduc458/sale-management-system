@@ -38,7 +38,7 @@
                                 <div class="product-body">
                                     <p class="product-category">Danh mục</p>
                                     <h3 class="product-name">@Html.ActionLink(@item.ProductName, "Detail", "Product", new { id = @item.Id }, null)</h3>
-                                    <h4 class="product-price">@item.Price.ToString("N2")đ</h4>
+                                    <h4 class="product-price">@item.Price.ToString("N0")đ</h4>
                                     <div class="product-btns">
                                         <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
                                         <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>

@@ -62,6 +62,33 @@ namespace Service
             return comboRepository.GetById(id.GetValueOrDefault());
         }
 
+        
+        public SearchModel filterItem(string productName)
+        {
+            SearchModel searchModel = null;
+            if(productName.ToLower().Contains("Combo".ToLower()))
+            {
+                var combos = getAllCombo().Where(t => t.ComboName.ToLower().Contains(productName.ToLower())).ToList();
+                searchModel = new SearchModel
+                {
+                    Products = null,
+                    Combos = combos.Count() > 0 ? combos : null,
+                    isCombo = true
+                };
+                return searchModel;
+            } else
+            {
+                var proudcts = getAllProduct(productName).ToList();
+                searchModel = new SearchModel
+                {
+                    Products = proudcts.Count() > 0 ? proudcts : null,
+                    Combos = null,
+                    isCombo = false
+                };
+                return searchModel;
+            }
+        }
+
         public bool checkQuantityProductOfCombo(Combo combo, int quantity) // quantity: số lượng combo
         {
             if (combo == null) return false;

@@ -3,6 +3,7 @@
 }
 @{ 
     string username = null;
+    var isVisibility = Session["cart"] == null ? "Visibility: hidden" : "" ;
 }
 @if (Session["username"] != null)
 {
@@ -123,19 +124,16 @@
                     <div class="col-sm-12 col-md-6 text-right" style="float:left">
                         <button class="btn btn-lg btn-block btn-default text-uppercase" id="btnShopping">< Tiếp tục mua sắm</button>
                     </div>
-                    @if (Session["cart"] != null)
-                    {
-                        
-                        <div class="col-sm-12 col-md-6 text-right" style="float:right">
-                            <button class="btn btn-lg btn-block btn-success text-uppercase" id="btnCheckout">Thanh toán ></button>
-                        </div>
-                    }
+                    <div class="col-sm-12 col-md-6 text-right" style="float:right; @isVisibility">
+                        <button class="btn btn-lg btn-block btn-success text-uppercase btnCheckout">Thanh toán ></button>
+                    </div>
                 </div>
             </div>
     </div>
 </div>
 <script>
     $(document).ready(function () {
+        $(".header-search").css('visibility', 'hidden')
         $(".btnDelete").on('click', function () {
             var isConfirm = confirm("Bạn có chắc muốn xóa sản phẩm này không ?");
             var productId = $(this).attr("data-productId")
@@ -175,19 +173,14 @@
             };
         };
 
-        //check key press
-        //$(".quantity").keypress(debounce(function () {
-        //    var quantity = $(this).val();
-        //    alert(quantity)
-        //}, 500))
-
-        $(".quantity").change(debounce(function () {
+        $(".quantity").on('change keypress keyup', debounce(function () {
             var quantity = $(this).val();
             var isCombo = $(this).attr("data-isCombo");
             var productId = $(this).attr("data-productId");
             console.log(quantity, isCombo, productId)
             if (quantity <= 0) {
                 alert("Số lượng sản phẩm không hợp lệ")
+                $(this).val(1);
             } else {
                 $.ajax({
                     type: "Post",
@@ -198,6 +191,7 @@
                             location.reload();
                         } else {
                             alert(response.message)
+                            $(this).val(1);
                         }
                     },
                     error: function (response) {
@@ -206,10 +200,10 @@
                     }
                 })
             }
-        }, 250))
+        }, 500))
 
         //checkout buttn click
-        $("#btnCheckout").on('click', function () {
+        $(".btnCheckout").on('click', function () {
             var session = $("#txtSession").val();
             if (session == "") {
                 alert("Vui lòng đăng nhập trước khi thanh toán")

@@ -107,6 +107,7 @@
     <Compile Include="Repositories\Repository.cs" />
     <Compile Include="ViewModels\ComparativeModel.cs" />
     <Compile Include="ViewModels\Item.cs" />
+    <Compile Include="ViewModels\SearchModel.cs" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
