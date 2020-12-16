@@ -1,4 +1,13 @@
-﻿<header>
+﻿@{
+    string username = null;
+}
+@if (Session["username"] != null)
+{
+    username = Session["username"].ToString();
+}
+<input type="hidden" id="txtSession" value="@username" />
+
+<header>
     <!-- TOP HEADER -->
     <div id="top-header">
         <div class="container">
@@ -102,7 +111,7 @@
                                                 if (!item.isCombo)
                                                 {
                                                     var img = "/Content/img/" + item.Product.C_Image;
-                                                    var amount = item.Product.Price * item.Quantity;
+                                                    double amount = item.Product.Price * item.Quantity;
                                                     <div class="product-widget">
                                                         <div class="product-img">
                                                             <img src=@Url.Content(@img) alt="">
@@ -144,7 +153,7 @@
                                         <input type="hidden" value="@cartSize" id="productNumber" />
                                         <div class="cart-btns">
                                             @Html.ActionLink("Xem giỏ hàng", "Detail", "Cart", null, null)
-                                            <a href="#">Thanh toán<i class="fa fa-arrow-circle-right"></i></a>
+                                            <a href="#" id="btnCheckout">Thanh toán<i class="fa fa-arrow-circle-right"></i></a>
                                         </div>
                                     </div>
                                 }
@@ -210,5 +219,16 @@
                 })
             }
         })
+
+        //checkout
+        $("#btnCheckout").on('click', function () {
+            var session = $("#txtSession").val();
+            if (session == "") {
+                alert("Vui lòng đăng nhập trước khi thanh toán")
+            } else {
+                window.location.href = "/Cart/Checkout";
+            }
+        })
+       
     });
 </script>

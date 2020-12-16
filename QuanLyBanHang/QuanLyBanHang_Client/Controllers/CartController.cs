@@ -185,32 +185,71 @@ namespace QuanLyBanHang.Controllers
             return Json(new { message = "Xóa sản phẩm thất bại", success = false });
         }
 
+        [HttpPost]
+        public ActionResult UpdateCart(int id, int quantity, bool isCombo)
+        {
+            //if(Session["username"] == null)
+            //{
+            //    return Json(new { message = "Vui đăng nhập trước khi thành toán", sucess = false});
+            //} 
+
+            // update cart
+            if(Session["cart"] == null)
+            {
+                return Json(new { message = "Vui đăng thêm sản phẩm trước khi thanh toán", sucess = false });
+            } else
+            {
+                List<Item> cart = (List<Item>)Session["cart"];
+                int index = isExist(id, isCombo);
+                var oldQuantity = cart[index].Quantity;
+                var newQuantity = quantity;
+
+                if (index != -1)
+                {
+                    if (isCombo)
+                    {
+                        // check quantity of combo validate
+                        if (!_service.checkQuantityProductOfCombo(cart[index].Combo, newQuantity))
+                        {
+                            return Json(new { message = "Số lượng sản phẩm không đủ để đặt combo", success = false, value = oldQuantity, JsonRequestBehavior.AllowGet });
+                        }
+
+                    }
+                    else
+                    {
+                        // check quantity of product validate
+                        if (cart[index].Product.Stock < newQuantity)
+                        {
+                            return Json(new { message = "Số lượng sản phẩm tồn kho hiện không đủ để thực hiện giao dịch", success = false, value = oldQuantity, JsonRequestBehavior.AllowGet });
+                        }
+                    }
+                }
+
+                //udapte cart item when validate
+                cart[index].Quantity = newQuantity;
+                Session["cart"] = cart;
+                return Json(new { message = "Thêm thành công", success = true, value = newQuantity, JsonRequestBehavior.AllowGet });
+            }
+
+
+        }
+
         private int isExist(int id, bool isCombo)
         {
             List<Item> carts = (List<Item>)Session["cart"];
             for (int i = 0; i < carts.Count; i++)
             {
-                if(isCombo)
+                if(isCombo && carts[i].isCombo)
                 {
-                    if(carts[i].Combo == null)
+                    if (carts[i].Combo.Id == id)
                     {
-                        return -1;
-                    } else
-                    {
-                        if (carts[i].Combo.Id == id)
-                        {
-                            return i;
-                        }
+                        return i;
                     }
-                } else
+                } else if(!carts[i].isCombo)
                 {
-                    if(carts[i].Product == null)
+                    if (carts[i].Product.Id == id)
                     {
-                        return -1;
-                    } else
-                    {
-                        if (carts[i].Product.Id == id)
-                            return i;
+                        return i;
                     }
                 }
             }
