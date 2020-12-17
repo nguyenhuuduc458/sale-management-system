@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Repository.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,7 @@ namespace Repository.ViewModels
 {
     public class TrackingOrderModel
     {
-        public List<MyOrderModel> orderModel { get; set; }
+        public List<Invoice> orderModel { get; set; }
         public bool isHavingOrder { get; set; }
 
     }

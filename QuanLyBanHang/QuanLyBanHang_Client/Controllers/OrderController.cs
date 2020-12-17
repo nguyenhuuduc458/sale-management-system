@@ -38,5 +38,11 @@ namespace QuanLyBanHang_Client.Controllers
         }
 
 
+        [HttpPost]
+        public ActionResult getInvoiceDetail(int invoiceId)
+        {
+            return null;
+        }
+
     }
 }

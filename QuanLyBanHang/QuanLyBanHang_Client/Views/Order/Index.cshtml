@@ -1,7 +1,9 @@
-﻿@*@model Repository.ViewModels.TrackingOrderModel;
-
+﻿
 @{
     ViewBag.Title = "Đơn hàng của tôi";
+    var model = Model as Repository.ViewModels.TrackingOrderModel;
+    var invoices = model.orderModel;
+    var isHavingOrder = model.isHavingOrder;
 }
 
 <h3>Đơn hàng của tôi</h3>
@@ -50,12 +52,43 @@
                     @item.invoices.Total.ToString("N0") đ
                 </td>
                 <td>
-                    @*@item.invoices.C_Status*@ Đang xử lý
+                   @*item.invoices.C_Status*@ Đang xử lý
                 </td>
                 <td>
-                    <Button class="btn btn-success" id="btnInvoiceDetail" data-invoiceId="@item.invoices.Id">Chi tiết</Button>
+                    <Button class="btn btn-success btnInvoiceDetail" data-invoiceId="@item.invoices.Id">Chi tiết</Button>
                 <td>
             </tr>
     }
     </tbody>
-</table>*@
+</table>
+
+<!--Detail order model-->
+<div id="invoiceDetailDetail" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Thông tin chi tiết đơn hàng</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div id="displayModalData" class="modal-body">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        $(".header-search").css('visibility', 'hidden')
+
+        // show order detail
+        $(".btnInvoiceDetail").on('click', function () {
+            var invoiceId = $(this).attr("data-invoiceId");
+
+        })
+    })
+</script>

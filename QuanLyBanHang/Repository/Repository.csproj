@@ -107,9 +107,9 @@
     <Compile Include="Repositories\Repository.cs" />
     <Compile Include="ViewModels\ComparativeModel.cs" />
     <Compile Include="ViewModels\InvoiceComboModel.cs" />
+    <Compile Include="ViewModels\InvoiceDetailModel.cs" />
     <Compile Include="ViewModels\InvoiceProductModel.cs" />
     <Compile Include="ViewModels\Item.cs" />
-    <Compile Include="ViewModels\MyOrderModel.cs" />
     <Compile Include="ViewModels\SearchModel.cs" />
     <Compile Include="ViewModels\TrackingOrderModel.cs" />
   </ItemGroup>
