@@ -1,0 +1,61 @@
+﻿@*@model Repository.ViewModels.TrackingOrderModel;
+
+@{
+    ViewBag.Title = "Đơn hàng của tôi";
+}
+
+<h3>Đơn hàng của tôi</h3>
+<br />
+<table class="table table-responsive">
+    <thead class="thead-dark">
+        <tr>
+            <th>
+                Mã đơn hàng
+            </th>
+            <th>
+                Ngày mua
+            </th>
+            <th>
+                Tổng tiền
+            </th>
+            <th>
+                Trạng thái đơn hàng
+            </th>
+            <th>
+                Hành động
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.isHavingOrder)
+        {
+            <tr>
+                <td colspan="6" style="text-align:center"><i>Chưa có dơn hàng nào</i></td>
+            </tr>
+        }
+
+        @foreach (var item in Model.orderModel)
+        {
+            <tr>
+                <td>
+                    @item.invoices.Id
+                </td>
+                <td>
+                    @{
+                        var date = String.Format("{0:dd/MM/yyyy}", @item.invoices.C_Date);
+                    }
+                    @date
+                </td>
+                <td>
+                    @item.invoices.Total.ToString("N0") đ
+                </td>
+                <td>
+                    @*@item.invoices.C_Status*@ Đang xử lý
+                </td>
+                <td>
+                    <Button class="btn btn-success" id="btnInvoiceDetail" data-invoiceId="@item.invoices.Id">Chi tiết</Button>
+                <td>
+            </tr>
+    }
+    </tbody>
+</table>*@

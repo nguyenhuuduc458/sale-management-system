@@ -20,17 +20,19 @@
                 <li><a href="#"><i class="fa fa-dollar"></i> USD</a></li>
                 @if (Session["username"] == null)
                 {
-                    <li><a data-toggle="modal" href="#loginAndRegisterModal"><i class="fa fa-user-o"></i>Tài khoản của tôi</a></li>
+                    <li><a data-toggle="modal" href="#loginAndRegisterModal"><i class="fa fa-user-o"></i>Đăng nhập</a></li>
                 }
                 else
                 {
+                    var customerId = Session["customerId"].ToString();
                     <li class="dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fa fa-user-o"></i> @Session["Name"]
                         </a>
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown" style="margin-left:15px">
-                            <a class="dropdown-item" href="@Url.Action("Logout","Account")" style="color: black;margin-left:40px">Đăng xuất</a>
-                        </div>
+                        <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown" style="margin-left:15px">
+                            <li class="dropdown-item"><a href="@Url.Action("Index", "Order", new { id = customerId })" style="color: black;margin-left:20px">Đơn hàng của tôi</a></li>
+                            <li class="dropdown-item"><a href="@Url.Action("Logout","Account")" style="color: black;margin-left:40px">Đăng xuất</a></li>
+                        </ul>
                     </li>
                 }
             </ul>
@@ -65,16 +67,6 @@
                 <!-- ACCOUNT -->
                 <div class="col-md-3 clearfix">
                     <div class="header-ctn">
-                        <!-- Wishlist -->
-                        @*<div>
-                            <a href="#">
-                                <i class="fa fa-heart-o"></i>
-                                <span>Yêu thích</span>
-                                <div class="qty">0</div>
-                            </a>
-                        </div>*@
-                        <!-- /Wishlist -->
-                        <!-- Cart -->
                         @{
 
                             var carts = Session["cart"] != null ? (List<Repository.ViewModels.Item>)Session["cart"] : null;

@@ -1,4 +1,5 @@
 ﻿using Repository.Repositories;
+using Repository.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,6 +22,10 @@ namespace Service
         }
 
         #region CLIENT
+        public TrackingOrderModel  getOrdersOfCustomer  (int customerId)
+        {
+            return invoiceRepository.getMyOrder(customerId);
+        }
         #endregion
 
         #region ADMIN

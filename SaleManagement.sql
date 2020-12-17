@@ -183,5 +183,9 @@ VALUES (1, 16, 1, 160000, 160000 ),
 
 SELECT * FROM Combo
 select * from combo_product
+select * from customer
+use SaleManagement
+select * from product
+
 
 
