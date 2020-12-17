@@ -161,6 +161,7 @@
     <Content Include="Views\Cart\Detail.cshtml" />
     <Content Include="Views\Order\Index.cshtml" />
     <Content Include="Views\Shared\_InvoiceDetail.cshtml" />
+    <Content Include="Views\Cart\CheckOut.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

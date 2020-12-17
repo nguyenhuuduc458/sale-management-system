@@ -105,6 +105,7 @@
     <Compile Include="Repositories\InvoiceRepository.cs" />
     <Compile Include="Repositories\ProductRepository.cs" />
     <Compile Include="Repositories\Repository.cs" />
+    <Compile Include="Repositories\StockLogRepository.cs" />
     <Compile Include="ViewModels\ComparativeModel.cs" />
     <Compile Include="ViewModels\InvoiceComboModel.cs" />
     <Compile Include="ViewModels\InvoiceDetailModel.cs" />

@@ -262,5 +262,123 @@ namespace QuanLyBanHang.Controllers
             return View();
         }
 
+        public ActionResult CheckOut()
+        {
+            return View();
+        }
+
+        public int ParseSessionUserId()
+        {
+            return Int32.Parse(Session["customerId"].ToString());
+        }
+
+
+        [HttpPost]
+        public ActionResult CheckOut(string address)
+        {
+            if(!string.IsNullOrEmpty(Session["customerId"].ToString()))
+            {
+                
+                List<Item> list = Session["cart"] as List<Item>;
+                //lần 1 kiểm tra số lượng tồn của toàn bộ giỏ hàng, trả về json nếu thiếu, set quantity về tối đa, nếu quantity = 0 thì remove khỏi cart
+                foreach (Item i in list)
+                {
+                    //Create Invoice Combo Detail
+                    if (i.isCombo)
+                    {
+                        if (!_service.checkQuantityProductOfCombo(i.Combo, i.Quantity))
+                        {
+                            //Thông báo ko đủ số lượng và set lại quantity cho item
+                            int idProduct = _service.getQuantityProductNotEnough(i.Combo, i.Quantity);
+                            i.Quantity = _service.getProductById(idProduct).Stock;
+                            Product p = _service.getProductById(idProduct);
+                            //xóa khỏi giỏ hàng nếu quantity = 0
+                            if (i.Quantity == 0)
+                                list.Remove(i);
+                            Session["cart"] = list;
+                            return Json(new
+                            {
+                                message = "Tạo đơn hàng không thành công: " + p.ProductName + "không đủ số lượng tồn để tạo đơn hàng." +
+                                                        " Bạn sẽ được điều hướng trở lại trang chi tiết đơn hàng(số lượng của sản phẩm sẽ được đặt thành tối đa số lượng hiện tại còn trong kho)" +
+                                                         ". Xin lỗi vì sự bất tiện này",
+                                success = false,
+                                JsonRequestBehavior.AllowGet
+                            });
+                        }
+                    }
+
+                    //Create Invoice Product Detail
+                    else
+                    {
+                        if (!_service.checkQuantityProductById(i.Product.Id, i.Quantity))
+                        {
+                            //Thông báo ko đủ số lượng và set lại quantity cho item
+                            i.Quantity = _service.getProductById(i.Product.Id).Stock;
+                            Session["cart"] = list;
+                            if (i.Quantity == 0)
+                                list.Remove(i);
+                            return Json(new
+                            {
+                                message = "Tạo đơn hàng không thành công: " + i.Product.ProductName + "không đủ số lượng tồn để tạo đơn hàng." +
+                                                        " Bạn sẽ được điều hướng trở lại trang chi tiết đơn hàng(số lượng của sản phẩm sẽ được đặt thành tối đa số lượng hiện tại còn trong kho)" +
+                                                         ". Xin lỗi vì sự bất tiện này",
+                                success = false,
+                                JsonRequestBehavior.AllowGet
+                            });
+                        }
+                    }
+                }
+                //lần 2 tạo hóa đơn và chi tiết hóa đơn, viết log, trừ số lượng tồn và trả json
+                //Create Invoice
+                Invoice invoice = new Invoice();
+                invoice.C_Date = DateTime.Now;
+                invoice.C_Address = address;
+                invoice.CustomerId = ParseSessionUserId();
+                invoice.Total = 0;
+                _service.AddInvoice(invoice);
+
+                foreach (Item i in list)
+                {
+                    //Create Invoice Combo Detail
+                    if (i.isCombo)
+                    {
+                        InvoiceDetail_Combo detail = new InvoiceDetail_Combo();
+                        detail.ComboId = i.Combo.Id;
+                        detail.InvoiceId = invoice.Id;
+                        detail.Quantity = i.Quantity;
+                        detail.UnitPrice = i.Combo.Total;
+                        detail.Amount = i.Quantity * i.Combo.Total;
+                        _service.AddInvoiceDetailCombo(detail);
+                        
+                    }
+
+                    //Create Invoice Product Detail
+                    else
+                    {
+                        InvoiceDetail_Product detail = new InvoiceDetail_Product();
+                        detail.InvoiceId = invoice.Id;
+                        detail.ProductId = i.Product.Id;
+                        detail.Quantity = i.Quantity;
+                        detail.UnitPrice = i.Product.Price;
+                        detail.Amount = i.Product.Price * i.Quantity;
+
+                        _service.AddInvoiceDetailProduct(detail);
+
+                        invoice.Total = detail.Amount;
+                        
+                    }   
+                }
+                _service.UpdateInvoice(invoice);
+                Session.Remove("cart");
+
+                return Json(new { message = "Tạo đơn hàng thành công", success = true, JsonRequestBehavior.AllowGet });
+            }
+            //Chưa đăng nhập
+            else
+            {
+                return RedirectToAction("Detail","Cart");
+            }
+            
+        }
     }
 }
