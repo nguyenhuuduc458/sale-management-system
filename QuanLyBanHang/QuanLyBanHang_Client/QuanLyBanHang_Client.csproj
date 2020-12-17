@@ -158,6 +158,7 @@
     <Content Include="Views\Shared\_Combo.cshtml" />
     <Content Include="Views\Product\ComboDetail.cshtml" />
     <Content Include="Views\Cart\Detail.cshtml" />
+    <Content Include="Views\Cart\CheckOut.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
