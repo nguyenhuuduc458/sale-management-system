@@ -29,6 +29,21 @@ namespace Service
         {
             return stockLogRepository.getStockLogByProductIdFromTo(productId, from, to);
         }
+
+        public int getIdByProductIdAndDate(DateTime date, int id)
+        {
+            return stockLogRepository.getIdByProductIdAndDate(date, id);
+        }
+
+        public void AddStockLog(StockLog s)
+        {
+            stockLogRepository.Add(s);
+        }
+
+        public void UpdateStockLog(StockLog s)
+        {
+            stockLogRepository.Update(s);
+        }
         #endregion
 
         #region Client
