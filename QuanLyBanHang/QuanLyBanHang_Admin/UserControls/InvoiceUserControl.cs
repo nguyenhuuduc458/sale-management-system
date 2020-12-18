@@ -38,7 +38,7 @@ namespace QuanLyBanHang_Admin.UserControls
             bdsInvoice.DataSource = listInvoiceOrigin;
             dtgInvoiceList.Refresh();
 
-            if (listInvoiceOrigin != null)
+            if (listInvoiceOrigin != null && listInvoiceOrigin.Count != 0)
             {
                 int invoiceid = listInvoiceOrigin.FirstOrDefault().Id;
                 if(invoiceid != 0)

@@ -19,6 +19,7 @@ namespace QuanLyBanHang_Admin.UserControls
         private OpenFileDialog openFileDialog = new OpenFileDialog();
         private ProductService productService = new ProductService();
         private ProductTypeService productTypeService = new ProductTypeService();
+        private StockLogService stockLogService = new StockLogService();
         #endregion
 
         public ProductUserControl()
@@ -91,7 +92,23 @@ namespace QuanLyBanHang_Admin.UserControls
                 SetEmpty();
             }
         }
-        
+        private void UpdateStockLog(Product product)
+        { 
+            StockLog s = new StockLog();
+            s.C_TimeStamp = DateTime.Now;
+            s.ProductId = product.Id;
+            s.Stock = product.Stock;
+            int idLog = stockLogService.getIdByProductIdAndDate(s.C_TimeStamp, s.ProductId);
+            if (idLog == 0)
+            {
+                stockLogService.AddStockLog(s);
+            }
+            else
+            {
+                s.Id = idLog;
+                stockLogService.UpdateStockLog(s);
+            }
+        }
         private void btnInsertProduct_Click(object sender, EventArgs e)
         {
             Product product = new Product();
@@ -107,6 +124,7 @@ namespace QuanLyBanHang_Admin.UserControls
                 productService.Add(product);
                 MessageBox.Show("Thêm sản phẩm thành công.");
                 loadData();
+                UpdateStockLog(product);
             }
             else
             {
@@ -128,6 +146,7 @@ namespace QuanLyBanHang_Admin.UserControls
                 productService.Update(product);
                 MessageBox.Show("Sửa đổi sản phẩm thành công.");
                 loadData();
+                UpdateStockLog(product);
             }
             else
             {

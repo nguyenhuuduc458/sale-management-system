@@ -35,7 +35,7 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
             bdsCombo.DataSource = comboService.getAllCombo(null);
             if (currentCombo != null)
             {
-                txtTotal.Text = comboProductService.getTotalAmountByComboId(currentCombo.Id).ToString("N0");
+                txtTotal.Text = comboProductService.getAllModelByComboId(currentCombo.Id).Sum(c => c.Amount).ToString("N0"); ;
             }
             else
             {
@@ -57,7 +57,8 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
                 txtComboName.Text = combo.ComboName;
                 txtComboImage.Text = combo.C_Image;
                 bdsComboProductModel.DataSource = comboProductService.getAllModelByComboId(combo.Id);
-                txtTotal.Text = comboProductService.getTotalAmountByComboId(currentCombo.Id).ToString("N0");
+                //txtTotal.Text = comboProductService.getTotalAmountByComboId(currentCombo.Id).ToString("N0");
+                txtTotal.Text = comboProductService.getAllModelByComboId(combo.Id).Sum(c => c.Amount).ToString("N0");
             }
             else
             {
