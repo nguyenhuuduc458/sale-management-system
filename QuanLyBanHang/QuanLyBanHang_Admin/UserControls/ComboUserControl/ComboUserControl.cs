@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -32,17 +32,13 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
 
         public void loadData()
         {
-            //MessageBox.Show("DATA LOAD!");
             bdsCombo.DataSource = comboService.getAllCombo(null);
             if (currentCombo != null)
             {
-                MessageBox.Show("DATA LOAD!");
-                bdsComboProductModel.DataSource = comboProductService.getAllModelByComboId(currentCombo.Id);
-                txtTotal.Text = comboProductService.getTotalAmountByComboId(currentCombo.Id).ToString();
+                txtTotal.Text = comboProductService.getTotalAmountByComboId(currentCombo.Id).ToString("N0");
             }
             else
             {
-                bdsComboProductModel.DataSource = null;
                 txtTotal.Text = "";
             }
         }
