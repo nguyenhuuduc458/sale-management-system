@@ -30,26 +30,30 @@
         {
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.invoiceList = new System.Windows.Forms.GroupBox();
+            this.btnChangeStatus = new System.Windows.Forms.Button();
             this.cbStatus = new System.Windows.Forms.ComboBox();
             this.lblStatus = new System.Windows.Forms.Label();
             this.dtgInvoiceList = new System.Windows.Forms.DataGridView();
+            this.bdsInvoice = new System.Windows.Forms.BindingSource(this.components);
             this.txtSearchInvoice = new System.Windows.Forms.TextBox();
             this.lblSearchInvoice = new System.Windows.Forms.Label();
             this.invoiceDetailInfo = new System.Windows.Forms.GroupBox();
             this.dtgInvoiceDetail = new System.Windows.Forms.DataGridView();
-            this.ProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bdsInvoiceDetailModel = new System.Windows.Forms.BindingSource(this.components);
             this.invoiceIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.quantityDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.unitPriceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.amountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bdsInvoiceDetailModel = new System.Windows.Forms.BindingSource(this.components);
-            this.bdsInvoice = new System.Windows.Forms.BindingSource(this.components);
-            this.btnChangeStatus = new System.Windows.Forms.Button();
             this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.customerIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.fullNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -59,10 +63,10 @@
             this.totalDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.invoiceList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceList)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoice)).BeginInit();
             this.invoiceDetailInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceDetail)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsInvoiceDetailModel)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoice)).BeginInit();
             this.SuspendLayout();
             // 
             // invoiceList
@@ -81,6 +85,17 @@
             this.invoiceList.TabIndex = 4;
             this.invoiceList.TabStop = false;
             this.invoiceList.Text = "Danh sách hóa đơn";
+            // 
+            // btnChangeStatus
+            // 
+            this.btnChangeStatus.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnChangeStatus.Location = new System.Drawing.Point(1000, 24);
+            this.btnChangeStatus.Name = "btnChangeStatus";
+            this.btnChangeStatus.Size = new System.Drawing.Size(138, 36);
+            this.btnChangeStatus.TabIndex = 20;
+            this.btnChangeStatus.Text = "Lưu thay đổi";
+            this.btnChangeStatus.UseVisualStyleBackColor = true;
+            this.btnChangeStatus.Click += new System.EventHandler(this.btnChangeStatus_Click);
             // 
             // cbStatus
             // 
@@ -141,6 +156,10 @@
             this.dtgInvoiceList.TabIndex = 4;
             this.dtgInvoiceList.CurrentCellChanged += new System.EventHandler(this.dtgInvoiceList_CurrentCellChanged);
             // 
+            // bdsInvoice
+            // 
+            this.bdsInvoice.DataSource = typeof(Repository.ViewModels.InvoiceModel);
+            // 
             // txtSearchInvoice
             // 
             this.txtSearchInvoice.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -179,14 +198,14 @@
             this.dtgInvoiceDetail.AutoGenerateColumns = false;
             this.dtgInvoiceDetail.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dtgInvoiceDetail.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgInvoiceDetail.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgInvoiceDetail.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dtgInvoiceDetail.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dtgInvoiceDetail.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.invoiceIdDataGridViewTextBoxColumn,
@@ -203,15 +222,9 @@
             this.dtgInvoiceDetail.Size = new System.Drawing.Size(1127, 293);
             this.dtgInvoiceDetail.TabIndex = 5;
             // 
-            // ProductName
+            // bdsInvoiceDetailModel
             // 
-            this.ProductName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells;
-            this.ProductName.DataPropertyName = "Name";
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.ProductName.DefaultCellStyle = dataGridViewCellStyle5;
-            this.ProductName.HeaderText = "Tên";
-            this.ProductName.Name = "ProductName";
-            this.ProductName.Width = 72;
+            this.bdsInvoiceDetailModel.DataSource = typeof(Repository.ViewModels.InvoiceDetailModel);
             // 
             // invoiceIdDataGridViewTextBoxColumn
             // 
@@ -220,42 +233,41 @@
             this.invoiceIdDataGridViewTextBoxColumn.Name = "invoiceIdDataGridViewTextBoxColumn";
             this.invoiceIdDataGridViewTextBoxColumn.Visible = false;
             // 
+            // ProductName
+            // 
+            this.ProductName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells;
+            this.ProductName.DataPropertyName = "Name";
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.ProductName.DefaultCellStyle = dataGridViewCellStyle6;
+            this.ProductName.HeaderText = "Tên";
+            this.ProductName.Name = "ProductName";
+            this.ProductName.Width = 72;
+            // 
             // quantityDataGridViewTextBoxColumn
             // 
             this.quantityDataGridViewTextBoxColumn.DataPropertyName = "Quantity";
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.quantityDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle7;
             this.quantityDataGridViewTextBoxColumn.HeaderText = "Số lượng";
             this.quantityDataGridViewTextBoxColumn.Name = "quantityDataGridViewTextBoxColumn";
             // 
             // unitPriceDataGridViewTextBoxColumn
             // 
             this.unitPriceDataGridViewTextBoxColumn.DataPropertyName = "UnitPrice";
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle8.Format = "N0";
+            this.unitPriceDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle8;
             this.unitPriceDataGridViewTextBoxColumn.HeaderText = "Đơn giá";
             this.unitPriceDataGridViewTextBoxColumn.Name = "unitPriceDataGridViewTextBoxColumn";
             // 
             // amountDataGridViewTextBoxColumn
             // 
             this.amountDataGridViewTextBoxColumn.DataPropertyName = "Amount";
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle9.Format = "N0";
+            this.amountDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle9;
             this.amountDataGridViewTextBoxColumn.HeaderText = "Thành tiền";
             this.amountDataGridViewTextBoxColumn.Name = "amountDataGridViewTextBoxColumn";
-            // 
-            // bdsInvoiceDetailModel
-            // 
-            this.bdsInvoiceDetailModel.DataSource = typeof(Repository.ViewModels.InvoiceDetailModel);
-            // 
-            // bdsInvoice
-            // 
-            this.bdsInvoice.DataSource = typeof(Repository.ViewModels.InvoiceModel);
-            // 
-            // btnChangeStatus
-            // 
-            this.btnChangeStatus.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnChangeStatus.Location = new System.Drawing.Point(1000, 24);
-            this.btnChangeStatus.Name = "btnChangeStatus";
-            this.btnChangeStatus.Size = new System.Drawing.Size(138, 36);
-            this.btnChangeStatus.TabIndex = 20;
-            this.btnChangeStatus.Text = "Lưu thay đổi";
-            this.btnChangeStatus.UseVisualStyleBackColor = true;
-            this.btnChangeStatus.Click += new System.EventHandler(this.btnChangeStatus_Click);
             // 
             // idDataGridViewTextBoxColumn
             // 
@@ -282,14 +294,17 @@
             // 
             this.addressDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells;
             this.addressDataGridViewTextBoxColumn.DataPropertyName = "Address";
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.addressDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
             this.addressDataGridViewTextBoxColumn.HeaderText = "Địa chỉ";
             this.addressDataGridViewTextBoxColumn.Name = "addressDataGridViewTextBoxColumn";
             // 
             // cDateDataGridViewTextBoxColumn
             // 
             this.cDateDataGridViewTextBoxColumn.DataPropertyName = "C_Date";
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.cDateDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.Format = "dd/MM/yyyy";
+            this.cDateDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle3;
             this.cDateDataGridViewTextBoxColumn.HeaderText = "Ngày lập HĐ";
             this.cDateDataGridViewTextBoxColumn.Name = "cDateDataGridViewTextBoxColumn";
             // 
@@ -302,10 +317,10 @@
             // totalDataGridViewTextBoxColumn
             // 
             this.totalDataGridViewTextBoxColumn.DataPropertyName = "Total";
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.Format = "N0";
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.totalDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.Format = "N0";
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.totalDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle4;
             this.totalDataGridViewTextBoxColumn.HeaderText = "Tổng tiền";
             this.totalDataGridViewTextBoxColumn.Name = "totalDataGridViewTextBoxColumn";
             // 
@@ -321,10 +336,10 @@
             this.invoiceList.ResumeLayout(false);
             this.invoiceList.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceList)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoice)).EndInit();
             this.invoiceDetailInfo.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dtgInvoiceDetail)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsInvoiceDetailModel)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsInvoice)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -338,15 +353,15 @@
         private System.Windows.Forms.GroupBox invoiceDetailInfo;
         private System.Windows.Forms.BindingSource bdsInvoiceDetailModel;
         private System.Windows.Forms.DataGridView dtgInvoiceDetail;
+        private System.Windows.Forms.ComboBox cbStatus;
+        private System.Windows.Forms.Label lblStatus;
+        private System.Windows.Forms.BindingSource bdsInvoice;
+        private System.Windows.Forms.Button btnChangeStatus;
         private System.Windows.Forms.DataGridViewTextBoxColumn invoiceIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn ProductName;
         private System.Windows.Forms.DataGridViewTextBoxColumn quantityDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn unitPriceDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn amountDataGridViewTextBoxColumn;
-        private System.Windows.Forms.ComboBox cbStatus;
-        private System.Windows.Forms.Label lblStatus;
-        private System.Windows.Forms.BindingSource bdsInvoice;
-        private System.Windows.Forms.Button btnChangeStatus;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn customerIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn fullNameDataGridViewTextBoxColumn;
