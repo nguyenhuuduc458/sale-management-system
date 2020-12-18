@@ -76,8 +76,23 @@ namespace QuanLyBanHang_Admin.UserControls
             }
         }
 
+
         #endregion
 
-        
+        private void btnWriteStockLog_Click(object sender, EventArgs e)
+        {
+            //for all product
+            {
+                //if(checkQuantityByProductIdAndDate())
+                {
+                    //update
+                }
+                //else
+                {
+                    //add
+                }
+            }
+            //
+        }
     }
 }
