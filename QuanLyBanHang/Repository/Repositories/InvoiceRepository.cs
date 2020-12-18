@@ -30,7 +30,8 @@ namespace Repository.Repositories
                              C_Date = i.C_Date,
                              Total = i.Total,
                              FullName = c.FirstName + c.LastName,
-                             Address = c.C_Address
+                             Address = c.C_Address,
+                             C_Status = i.C_Status
                          };
 
             return result.OrderByDescending(x => x.C_Date).ToList();

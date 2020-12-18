@@ -35,6 +35,16 @@ namespace Service
         {
             return invoiceRepository.getInvoiceDetailProductByInvoiceId(invoiceId);
         }
+
+        public Invoice GetInvoiceById(int id)
+        {
+            return invoiceRepository.GetById(id);
+        }
+
+        public void InvoiceUpdate(Invoice invoice)
+        {
+            invoiceRepository.Update(invoice);
+        }
         #endregion
 
     }
