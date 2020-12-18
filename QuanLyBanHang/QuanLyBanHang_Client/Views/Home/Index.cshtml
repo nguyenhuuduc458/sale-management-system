@@ -26,9 +26,9 @@
 </nav>
 <!-- /NAVIGATION -->
 <!-- SECTION -->
-<div style="visibility:hidden" id="divDisplayItemFound">
+@*<div style="visibility:hidden" id="divDisplayItemFound">
     Tìm thấy<span id="numberItems"></span>kết quả.
-</div>
+</div>*@
 <div class="section" id="divDisplayProduct">
 
 </div>
@@ -160,7 +160,6 @@
         //load product
         var loadProduct3 = function (searchString) {
             var itemFound = $("#itemFound").val();
-            alert(itemFound)
             $.ajax({
                 type: "Post",
                 url: "/Home/FilterItem",
@@ -170,9 +169,7 @@
                         $("#divDisplayItemFound").css("visibility", "hidden")
                         $("#divDisplayProduct").html("<h4 style='text-align:center'><i>Không có sản phẩm phù hợp với nội dung tìm kiếm</i></h4>");
                     } else {
-                        $("#divDisplayItemFound").css("visibility", "");
                         $("#divDisplayProduct").html(response);
-                        $("#numberItems").val(itemFound);
                         $.rloader({ src: '/Content/js/slick.min.js' });
                     }
                 }
