@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
 
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
     <!------ Include the above in your HEAD tag ---------->
     <title>Electro - HTML Ecommerce Template</title>
 
@@ -27,7 +31,7 @@
 
     <!-- Custom stlylesheet -->
     <link type="text/css" rel="stylesheet" href=@Url.Content("/Content/css/style.css") />
-
+    <link href=@Url.Content("/Content/css/CartDetail.css") rel="stylesheet" />
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -37,9 +41,7 @@
     <![endif]
     <!--Login and register-->
     <link type="text/css" rel="stylesheet" href=@Url.Content("/Content/css/LoginAndRegister.css") />
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+   
 </head>
 <style>
     .modal-open {
@@ -52,18 +54,22 @@
     @Html.Partial("_Header")
 
     <div class="container-fluid">
-        @RenderBody()
+        @RenderBody() 
         @RenderSection("Scripts", required: false)
     </div>
 
     @Html.Partial("_Footer")
     <!-- jQuery Plugins -->
-    <script src=@Url.Content("/Content/js/jquery.min.js")></script>
-    <script src=@Url.Content("/Content/js/bootstrap.min.js")></script>
-    <script src=@Url.Content("/Content/js/nouislider.min.js")></script>
-    <script src=@Url.Content("/Content/js/jquery.zoom.min.js")></script>
-    <script id="slickjs" src=@Url.Content("/Content/js/slick.min.js")></script>
-    <script src=@Url.Content("/Content/js/main.js")></script>
-    <script src=@Url.Content("/Content/js/LoginAndRegister.js")></script>
+    <div id="scriptDisplay">
+        <script src=@Url.Content("/Content/js/jquery.min.js")></script>
+        <script src=@Url.Content("/Content/js/bootstrap.min.js")></script>
+        <script src=@Url.Content("/Content/js/nouislider.min.js")></script>
+        <script src=@Url.Content("/Content/js/jquery.zoom.min.js")></script>
+        <script src=@Url.Content("/Content/js/LoginAndRegister.js")></script>
+        <script src=@Url.Content("/Content/js/rloader1.5.4_fin.js")></script>
+        <script type="text/javascript" src=@Url.Content("/Content/js/slick.min.js")></script>
+        <script src=@Url.Content("/Content/js/main.js")></script>
+        @*<script src=@Url.Content("/Content/js/Cart.js")></script>*@
+    </div>
 </body>
 </html>

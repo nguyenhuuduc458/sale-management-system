@@ -175,6 +175,7 @@ VALUES ( N'Combo bàn phím và chuột Logitech K120', 'combo_ban_phim_va_chuot
 --TABLE Combo_Product
 SELECT * FROM dbo.Combo
 SELECT * FROM dbo.Product
+SELECT * FROM ProductType
 
 INSERT INTO dbo.Combo_Product ( ComboId, ProductId, Quantity, UnitPrice, Amount )
 VALUES (1, 16, 1, 160000, 160000 ),
@@ -218,3 +219,11 @@ ORDER BY [_TimeStamp]
 UPDATE dbo.StockLog
 SET Stock = 10
 WHERE Stock = 0
+
+SELECT * FROM Combo
+select * from combo_product
+select * from customer
+use SaleManagement
+select * from product
+
+

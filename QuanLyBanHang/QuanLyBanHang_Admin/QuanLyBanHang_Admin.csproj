@@ -163,10 +163,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\QuanLyBanHang_Client\QuanLyBanHang_Client.csproj">
-      <Project>{03ab9545-f8c3-44f8-9177-eff1ed3ef498}</Project>
-      <Name>QuanLyBanHang_Client</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Repository\Repository.csproj">
       <Project>{11700395-9536-46d3-b704-e80f7cd9bada}</Project>
       <Name>Repository</Name>

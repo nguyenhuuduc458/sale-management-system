@@ -1,4 +1,5 @@
 ﻿using Repository.Models;
+using Repository.ViewModels;
 using Service;
 using System;
 using System.Collections.Generic;
@@ -21,6 +22,31 @@ namespace QuanLyBanHang_Client.Controllers
         {
             IEnumerable<Product> products = _service.getAllProduct(null);
             return View(products);
+        }
+
+        [HttpPost] 
+        public ActionResult FilterItem(string productName)
+        {
+            SearchModel searchModel = _service.filterItem(productName);
+            if(searchModel.Combos == null && searchModel.Products == null)
+            {
+                return null;
+            }
+            
+            //
+            if(searchModel.isCombo)
+            {
+                //return combo partial view when find product
+                IEnumerable<Combo> combos = searchModel.Combos;
+                ViewBag.itemFound = combos != null ? combos.Count() : 0;
+                return PartialView("_Combo", combos);
+            }  else
+            {
+                IEnumerable<Product> products = searchModel.Products;
+                ViewBag.itemFound = products != null ? products.Count() : 0;
+                return PartialView("_Product", products);
+            }
+
         }
 
         [HttpPost]

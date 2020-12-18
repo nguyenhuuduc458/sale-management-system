@@ -23,6 +23,15 @@ namespace Service
         }
 
         #region CLIENT
+        public TrackingOrderModel getOrdersOfCustomer  (int customerId)
+        {
+            return invoiceRepository.getMyOrder(customerId);
+        }
+
+        public InvoiceDetailItemModel getInvoiceDetail(int invoiceId)
+        {
+            return invoiceRepository.getInvoiceDetail(invoiceId);
+        }
         #endregion
 
         #region ADMIN

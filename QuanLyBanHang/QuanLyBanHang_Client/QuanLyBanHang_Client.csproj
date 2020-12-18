@@ -119,6 +119,10 @@
   <ItemGroup>
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\css\CartDetail.css" />
+    <Content Include="Content\js\Cart.js" />
+    <Content Include="Content\js\LoginAndRegister.js" />
+    <Content Include="Content\js\rloader1.5.4_fin.js" />
     <Content Include="Content\js\slick.min.js" />
     <Content Include="Content\Site.css" />
     <Content Include="Global.asax" />
@@ -131,6 +135,8 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\CartController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\OrderController.cs" />
+    <Compile Include="Controllers\ProductController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -151,6 +157,11 @@
     <Content Include="Views\Shared\_Product.cshtml" />
     <Content Include="Views\Product\Detail.cshtml" />
     <Content Include="Views\Shared\_Combo.cshtml" />
+    <Content Include="Views\Product\ComboDetail.cshtml" />
+    <Content Include="Views\Cart\Detail.cshtml" />
+    <Content Include="Views\Order\Index.cshtml" />
+    <Content Include="Views\Shared\_InvoiceDetail.cshtml" />
+    <Content Include="Views\Cart\CheckOut.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -160,12 +171,10 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Content\css\" />
     <Folder Include="Content\fonts\" />
     <Folder Include="Content\img\" />
     <Folder Include="Content\screenshot\" />
     <Folder Include="Views\Account\" />
-    <Folder Include="Views\Cart\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Repository\Repository.csproj">

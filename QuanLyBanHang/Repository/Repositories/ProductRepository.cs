@@ -52,5 +52,20 @@ namespace Repository.Repositories
                          };
             return result.ToList();
         }
+
+        public bool checkQuantityProductById(int id, int quantity)
+        {
+            var result = from p in context.Products
+                         where p.Id == id && p.Stock >= quantity
+                         select p;
+            Product product = result.FirstOrDefault();
+            if (product == null)
+                return false;
+            return true;
+        }
+
+        #region CLIENT
+
+        #endregion
     }
 }

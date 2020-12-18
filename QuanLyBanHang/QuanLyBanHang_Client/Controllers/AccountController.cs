@@ -38,6 +38,7 @@ namespace QuanLyBanHang_Client.Controllers
                 Session["name"] = customer.FirstName + " " + customer.LastName;
                 Session["username"] = customer.Email;
                 Session["customerId"] = Convert.ToString(customer.Id);
+                Session["address"] = customer.C_Address;
                 string message = "True";
                 return Json(new { message = message });
             }
