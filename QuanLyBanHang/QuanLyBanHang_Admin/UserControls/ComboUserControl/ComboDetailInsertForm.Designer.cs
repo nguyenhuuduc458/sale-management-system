@@ -33,14 +33,10 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.txtComboName = new System.Windows.Forms.TextBox();
+            this.txtProductSearch = new System.Windows.Forms.TextBox();
             this.lblSearchProductName = new System.Windows.Forms.Label();
             this.productInfo = new System.Windows.Forms.GroupBox();
-            this.txtQuantity = new System.Windows.Forms.TextBox();
-            this.lblQuantity = new System.Windows.Forms.Label();
-            this.lblDefaultQuantity = new System.Windows.Forms.Label();
             this.dtgComboList = new System.Windows.Forms.DataGridView();
-            this.bdsProduct = new System.Windows.Forms.BindingSource(this.components);
             this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.productNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cDescriptionDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -48,27 +44,33 @@
             this.stockDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.priceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.productTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bdsProduct = new System.Windows.Forms.BindingSource(this.components);
+            this.lblDefaultQuantity = new System.Windows.Forms.Label();
+            this.txtQuantity = new System.Windows.Forms.TextBox();
+            this.lblQuantity = new System.Windows.Forms.Label();
             this.btnInsert = new System.Windows.Forms.Button();
             this.productInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgComboList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsProduct)).BeginInit();
             this.SuspendLayout();
             // 
-            // txtComboName
+            // txtProductSearch
             // 
-            this.txtComboName.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtComboName.Location = new System.Drawing.Point(211, 39);
-            this.txtComboName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.txtComboName.Name = "txtComboName";
-            this.txtComboName.Size = new System.Drawing.Size(310, 31);
-            this.txtComboName.TabIndex = 3;
+            this.txtProductSearch.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtProductSearch.Location = new System.Drawing.Point(158, 32);
+            this.txtProductSearch.Margin = new System.Windows.Forms.Padding(2);
+            this.txtProductSearch.Name = "txtProductSearch";
+            this.txtProductSearch.Size = new System.Drawing.Size(234, 27);
+            this.txtProductSearch.TabIndex = 3;
+            this.txtProductSearch.TextChanged += new System.EventHandler(this.txtProductSearch_TextChanged);
             // 
             // lblSearchProductName
             // 
             this.lblSearchProductName.AutoSize = true;
-            this.lblSearchProductName.Location = new System.Drawing.Point(21, 42);
+            this.lblSearchProductName.Location = new System.Drawing.Point(16, 34);
+            this.lblSearchProductName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSearchProductName.Name = "lblSearchProductName";
-            this.lblSearchProductName.Size = new System.Drawing.Size(174, 25);
+            this.lblSearchProductName.Size = new System.Drawing.Size(139, 20);
             this.lblSearchProductName.TabIndex = 4;
             this.lblSearchProductName.Text = "Tìm tên sản phẩm:";
             this.lblSearchProductName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -80,49 +82,17 @@
             this.productInfo.Controls.Add(this.lblDefaultQuantity);
             this.productInfo.Controls.Add(this.txtQuantity);
             this.productInfo.Controls.Add(this.lblQuantity);
-            this.productInfo.Controls.Add(this.txtComboName);
+            this.productInfo.Controls.Add(this.txtProductSearch);
             this.productInfo.Controls.Add(this.lblSearchProductName);
             this.productInfo.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.productInfo.Location = new System.Drawing.Point(14, 10);
-            this.productInfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.productInfo.Location = new System.Drawing.Point(10, 8);
+            this.productInfo.Margin = new System.Windows.Forms.Padding(2);
             this.productInfo.Name = "productInfo";
-            this.productInfo.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.productInfo.Size = new System.Drawing.Size(806, 530);
+            this.productInfo.Padding = new System.Windows.Forms.Padding(2);
+            this.productInfo.Size = new System.Drawing.Size(604, 431);
             this.productInfo.TabIndex = 23;
             this.productInfo.TabStop = false;
             this.productInfo.Text = "Danh sách sản phẩm";
-            // 
-            // txtQuantity
-            // 
-            this.txtQuantity.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtQuantity.Location = new System.Drawing.Point(211, 79);
-            this.txtQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.txtQuantity.Name = "txtQuantity";
-            this.txtQuantity.Size = new System.Drawing.Size(115, 31);
-            this.txtQuantity.TabIndex = 5;
-            this.txtQuantity.Text = "1";
-            this.txtQuantity.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // lblQuantity
-            // 
-            this.lblQuantity.AutoSize = true;
-            this.lblQuantity.Location = new System.Drawing.Point(6, 82);
-            this.lblQuantity.Name = "lblQuantity";
-            this.lblQuantity.Size = new System.Drawing.Size(189, 25);
-            this.lblQuantity.TabIndex = 6;
-            this.lblQuantity.Text = "Số lượng sản phẩm:";
-            this.lblQuantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // lblDefaultQuantity
-            // 
-            this.lblDefaultQuantity.AutoSize = true;
-            this.lblDefaultQuantity.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDefaultQuantity.Location = new System.Drawing.Point(332, 82);
-            this.lblDefaultQuantity.Name = "lblDefaultQuantity";
-            this.lblDefaultQuantity.Size = new System.Drawing.Size(120, 23);
-            this.lblDefaultQuantity.TabIndex = 7;
-            this.lblDefaultQuantity.Text = "(mặc định là 1)";
-            this.lblDefaultQuantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // dtgComboList
             // 
@@ -149,17 +119,15 @@
             this.priceDataGridViewTextBoxColumn,
             this.productTypeIdDataGridViewTextBoxColumn});
             this.dtgComboList.DataSource = this.bdsProduct;
-            this.dtgComboList.Location = new System.Drawing.Point(11, 127);
+            this.dtgComboList.Location = new System.Drawing.Point(8, 103);
+            this.dtgComboList.Margin = new System.Windows.Forms.Padding(2);
             this.dtgComboList.Name = "dtgComboList";
             this.dtgComboList.RowHeadersVisible = false;
             this.dtgComboList.RowTemplate.Height = 24;
             this.dtgComboList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgComboList.Size = new System.Drawing.Size(789, 398);
+            this.dtgComboList.Size = new System.Drawing.Size(592, 323);
             this.dtgComboList.TabIndex = 8;
-            // 
-            // bdsProduct
-            // 
-            this.bdsProduct.DataSource = typeof(Repository.Models.Product);
+            this.dtgComboList.CurrentCellChanged += new System.EventHandler(this.dtgComboList_CurrentCellChanged);
             // 
             // idDataGridViewTextBoxColumn
             // 
@@ -176,7 +144,7 @@
             this.productNameDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
             this.productNameDataGridViewTextBoxColumn.HeaderText = "Tên sản phẩm";
             this.productNameDataGridViewTextBoxColumn.Name = "productNameDataGridViewTextBoxColumn";
-            this.productNameDataGridViewTextBoxColumn.Width = 162;
+            this.productNameDataGridViewTextBoxColumn.Width = 131;
             // 
             // cDescriptionDataGridViewTextBoxColumn
             // 
@@ -216,27 +184,68 @@
             this.productTypeIdDataGridViewTextBoxColumn.Name = "productTypeIdDataGridViewTextBoxColumn";
             this.productTypeIdDataGridViewTextBoxColumn.Visible = false;
             // 
+            // bdsProduct
+            // 
+            this.bdsProduct.DataSource = typeof(Repository.Models.Product);
+            // 
+            // lblDefaultQuantity
+            // 
+            this.lblDefaultQuantity.AutoSize = true;
+            this.lblDefaultQuantity.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDefaultQuantity.Location = new System.Drawing.Point(249, 67);
+            this.lblDefaultQuantity.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblDefaultQuantity.Name = "lblDefaultQuantity";
+            this.lblDefaultQuantity.Size = new System.Drawing.Size(103, 19);
+            this.lblDefaultQuantity.TabIndex = 7;
+            this.lblDefaultQuantity.Text = "(mặc định là 1)";
+            this.lblDefaultQuantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // txtQuantity
+            // 
+            this.txtQuantity.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtQuantity.Location = new System.Drawing.Point(158, 64);
+            this.txtQuantity.Margin = new System.Windows.Forms.Padding(2);
+            this.txtQuantity.Name = "txtQuantity";
+            this.txtQuantity.Size = new System.Drawing.Size(87, 27);
+            this.txtQuantity.TabIndex = 5;
+            this.txtQuantity.Text = "1";
+            this.txtQuantity.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // lblQuantity
+            // 
+            this.lblQuantity.AutoSize = true;
+            this.lblQuantity.Location = new System.Drawing.Point(4, 67);
+            this.lblQuantity.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblQuantity.Name = "lblQuantity";
+            this.lblQuantity.Size = new System.Drawing.Size(147, 20);
+            this.lblQuantity.TabIndex = 6;
+            this.lblQuantity.Text = "Số lượng sản phẩm:";
+            this.lblQuantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // btnInsert
             // 
             this.btnInsert.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnInsert.Location = new System.Drawing.Point(364, 559);
-            this.btnInsert.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnInsert.Location = new System.Drawing.Point(273, 454);
+            this.btnInsert.Margin = new System.Windows.Forms.Padding(2);
             this.btnInsert.Name = "btnInsert";
-            this.btnInsert.Size = new System.Drawing.Size(123, 33);
+            this.btnInsert.Size = new System.Drawing.Size(92, 27);
             this.btnInsert.TabIndex = 24;
             this.btnInsert.Text = "Thêm";
             this.btnInsert.UseVisualStyleBackColor = true;
+            this.btnInsert.Click += new System.EventHandler(this.btnInsert_Click);
             // 
             // ComboDetailInsertForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(832, 600);
+            this.ClientSize = new System.Drawing.Size(624, 488);
             this.Controls.Add(this.btnInsert);
             this.Controls.Add(this.productInfo);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "ComboDetailInsertForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Thêm sản phẩm";
+            this.Load += new System.EventHandler(this.ComboDetailInsertForm_Load);
             this.productInfo.ResumeLayout(false);
             this.productInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgComboList)).EndInit();
@@ -246,7 +255,7 @@
         }
 
         #endregion
-        private System.Windows.Forms.TextBox txtComboName;
+        private System.Windows.Forms.TextBox txtProductSearch;
         private System.Windows.Forms.Label lblSearchProductName;
         private System.Windows.Forms.GroupBox productInfo;
         private System.Windows.Forms.TextBox txtQuantity;

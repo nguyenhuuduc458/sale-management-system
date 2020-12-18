@@ -60,6 +60,15 @@ namespace Service
             Expression<Func<Combo_Product, bool>> predicate = p => p.ComboId == comboId;
             return comboProductRepository.Find(predicate).ToList();
         }
+        public IEnumerable<Combo> getAllCombo(string searchString)
+        {
+            Expression<Func<Combo, bool>> predicate = c => true;
+            if (searchString != null && !searchString.Equals(""))
+            {
+                predicate = c => c.ComboName.ToLower().Contains(searchString.ToLower());
+            }
+            return comboRepository.Find(predicate).ToList();
+        }
         #endregion
 
 

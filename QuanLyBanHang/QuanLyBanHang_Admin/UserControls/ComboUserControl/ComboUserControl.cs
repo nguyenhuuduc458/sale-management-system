@@ -7,6 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Service;
+using Repository.Models;
+using System.Security.Cryptography;
 
 namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
 {
@@ -14,16 +17,33 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
     {
         #region CUSTOM VARIABLES
         OpenFileDialog openFileDialog = new OpenFileDialog();
+        ComboService comboService = new ComboService();
+        ComboProductService comboProductService = new ComboProductService();
+        ProductService productService = new ProductService();
+        public static Combo currentCombo=null;
+        public static Product currentProduct = null;
+        public static Combo_Product currentComboProduct = null;
         #endregion
 
         public ComboUserControl()
         {
             InitializeComponent();
         }
-
+        public void loadData()
+        {
+            bdsCombo.DataSource = comboService.getAllCombo(null);
+            if (currentCombo != null)
+            {
+                txtTotal.Text = comboProductService.getTotalAmountByComboId(currentCombo.Id).ToString();
+            }
+            else
+            {
+                txtTotal.Text = "";
+            }
+        }
         private void ComboUserControl_Load(object sender, EventArgs e)
         {
-
+            loadData();
         }
 
         private void btnBrowse_Click(object sender, EventArgs e)
@@ -57,20 +77,82 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
         }
 
         #region COMBO_PRODUCT
-
+        private void LoadUpdateComboProduct()
+        { 
+        }
         private void btnInsertProduct_Click(object sender, EventArgs e)
         {
             ComboDetailInsertForm form = new ComboDetailInsertForm();
+            form.FormClosed += form_FormClosed;
             form.Show();
         }
-
         private void btnUpdateProductQuantity_Click(object sender, EventArgs e)
         {
             ComboDetailUpdateForm form = new ComboDetailUpdateForm();
+            form.FormClosed += form_FormClosed;
             form.Show();
         }
-        
+        private void form_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            loadData();
+        }
         #endregion
 
+        private void dtgComboList_CurrentCellChanged(object sender, EventArgs e)
+        {
+            Combo combo = bdsCombo.Current as Combo;
+            currentCombo = combo;
+            if (combo!=null)
+            {
+                txtComboName.Text = combo.ComboName;
+                txtComboImage.Text = combo.C_Image;
+                bdsComboProductModel.DataSource = comboProductService.getAllModelByComboId(combo.Id);
+                txtTotal.Text = comboProductService.getTotalAmountByComboId(currentCombo.Id).ToString();
+            }
+            else
+            {
+                txtComboName.Text = "";
+                txtComboImage.Text = "";
+                txtTotal.Text = "";
+                bdsComboProductModel.DataSource = null;
+            }
+        }
+
+        private void txtSearchCombo_TextChanged(object sender, EventArgs e)
+        {
+            bdsCombo.DataSource = comboService.getAllCombo(txtSearchCombo.Text);
+        }
+
+        private void btnInsert_Click(object sender, EventArgs e)
+        {
+            Combo combo = new Combo();
+            combo.ComboName = txtComboName.Text;
+            combo.C_Image = txtComboImage.Text;
+            combo.Total = 0;
+            if (comboService.getAllCombo(txtComboName.Text)!=null)
+            {
+                comboService.Add(combo);
+                MessageBox.Show("Thêm combo thành công!");
+                loadData();
+            }
+            else
+            {
+                MessageBox.Show("Tên combo đã bị trùng, vui lòng kiểm tra lại!");
+            }
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dtgComboProduct_CurrentCellChanged(object sender, EventArgs e)
+        {
+            currentComboProduct = bdsComboProductModel.Current as Combo_Product;
+            if (currentComboProduct != null)
+            {
+                currentProduct = currentComboProduct.Product;
+            }
+        }
     }
 }

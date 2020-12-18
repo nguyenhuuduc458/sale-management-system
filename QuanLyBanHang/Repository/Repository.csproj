@@ -54,6 +54,7 @@
     <Compile Include="Models\Combo.cs">
       <DependentUpon>SaleManagementDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\ComboProductModel.cs" />
     <Compile Include="Models\Combo_Product.cs">
       <DependentUpon>SaleManagementDB.tt</DependentUpon>
     </Compile>

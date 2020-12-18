@@ -137,6 +137,7 @@
       <DependentUpon>StockStatisticUserControl.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\DataSources\Repository.Models.Combo.datasource" />
+    <None Include="Properties\DataSources\Repository.Models.ComboProductModel.datasource" />
     <None Include="Properties\DataSources\Repository.Models.Invoice.datasource" />
     <None Include="Properties\DataSources\Repository.Models.InvoiceDetail_Combo.datasource" />
     <None Include="Properties\DataSources\Repository.Models.InvoiceDetail_Product.datasource" />
@@ -174,6 +175,9 @@
       <Project>{c9df67fd-c45d-4388-ad89-7025c505d7dc}</Project>
       <Name>Service</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
