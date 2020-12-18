@@ -2,7 +2,6 @@
 @{
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_Layout.cshtml";
-
 }
 <!-- NAVIGATION -->
 <nav id="navigation">
@@ -27,7 +26,11 @@
 </nav>
 <!-- /NAVIGATION -->
 <!-- SECTION -->
+<div style="visibility:hidden" id="divDisplayItemFound">
+    Tìm thấy<span id="numberItems"></span>kết quả.
+</div>
 <div class="section" id="divDisplayProduct">
+
 </div>
 <!-- /SECTION -->
 <!-- HOT DEAL SECTION -->
@@ -156,18 +159,22 @@
 
         //load product
         var loadProduct3 = function (searchString) {
+            var itemFound = $("#itemFound").val();
+            alert(itemFound)
             $.ajax({
                 type: "Post",
                 url: "/Home/FilterItem",
                 data: { productName: searchString },
                 success: function (response) {
                     if (response == "") {
+                        $("#divDisplayItemFound").css("visibility", "hidden")
                         $("#divDisplayProduct").html("<h4 style='text-align:center'><i>Không có sản phẩm phù hợp với nội dung tìm kiếm</i></h4>");
                     } else {
+                        $("#divDisplayItemFound").css("visibility", "");
                         $("#divDisplayProduct").html(response);
+                        $("#numberItems").val(itemFound);
                         $.rloader({ src: '/Content/js/slick.min.js' });
                     }
-
                 }
             })
         }
@@ -188,6 +195,7 @@
         //click event in nav-list
         $('.nav-list').on('click', 'li', function (event) {
             $('.nav-list li.active').removeClass('active');
+            $("#divDisplayItemFound").css("visibility", "hidden")
             $(this).addClass('active');
             var activeIndex = $(this).index();
             localStorage.setItem('activeTab', activeIndex);
@@ -237,6 +245,9 @@
                 var categoryId = $(".nav-list li.active").attr("value");
                 loadCategory(categoryId)
             }
+        }
+        var tam = function () {
+            alert($("#itemFound").val())
         }
     })
 </script>

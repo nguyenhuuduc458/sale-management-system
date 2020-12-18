@@ -109,7 +109,9 @@
                                                         </div>
                                                         <div class="product-body">
                                                             <h3 class="product-name">@Html.ActionLink(item.Product.ProductName, "Detail", "Product", new { id = @item.Product.Id }, null)</h3>
-                                                            <h4 class="product-price"><span class="qty">@item.Quantity.ToString()x</span>@amount.ToString("N0")đ</h4>
+                                                            <h4 class="product-price"><span class="qty">@item.Quantity.ToString()x</span>@item.Product.Price.ToString("N0")đ</h4>
+                                                             <h4 class="product-price"><span class="qty">Thành tiền: <br />
+                                                             </span>@amount.ToString("N0")đ</h4>
                                                         </div>
                                                         <button class="delete" data-isCombo="@item.isCombo" data-productId="@item.Product.Id"><i class="fa fa-close"></i></button>
                                                     </div>
@@ -127,7 +129,8 @@
                                                         </div>
                                                         <div class="product-body">
                                                             <h3 class="product-name">@Html.ActionLink(@item.Combo.ComboName, "ComboDetail", "Product", new { id = @item.Combo.Id }, null)</h3>
-                                                            <h4 class="product-price"><span class="qty">@item.Quantity.ToString()x</span>@amount.ToString("N0")đ</h4>
+                                                            <h4 class="product-price"><span class="qty">@item.Quantity.ToString()x</span>@item.Combo.Total.ToString("N0")đ</h4>
+                                                            <h4 class="product-price"><span class="qty">Thành tiền:<br/></span>@item.Combo.Total.ToString("N0")đ</h4>
                                                         </div>
                                                         <button class="delete"  data-isCombo="@item.isCombo" data-productId="@item.Combo.Id"><i class="fa fa-close"></i></button>
                                                     </div>

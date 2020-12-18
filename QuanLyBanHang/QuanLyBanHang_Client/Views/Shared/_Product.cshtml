@@ -1,5 +1,6 @@
 ﻿@model IEnumerable<Repository.Models.Product>
 <!-- container -->
+<input type="hidden" id="itemFound" value="@ViewBag.itemFound" />
 <div class="container">
     <!-- row -->
     <div class="row">
@@ -106,7 +107,7 @@
                     location.reload();
                 }
             })
-
         })
     })
+    tam()
 </script>

@@ -72,11 +72,11 @@
                                         <div class="input-number">
                                             @if (!item.isCombo)
                                             {
-                                                <input type="number" value="@quantity" class="quantity" min="1" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" data-isCombo="@item.isCombo" data-productId="@item.Product.Id" />
+                                                <input type="number" style ="text-align:center" value="@quantity" class="quantity" min="1" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" data-isCombo="@item.isCombo" data-productId="@item.Product.Id" />
                                             }
                                             else
                                             {
-                                                <input type="number" value="@quantity" class="quantity" min="1" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" data-isCombo="@item.isCombo" data-productId="@item.Combo.Id" />
+                                                <input type="number" style ="text-align:center" value="@quantity" class="quantity" min="1" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" data-isCombo="@item.isCombo" data-productId="@item.Combo.Id" />
                                             }
                                             <span class="qty-up">+</span>
                                             <span class="qty-down">-</span>

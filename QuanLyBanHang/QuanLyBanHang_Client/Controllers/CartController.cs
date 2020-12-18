@@ -390,6 +390,7 @@ namespace QuanLyBanHang.Controllers
 
                 return Json(new { message = "Tạo đơn hàng thành công", success = true, JsonRequestBehavior.AllowGet });
             }
+
             //Chưa đăng nhập
             else
             {

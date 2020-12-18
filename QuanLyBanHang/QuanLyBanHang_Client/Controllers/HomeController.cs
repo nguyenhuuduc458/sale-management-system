@@ -38,10 +38,12 @@ namespace QuanLyBanHang_Client.Controllers
             {
                 //return combo partial view when find product
                 IEnumerable<Combo> combos = searchModel.Combos;
+                ViewBag.itemFound = combos != null ? combos.Count() : 0;
                 return PartialView("_Combo", combos);
             }  else
             {
                 IEnumerable<Product> products = searchModel.Products;
+                ViewBag.itemFound = products != null ? products.Count() : 0;
                 return PartialView("_Product", products);
             }
 
