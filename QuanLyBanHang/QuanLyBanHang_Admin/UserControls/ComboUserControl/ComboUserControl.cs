@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -93,7 +93,19 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-
+            if (currentCombo!=null)
+            {
+                Combo combo = currentCombo;
+                combo.ComboName = txtComboName.Text;
+                combo.C_Image = txtComboImage.Text;
+                comboService.Update(combo);
+                loadData();
+                MessageBox.Show("Sửa đổi thành công!");
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn combo cần sửa!");
+            }
         }
 
         private void btnClear_Click(object sender, EventArgs e)
