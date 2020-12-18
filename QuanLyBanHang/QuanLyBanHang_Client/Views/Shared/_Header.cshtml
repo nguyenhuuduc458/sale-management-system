@@ -30,7 +30,7 @@
                             <i class="fa fa-user-o"></i> @Session["Name"]
                         </a>
                         <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown" style="margin-left:15px">
-                            <li class="dropdown-item"><a href="@Url.Action("Index", "Order", new { id = customerId })" style="color: black;margin-left:20px">Đơn hàng của tôi</a></li>
+                            <li class="dropdown-item"><a href="@Url.Action("Index", "Order", new { customerId = customerId })" style="color: black;margin-left:20px">Đơn hàng của tôi</a></li>
                             <li class="dropdown-item"><a href="@Url.Action("Logout","Account")" style="color: black;margin-left:40px">Đăng xuất</a></li>
                         </ul>
                     </li>
@@ -109,7 +109,7 @@
                                                         </div>
                                                         <div class="product-body">
                                                             <h3 class="product-name">@Html.ActionLink(item.Product.ProductName, "Detail", "Product", new { id = @item.Product.Id }, null)</h3>
-                                                            <h4 class="product-price"><span class="qty">@item.Quantity.ToString()x</span>@amount.ToString("N2")đ</h4>
+                                                            <h4 class="product-price"><span class="qty">@item.Quantity.ToString()x</span>@amount.ToString("N0")đ</h4>
                                                         </div>
                                                         <button class="delete" data-isCombo="@item.isCombo" data-productId="@item.Product.Id"><i class="fa fa-close"></i></button>
                                                     </div>
@@ -127,7 +127,7 @@
                                                         </div>
                                                         <div class="product-body">
                                                             <h3 class="product-name">@Html.ActionLink(@item.Combo.ComboName, "ComboDetail", "Product", new { id = @item.Combo.Id }, null)</h3>
-                                                            <h4 class="product-price"><span class="qty">@item.Quantity.ToString()x</span>@amount.ToString("N2")đ</h4>
+                                                            <h4 class="product-price"><span class="qty">@item.Quantity.ToString()x</span>@amount.ToString("N0")đ</h4>
                                                         </div>
                                                         <button class="delete"  data-isCombo="@item.isCombo" data-productId="@item.Combo.Id"><i class="fa fa-close"></i></button>
                                                     </div>
@@ -139,7 +139,7 @@
                                         </div>
                                         <div class="cart-summary">
                                             <small>@cartSize (Sản phẩm) được thêm vào giỏ hàng</small>
-                                            <h5>Tổng tiền: @total.ToString("N2")đ</h5>
+                                            <h5>Tổng tiền: @total.ToString("N0")đ</h5>
                                         </div>
                                         <input type="hidden" value="@cartSize" id="productNumber" />
                                         <div class="cart-btns">
@@ -220,6 +220,9 @@
                 window.location.href = "/Cart/Checkout";
             }
         })
+
+        //tracking my order
+
        
     });
 </script>

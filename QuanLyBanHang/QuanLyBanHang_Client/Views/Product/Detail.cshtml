@@ -155,6 +155,7 @@
             var quantity = $("#quantity").val();
             if (quantity <= 0) {
                 alert("Số lượng sản phẩm không hợp lệ")
+                $("#quantity").val(1);
             } else {
                 $.ajax({
                     type: "Post",
@@ -168,6 +169,7 @@
                             location.reload();
                         } else {
                             alert(response.message)
+                            $("#quantity").val(1);
                         }
                     },
                     error: function (response) {

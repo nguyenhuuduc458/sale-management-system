@@ -17,23 +17,14 @@ namespace QuanLyBanHang_Client.Controllers
             _service = new InvoiceService();
         }
 
-        public ActionResult Index()
-        {
-            if (Session["username"] == null)
-            {
-                return RedirectToAction("Index", "Home");
-            }
-            return View();
-        }
-
         // GET: Order
-        public ActionResult Index(int customerId)
+        public ActionResult Index(int? customerId)
         {
-            if(Session["username"] == null)
+            if(Session["username"] == null || customerId == null)
             {
                 return RedirectToAction("Index", "Home");
             }
-            TrackingOrderModel trackingOrder = _service.getOrdersOfCustomer(customerId);
+            TrackingOrderModel trackingOrder = _service.getOrdersOfCustomer(customerId.GetValueOrDefault());
             return View(trackingOrder);
         }
 
@@ -41,7 +32,13 @@ namespace QuanLyBanHang_Client.Controllers
         [HttpPost]
         public ActionResult getInvoiceDetail(int invoiceId)
         {
-            return null;
+
+            if (Session["username"] == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+            InvoiceDetailModel model = _service.getInvoiceDetail(invoiceId);
+            return PartialView("_InvoiceDetail", model);
         }
 
     }

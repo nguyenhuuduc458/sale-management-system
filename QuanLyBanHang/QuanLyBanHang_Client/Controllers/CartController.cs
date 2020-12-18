@@ -102,10 +102,17 @@ namespace QuanLyBanHang.Controllers
                     } else
                     {
                         // check quantity of product validate
-                        if (cart[index].Product.Stock < quantityItem)
+                        var product = _service.getProductById(id);
+                        if(product == null )
                         {
-                            cart[index].Quantity = cart[index].Quantity - quantity;
-                            return Json(new { message = "Số lượng sản phẩm tồn kho hiện không đủ để thực hiện giao dịch", success = false, JsonRequestBehavior.AllowGet });
+                            return Json(new { message = "Số lượng sản phẩm không đủ để đặt combo", success = false, JsonRequestBehavior.AllowGet });
+                        } else
+                        {
+                            if (product.Stock < quantityItem)
+                            {
+                                cart[index].Quantity = cart[index].Quantity - quantity;
+                                return Json(new { message = "Số lượng sản phẩm tồn kho hiện không đủ để thực hiện giao dịch", success = false, JsonRequestBehavior.AllowGet });
+                            }
                         }
                     }
                 }
@@ -188,11 +195,6 @@ namespace QuanLyBanHang.Controllers
         [HttpPost]
         public ActionResult UpdateCart(int id, int quantity, bool isCombo)
         {
-            //if(Session["username"] == null)
-            //{
-            //    return Json(new { message = "Vui đăng nhập trước khi thành toán", sucess = false});
-            //} 
-
             // update cart
             if(Session["cart"] == null)
             {
@@ -218,10 +220,19 @@ namespace QuanLyBanHang.Controllers
                     else
                     {
                         // check quantity of product validate
-                        if (cart[index].Product.Stock < newQuantity)
+                        var product = _service.getProductById(id);
+                        if(product == null)
                         {
                             return Json(new { message = "Số lượng sản phẩm tồn kho hiện không đủ để thực hiện giao dịch", success = false, value = oldQuantity, JsonRequestBehavior.AllowGet });
+                        } else
+                        {
+
+                            if (product.Stock < newQuantity)
+                            {
+                                return Json(new { message = "Số lượng sản phẩm tồn kho hiện không đủ để thực hiện giao dịch", success = false, value = oldQuantity, JsonRequestBehavior.AllowGet });
+                            }
                         }
+                       
                     }
                 }
 
@@ -281,6 +292,10 @@ namespace QuanLyBanHang.Controllers
                 
                 List<Item> list = Session["cart"] as List<Item>;
                 //lần 1 kiểm tra số lượng tồn của toàn bộ giỏ hàng, trả về json nếu thiếu, set quantity về tối đa, nếu quantity = 0 thì remove khỏi cart
+                if(list == null)
+                {
+                    return Json(new { message = "Thanh toán thất bại", success = false });
+                }
                 foreach (Item i in list)
                 {
                     //Create Invoice Combo Detail
@@ -348,8 +363,10 @@ namespace QuanLyBanHang.Controllers
                         detail.Quantity = i.Quantity;
                         detail.UnitPrice = i.Combo.Total;
                         detail.Amount = i.Quantity * i.Combo.Total;
+
                         _service.AddInvoiceDetailCombo(detail);
-                        
+
+                        invoice.Total += detail.Amount;
                     }
 
                     //Create Invoice Product Detail
@@ -364,7 +381,7 @@ namespace QuanLyBanHang.Controllers
 
                         _service.AddInvoiceDetailProduct(detail);
 
-                        invoice.Total = detail.Amount;
+                        invoice.Total += detail.Amount;
                         
                     }   
                 }

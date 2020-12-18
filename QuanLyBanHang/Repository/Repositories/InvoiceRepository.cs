@@ -51,7 +51,7 @@ namespace Repository.Repositories
             //return trackingOrder;
 
             //get specific invoices of customer
-            var invoices = context.Invoices.Where(t => t.CustomerId == customerId).ToList();
+            var invoices = context.Invoices.Where(t => t.CustomerId == customerId).OrderByDescending(t => t.C_Date).ToList();
 
             // checking whether customer have order before;
             var trackingOrder = new TrackingOrderModel

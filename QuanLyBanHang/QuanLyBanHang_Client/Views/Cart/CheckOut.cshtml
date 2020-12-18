@@ -27,7 +27,7 @@
                 <div class="order-summary">
                     <div class="order-col">
                         <div><strong>SẢN PHẨM</strong></div>
-                        <div><strong>TỔNG</strong></div>
+                        <div><strong>THÀNH TIỀN</strong></div>
                     </div>
                     @{
                         foreach (var item in items)
@@ -49,15 +49,16 @@
                             }
                             totalPrice += amount;
                             <div class="order-col">
-                                <div><strong>@quantity x @productName</strong></div>
+                                <div>@quantity.ToString()x <strong> @productName</strong></div>
                                 <div><strong>@amount.ToString("N0") đ</strong></div>
                             </div>
                         }
 
                     }
+                    <hr />
                     <div class="order-col">
-                        <div><strong>Tổng tiền</strong></div>
-                        <div><strong class="order-total">@totalPrice.ToString("N0") đ</strong></div>
+                        <div><strong>TỔNG TIỀN</strong></div>
+                        <div><strong class="order-total">@totalPrice.ToString("N0")đ</strong></div>
                     </div>
                 </div>
                 @*Default = address of customer *@
@@ -69,6 +70,7 @@
                 <form @*method="post"asp-action="CheckOut" asp-controller="Cart"*@> 
                     <div class="form-group">
                         <input class="input" type="text" name="address" placeholder="Địa chỉ" value="@Session["address"].ToString()" id="address">
+                        <input type="hidden" id="defaultAddress" placeholder="Địa chỉ" value="@Session["address"].ToString()">
                     </div>
                     <button type="submit" class="primary-btn order-submit btnSubmitOrder" >Đặt hàng</button>
                 </form>
@@ -90,28 +92,41 @@
 <!-- /SECTION -->
 <script>
     $(document).ready(function () {
-        // add to cart
-        $(".btnSubmitOrder").click(function (e) {
-            e.preventDefault();
-            var address = $("#address").val();
+        $(".header-search").css('visibility', 'hidden')
+        var checkout = function (address) {
             $.ajax({
                 type: "Post",
                 url: "/Cart/CheckOut",
-                data: { address: address},
+                data: { address: address },
                 success: function (response) {
                     if (response.success) {
                         alert(response.message);
-                        window.location = "/Home/Index";
+                        window.location.href = "/Home/Index";
                     } else {
                         alert(response.message);
-                        window.location = "/Cart/Detail";
+                        window.location.href = "/Cart/Detail";
                     }
                 },
                 error: function (response) {
-                    //alert("Thêm sản phẩm thành công")
+                    console.log(response)
                 }
             })
-          
+        }
+
+        // checkout order
+        $(".btnSubmitOrder").click(function (e) {
+            e.preventDefault();
+            var address = $("#address").val();
+            var defaultAddress = $("#defaultAddress").val();
+            if (address == "") {
+                var isConfirm = confirm("Bạn chưa nhập địa chỉ nhận hàng hệ thống sẽ lấy địa chỉ mặc định khi bạn đăng kí làm địa chỉ nhận hàng ?");
+                if (isConfirm) {
+                    checkout(defaultAddress);
+                }
+
+            } else {
+                checkout(address);
+            }
         })
     })
 </script>

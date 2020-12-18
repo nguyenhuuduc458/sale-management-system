@@ -1,9 +1,9 @@
 ﻿@{
-    var items = (List<Repository.ViewModels.Item>) Session["cart"];
+    var items = (List<Repository.ViewModels.Item>)Session["cart"];
 }
-@{ 
+@{
     string username = null;
-    var isVisibility = Session["cart"] == null ? "Visibility: hidden" : "" ;
+    var isVisibility = Session["cart"] == null ? "Visibility: hidden" : "";
 }
 @if (Session["username"] != null)
 {
@@ -21,18 +21,16 @@
                         <tr>
                             <th scope="col">Hình ảnh</th>
                             <th scope="col">Tên sản phẩm</th>
-                            <th scope="col">Trạng thái</th>
-                            <th scope="col" class="text-center">Đơn giá</th>
+                            <th scope="col">Đơn giá</th>
                             <th scope="col" class="text-center">Số lượng</th>
                             <th scope="col" class="text-right">Thành tiền</th>
-                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
                         @if (Session["cart"] == null)
                         {
                             <tr>
-                                <td colspan="7" style="text-align:center"><i >Chưa có sản phẩm nào trong giỏ hàng</i></td>
+                                <td colspan="7" style="text-align:center"><i>Chưa có sản phẩm nào trong giỏ hàng</i></td>
                             </tr>
                         }
                         else
@@ -69,8 +67,7 @@
                                 <tr>
                                     <td><img src=@Url.Content(img) style="width:100px; height:100px" /> </td>
                                     <td style="vertical-align:middle">@productName</td>
-                                    <td style="vertical-align:middle"><span class="badge badge-danger">Còn hàng</span></td>
-                                    <td style="vertical-align:middle" class="text-right">@unitprice.ToString("N0") đ</td>
+                                    <td style="vertical-align:middle">@unitprice.ToString("N0") đ</td>
                                     <td style="vertical-align:middle">
                                         <div class="input-number">
                                             @if (!item.isCombo)
@@ -117,16 +114,16 @@
                 </table>
             </div>
         </div>
-            <div class="col mb-2">
-                <div class="row">
-                    <div class="col-sm-12 col-md-6 text-right" style="float:left">
-                        <button class="btn btn-lg btn-block btn-default text-uppercase" id="btnShopping">< Tiếp tục mua sắm</button>
-                    </div>
-                    <div class="col-sm-12 col-md-6 text-right" style="float:right; @isVisibility">
-                        <button class="btn btn-lg btn-block btn-success text-uppercase btnCheckout">Thanh toán ></button>
-                    </div>
+        <div class="col mb-2">
+            <div class="row">
+                <div class="col-sm-12 col-md-6 text-right" style="float:left">
+                    <button class="btn btn-lg btn-block btn-default text-uppercase" id="btnShopping">< Tiếp tục mua sắm</button>
+                </div>
+                <div class="col-sm-12 col-md-6 text-right" style="float:right; @isVisibility">
+                    <button class="btn btn-lg btn-block btn-success text-uppercase btnCheckout">Thanh toán ></button>
                 </div>
             </div>
+        </div>
     </div>
 </div>
 <script>
@@ -171,14 +168,15 @@
             };
         };
 
-        $(".quantity").on('change keypress blur keyup', debounce(function () {
+        $(".quantity").on('change keypress keydown', debounce(function () {
             var quantity = $(this).val();
             var isCombo = $(this).attr("data-isCombo");
             var productId = $(this).attr("data-productId");
+            var parent = this;
             console.log(quantity, isCombo, productId)
             if (quantity <= 0) {
                 alert("Số lượng sản phẩm không hợp lệ")
-                $(this).val(1);
+                location.reload();
             } else {
                 $.ajax({
                     type: "Post",
@@ -189,7 +187,7 @@
                             location.reload();
                         } else {
                             alert(response.message)
-                            $(this).val(1);
+                            location.reload()
                         }
                     },
                     error: function (response) {
@@ -198,7 +196,7 @@
                     }
                 })
             }
-        }, 500))
+        }, 1000))
 
         //checkout buttn click
         $(".btnCheckout").on('click', function () {
@@ -213,7 +211,7 @@
         $("#btnShopping").on('click', function () {
             window.location.href = "/Home/Index";
             localStorage.setItem("activeTab", 0)
-            
+
         })
     })
 </script>

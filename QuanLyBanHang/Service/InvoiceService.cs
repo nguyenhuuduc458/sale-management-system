@@ -26,6 +26,11 @@ namespace Service
         {
             return invoiceRepository.getMyOrder(customerId);
         }
+
+        public InvoiceDetailModel getInvoiceDetail(int invoiceId)
+        {
+            return invoiceRepository.getInvoiceDetail(invoiceId);
+        }
         #endregion
 
         #region ADMIN
