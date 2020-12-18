@@ -46,10 +46,10 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
                 txtQuantity.Focus();
                 return;
             }
-            ComboUserControl.currentCombo.Total -= ComboUserControl.currentComboProduct.Amount;
+            ComboUserControl.currentCombo.Total -= (ComboUserControl.currentComboProduct.Amount*90/100);
             ComboUserControl.currentComboProduct.Quantity = quantity;
             ComboUserControl.currentComboProduct.Amount = (double)quantity * ComboUserControl.currentComboProduct.UnitPrice;
-            ComboUserControl.currentCombo.Total += ComboUserControl.currentComboProduct.Amount;
+            ComboUserControl.currentCombo.Total += (ComboUserControl.currentComboProduct.Amount*90/100);
             Combo_Product combo_Product = ComboUserControl.currentComboProduct;
             comboProductService.Update(combo_Product);
             comboService.Update(ComboUserControl.currentCombo);

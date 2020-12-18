@@ -65,7 +65,7 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
                 combo_Product.UnitPrice = currentProduct.Price;
                 combo_Product.Amount =  (double)combo_Product.Quantity * combo_Product.UnitPrice;
                 comboProductService.Add(combo_Product);
-                ComboUserControl.currentCombo.Total += combo_Product.Amount;
+                ComboUserControl.currentCombo.Total += (combo_Product.Amount*90/100);
                 comboService.Update(ComboUserControl.currentCombo);
                 MessageBox.Show("Thêm sản phẩm vào combo thành công!");
             }
