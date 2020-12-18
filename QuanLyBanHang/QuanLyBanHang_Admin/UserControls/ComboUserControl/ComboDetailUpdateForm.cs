@@ -34,14 +34,16 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
         {
             int quantity = Int32.Parse(txtQuantity.Text);
             int stock = Int32.Parse(txtStock.Text);
+            if (!InputChecker.isNumber(txtQuantity.Text) && quantity <= 0)
+            {
+                MessageBox.Show("Số lượng sản phẩm không hợp lệ.");
+                txtQuantity.Focus();
+                return;
+            }
             if (quantity>stock)
             {
                 MessageBox.Show("Số lượng sản phẩm phải bé hơn số lượng tồn!");
-                return;
-            }
-            if (quantity<=0)
-            {
-                MessageBox.Show("Số lượng sản phẩm phải lớn hơn 0!");
+                txtQuantity.Focus();
                 return;
             }
             ComboUserControl.currentCombo.Total -= ComboUserControl.currentComboProduct.Amount;

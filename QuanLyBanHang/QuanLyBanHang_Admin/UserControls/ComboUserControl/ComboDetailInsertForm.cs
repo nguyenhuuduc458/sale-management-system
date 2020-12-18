@@ -41,7 +41,7 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
 
         private void btnInsert_Click(object sender, EventArgs e)
         {
-            if (ComboUserControl.currentCombo != null && currentProduct != null)
+            if (isValid() && ComboUserControl.currentCombo != null && currentProduct != null)
             {
                 Combo_Product combo_Product = new Combo_Product();
                 combo_Product.ComboId = ComboUserControl.currentCombo.Id;
@@ -69,23 +69,31 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
                 comboService.Update(ComboUserControl.currentCombo);
                 MessageBox.Show("Thêm sản phẩm vào combo thành công!");
             }
-            else
-            {
-                //if (ComboUserControl.currentCombo==null)
-                //{
-                //    MessageBox.Show("Combo Null!!");
-                //}
-                //if (currentProduct == null)
-                //{
-                //    MessageBox.Show("Product Null!");
-                //}
-                MessageBox.Show("Vui lòng chọn sản phẩm và combo cần thêm!");
-            }
         }
 
         private void dtgComboList_CurrentCellChanged(object sender, EventArgs e)
         {
             currentProduct = bdsProduct.Current as Product;
+        }
+
+        private bool isValid()
+        {
+            string quantity = txtQuantity.Text;
+
+            if (InputChecker.isEmpty(quantity))
+            {
+                MessageBox.Show("Vui lòng nhập số lượng cần thêm.");
+                txtQuantity.Focus();
+                return false;
+            }
+            else if (!InputChecker.isNumber(quantity) || Int32.Parse(quantity) < 0)
+            {
+                MessageBox.Show("Số lượng không hợp lệ.");
+                txtQuantity.Focus();
+                return false;
+            }
+
+            return true;
         }
     }
 }

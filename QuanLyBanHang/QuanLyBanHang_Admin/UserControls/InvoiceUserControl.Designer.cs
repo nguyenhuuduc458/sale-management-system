@@ -337,7 +337,6 @@
         private System.Windows.Forms.Label lblSearchInvoice;
         private System.Windows.Forms.GroupBox invoiceDetailInfo;
         private System.Windows.Forms.BindingSource bdsInvoiceDetailModel;
-        private System.Windows.Forms.DataGridViewTextBoxColumn productIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridView dtgInvoiceDetail;
         private System.Windows.Forms.DataGridViewTextBoxColumn invoiceIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn ProductName;
