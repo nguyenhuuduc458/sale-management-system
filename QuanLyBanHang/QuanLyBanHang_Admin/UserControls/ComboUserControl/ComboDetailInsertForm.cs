@@ -63,8 +63,7 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
                     return;
                 }
                 combo_Product.UnitPrice = currentProduct.Price;
-                combo_Product.Amount =  (Double)combo_Product.Quantity * combo_Product.UnitPrice;
-                MessageBox.Show(combo_Product.Amount.ToString());
+                combo_Product.Amount =  (double)combo_Product.Quantity * combo_Product.UnitPrice;
                 comboProductService.Add(combo_Product);
                 ComboUserControl.currentCombo.Total += combo_Product.Amount;
                 comboService.Update(ComboUserControl.currentCombo);

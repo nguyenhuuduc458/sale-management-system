@@ -31,13 +31,17 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
         }
         public void loadData()
         {
+            //MessageBox.Show("DATA LOAD!");
             bdsCombo.DataSource = comboService.getAllCombo(null);
             if (currentCombo != null)
             {
+                MessageBox.Show("DATA LOAD!");
+                bdsComboProductModel.DataSource = comboProductService.getAllModelByComboId(currentCombo.Id);
                 txtTotal.Text = comboProductService.getTotalAmountByComboId(currentCombo.Id).ToString();
             }
             else
             {
+                bdsComboProductModel.DataSource = null;
                 txtTotal.Text = "";
             }
         }
@@ -143,7 +147,19 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-
+            if (currentCombo!=null)
+            {
+                Combo combo = currentCombo;
+                combo.ComboName = txtComboName.Text;
+                combo.C_Image = txtComboImage.Text;
+                comboService.Update(combo);
+                loadData();
+                MessageBox.Show("Sửa đổi thành công!");
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn combo cần sửa!");
+            }
         }
 
         private void dtgComboProduct_CurrentCellChanged(object sender, EventArgs e)
