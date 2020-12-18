@@ -41,6 +41,7 @@ namespace QuanLyBanHang_Admin.UserControls
             if (listInvoiceOrigin != null)
             {
                 int invoiceid = listInvoiceOrigin.FirstOrDefault().Id;
+                if(invoiceid != 0)
                 //load invoicedetail_product by invoiceid
                 bdsInvoiceDetailModel.DataSource = invoiceService.getInvoiceDetailProductModelsByInvoiceId(invoiceid);
             }
@@ -89,7 +90,6 @@ namespace QuanLyBanHang_Admin.UserControls
 
                 //load txt status
                 cbStatus.Text = invoiceService.GetInvoiceById(invoiceId).C_Status;
-
             }
             else
             {

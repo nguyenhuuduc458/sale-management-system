@@ -20,6 +20,7 @@ namespace QuanLyBanHang_Admin.UserControls
         }
 
         private StockLogService stockLogService = new StockLogService();
+        private ProductService productService = new ProductService();
         private List<Product> listProductOrigin = new List<Product>();
         private List<Product> listForSearch = new List<Product>();
 
@@ -81,17 +82,26 @@ namespace QuanLyBanHang_Admin.UserControls
 
         private void btnWriteStockLog_Click(object sender, EventArgs e)
         {
-            //for all product
+            foreach(Product p in listProductOrigin)
             {
-                //if(checkQuantityByProductIdAndDate())
+                StockLog s = new StockLog();
+                s.C_TimeStamp = DateTime.Now;
+                s.ProductId = p.Id;
+                s.Stock = p.Stock;
+                int idLog = stockLogService.getIdByProductIdAndDate(s.C_TimeStamp, s.ProductId);
+                //chưa có log
+                if (idLog == 0)
                 {
-                    //update
+                    stockLogService.AddStockLog(s);
                 }
-                //else
+                else
                 {
-                    //add
+                    s.Id = idLog;
+                    stockLogService.UpdateStockLog(s);
                 }
             }
+            MessageBox.Show("Cập nhật hàng tồn thành công");
+
             //
         }
     }
