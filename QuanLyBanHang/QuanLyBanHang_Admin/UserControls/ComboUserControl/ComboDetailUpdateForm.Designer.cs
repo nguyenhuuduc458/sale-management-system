@@ -52,22 +52,22 @@
             this.productInfo.Controls.Add(this.txtProductName);
             this.productInfo.Controls.Add(this.lblProductName);
             this.productInfo.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.productInfo.Location = new System.Drawing.Point(9, 9);
-            this.productInfo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.productInfo.Location = new System.Drawing.Point(12, 11);
+            this.productInfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.productInfo.Name = "productInfo";
-            this.productInfo.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.productInfo.Size = new System.Drawing.Size(408, 249);
+            this.productInfo.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.productInfo.Size = new System.Drawing.Size(544, 306);
             this.productInfo.TabIndex = 24;
             this.productInfo.TabStop = false;
-            this.productInfo.Text = "Danh sách sản phẩm";
+            this.productInfo.Text = "Thông tin sản phẩm";
             // 
             // btnUpdate
             // 
             this.btnUpdate.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnUpdate.Location = new System.Drawing.Point(170, 203);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnUpdate.Location = new System.Drawing.Point(227, 250);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(74, 27);
+            this.btnUpdate.Size = new System.Drawing.Size(99, 33);
             this.btnUpdate.TabIndex = 17;
             this.btnUpdate.Text = "Thay đổi";
             this.btnUpdate.UseVisualStyleBackColor = true;
@@ -76,21 +76,20 @@
             // txtStock
             // 
             this.txtStock.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtStock.Location = new System.Drawing.Point(158, 115);
-            this.txtStock.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtStock.Location = new System.Drawing.Point(211, 142);
+            this.txtStock.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtStock.Name = "txtStock";
             this.txtStock.ReadOnly = true;
-            this.txtStock.Size = new System.Drawing.Size(87, 27);
+            this.txtStock.Size = new System.Drawing.Size(115, 31);
             this.txtStock.TabIndex = 8;
             this.txtStock.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // lblStock
             // 
             this.lblStock.AutoSize = true;
-            this.lblStock.Location = new System.Drawing.Point(45, 118);
-            this.lblStock.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblStock.Location = new System.Drawing.Point(60, 145);
             this.lblStock.Name = "lblStock";
-            this.lblStock.Size = new System.Drawing.Size(103, 20);
+            this.lblStock.Size = new System.Drawing.Size(135, 25);
             this.lblStock.TabIndex = 9;
             this.lblStock.Text = "Số lượng tồn:";
             this.lblStock.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -99,10 +98,9 @@
             // 
             this.lblDefaultQuantity.AutoSize = true;
             this.lblDefaultQuantity.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDefaultQuantity.Location = new System.Drawing.Point(249, 154);
-            this.lblDefaultQuantity.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblDefaultQuantity.Location = new System.Drawing.Point(332, 190);
             this.lblDefaultQuantity.Name = "lblDefaultQuantity";
-            this.lblDefaultQuantity.Size = new System.Drawing.Size(103, 19);
+            this.lblDefaultQuantity.Size = new System.Drawing.Size(120, 23);
             this.lblDefaultQuantity.TabIndex = 7;
             this.lblDefaultQuantity.Text = "(mặc định là 1)";
             this.lblDefaultQuantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -110,10 +108,10 @@
             // txtQuantity
             // 
             this.txtQuantity.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtQuantity.Location = new System.Drawing.Point(158, 152);
-            this.txtQuantity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtQuantity.Location = new System.Drawing.Point(211, 187);
+            this.txtQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtQuantity.Name = "txtQuantity";
-            this.txtQuantity.Size = new System.Drawing.Size(87, 27);
+            this.txtQuantity.Size = new System.Drawing.Size(115, 31);
             this.txtQuantity.TabIndex = 5;
             this.txtQuantity.Text = "1";
             this.txtQuantity.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
@@ -121,10 +119,9 @@
             // lblQuantity
             // 
             this.lblQuantity.AutoSize = true;
-            this.lblQuantity.Location = new System.Drawing.Point(4, 154);
-            this.lblQuantity.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblQuantity.Location = new System.Drawing.Point(5, 190);
             this.lblQuantity.Name = "lblQuantity";
-            this.lblQuantity.Size = new System.Drawing.Size(147, 20);
+            this.lblQuantity.Size = new System.Drawing.Size(189, 25);
             this.lblQuantity.TabIndex = 6;
             this.lblQuantity.Text = "Số lượng sản phẩm:";
             this.lblQuantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -132,35 +129,34 @@
             // txtProductName
             // 
             this.txtProductName.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtProductName.Location = new System.Drawing.Point(158, 34);
-            this.txtProductName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtProductName.Location = new System.Drawing.Point(211, 42);
+            this.txtProductName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtProductName.Multiline = true;
             this.txtProductName.Name = "txtProductName";
             this.txtProductName.ReadOnly = true;
-            this.txtProductName.Size = new System.Drawing.Size(234, 71);
+            this.txtProductName.Size = new System.Drawing.Size(311, 86);
             this.txtProductName.TabIndex = 3;
             // 
             // lblProductName
             // 
             this.lblProductName.AutoSize = true;
-            this.lblProductName.Location = new System.Drawing.Point(43, 34);
-            this.lblProductName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblProductName.Location = new System.Drawing.Point(57, 42);
             this.lblProductName.Name = "lblProductName";
-            this.lblProductName.Size = new System.Drawing.Size(110, 20);
+            this.lblProductName.Size = new System.Drawing.Size(138, 25);
             this.lblProductName.TabIndex = 4;
             this.lblProductName.Text = "Tên sản phẩm:";
             this.lblProductName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // ComboDetailUpdateForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(426, 263);
+            this.ClientSize = new System.Drawing.Size(568, 324);
             this.Controls.Add(this.productInfo);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "ComboDetailUpdateForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "ComboDetailUpdateForm";
+            this.Text = "Thay đổi số lượng sản phẩm";
             this.Load += new System.EventHandler(this.ComboDetailUpdateForm_Load);
             this.productInfo.ResumeLayout(false);
             this.productInfo.PerformLayout();
