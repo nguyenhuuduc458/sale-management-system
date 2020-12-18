@@ -112,7 +112,7 @@ namespace QuanLyBanHang_Admin.UserControls
         private void btnInsertProduct_Click(object sender, EventArgs e)
         {
             Product product = new Product();
-            if (isValid()) //check input is valid
+            if (isValidProduct()) //check input is valid
             {
                 //MessageBox.Show(cbProductType.SelectedValue.ToString());
                 product.ProductTypeId = Int32.Parse(cbProductType.SelectedValue.ToString());
@@ -126,16 +126,12 @@ namespace QuanLyBanHang_Admin.UserControls
                 loadData();
                 UpdateStockLog(product);
             }
-            else
-            {
-                MessageBox.Show("Giá trị chưa hợp lệ.");
-            }
         }
 
         private void btnUpdateProduct_Click(object sender, EventArgs e)
         {
             Product product = bdsProductModel.Current as Product;
-            if (product != null)
+            if (isValidProduct())
             {
                 product.ProductTypeId = Int32.Parse(cbProductType.SelectedValue.ToString());
                 product.ProductName = txtProductName.Text;
@@ -148,10 +144,16 @@ namespace QuanLyBanHang_Admin.UserControls
                 loadData();
                 UpdateStockLog(product);
             }
-            else
-            {
-                MessageBox.Show("Bạn chưa chọn cột sản phẩm.");
-            }
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            txtProductName.ResetText();
+            txtProductDescription.ResetText();
+            txtProductImage.ResetText();
+            txtProductPrice.ResetText();
+            txtProductStock.ResetText();
+            txtProductName.Focus();
         }
         #endregion
 
@@ -179,32 +181,24 @@ namespace QuanLyBanHang_Admin.UserControls
         private void btnInsertProductType_Click(object sender, EventArgs e)
         {
             ProductType productType = new ProductType();
-            if (!txtProductTypeName.Equals("") && txtProductTypeName != null)
+            if (isValidProductType())
             {
                 productType.ProductTypeName = txtProductTypeName.Text;
                 productTypeService.Add(productType);
                 MessageBox.Show("Thêm loại sản phẩm thành công.");
                 loadData();
             }
-            else
-            {
-                MessageBox.Show("Bạn chưa nhập tên loại sản phẩm.");
-            }
         }
 
         private void btnUpdateProductType_Click(object sender, EventArgs e)
         {
             ProductType productType = bdsProductType.Current as ProductType;
-            if (productType != null)
+            if (isValidProductType())
             {
                 productType.ProductTypeName = txtProductTypeName.Text;
                 productTypeService.Update(productType);
                 MessageBox.Show("Sửa đổi loại sản phẩm thành công.");
                 loadData();
-            }
-            else
-            {
-                MessageBox.Show("Bạn chưa chọn cột loại sản phẩm.");
             }
         }
         #endregion
@@ -220,11 +214,48 @@ namespace QuanLyBanHang_Admin.UserControls
             txtProductStock.Text = "";
         }
 
-        private bool isValid()
+        private bool isValidProduct()
         {
+            string productName = txtProductName.Text;
+            string productDescription = txtProductDescription.Text;
+            string productImage = txtProductImage.Text;
+            string productPrice = txtProductPrice.Text;
+            string productStock = txtProductStock.Text;
+
+            if (InputChecker.isEmpty(productName) || InputChecker.isEmpty(productDescription) || InputChecker.isEmpty(productImage)
+                || InputChecker.isEmpty(productPrice) || InputChecker.isEmpty(productStock))
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ thông tin.");
+                return false;
+            }
+            else if (!InputChecker.isMoney(productPrice))
+            {
+                MessageBox.Show("Giá sản phẩm không hợp lệ.");
+                txtProductPrice.Focus();
+                return false;
+            }
+            else if (!InputChecker.isNumber(productStock) || Int32.Parse(productStock) < 0)
+            {
+                MessageBox.Show("Số lượng tồn của sản phẩm không hợp lệ.");
+                txtProductStock.Focus();
+                return false;
+            }
             return true;
         }
 
+        private bool isValidProductType()
+        {
+            string productTypeName = txtProductTypeName.Text;
+            
+            if (InputChecker.isEmpty(productTypeName))
+            {
+                MessageBox.Show("Vui lòng nhập tên loại sản phẩm.");
+                txtProductTypeName.Focus();
+                return false;
+            }
+
+            return true;
+        }
         #endregion
     }
 }

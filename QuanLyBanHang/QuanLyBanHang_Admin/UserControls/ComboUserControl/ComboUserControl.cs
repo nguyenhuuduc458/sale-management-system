@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -80,13 +80,13 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
             combo.ComboName = txtComboName.Text;
             combo.C_Image = txtComboImage.Text;
             combo.Total = 0;
-            if (comboService.getAllCombo(txtComboName.Text) != null)
+            if (isValid())
             {
                 comboService.Add(combo);
                 MessageBox.Show("Thêm combo thành công!");
                 loadData();
             }
-            else
+            else if (comboService.getAllCombo(txtComboName.Text) == null)
             {
                 MessageBox.Show("Tên combo đã bị trùng, vui lòng kiểm tra lại!");
             }
@@ -94,7 +94,7 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            if (currentCombo!=null)
+            if (isValid())
             {
                 Combo combo = currentCombo;
                 combo.ComboName = txtComboName.Text;
@@ -102,10 +102,6 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
                 comboService.Update(combo);
                 loadData();
                 MessageBox.Show("Sửa đổi thành công!");
-            }
-            else
-            {
-                MessageBox.Show("Vui lòng chọn combo cần sửa!");
             }
         }
 
@@ -174,6 +170,22 @@ namespace QuanLyBanHang_Admin.UserControls.ComboUserControl
             ComboDetailUpdateForm form = new ComboDetailUpdateForm();
             form.FormClosed += form_FormClosed;
             form.Show();
+        }
+        #endregion
+
+        #region CUSTOM FUNCTIONS
+        private bool isValid()
+        {
+            string comboName = txtComboName.Text;
+
+            if (InputChecker.isEmpty(comboName))
+            {
+                MessageBox.Show("Vui lòng tên combo.");
+                txtComboName.Focus();
+                return false;
+            }
+
+            return true;
         }
 
         private void form_FormClosed(object sender, FormClosedEventArgs e)
