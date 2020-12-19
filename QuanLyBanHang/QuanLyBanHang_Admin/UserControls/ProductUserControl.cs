@@ -110,7 +110,6 @@ namespace QuanLyBanHang_Admin.UserControls
                 product.C_Image = txtProductImage.Text;
                 product.Price = Double.Parse(txtProductPrice.Text);
                 product.Stock = Int32.Parse(txtProductStock.Text);
-                productService.Add(product);
 
                 // save image to folder
                 string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
@@ -122,9 +121,9 @@ namespace QuanLyBanHang_Admin.UserControls
                 
                 //MessageBox.Show(fileSavePath);
 
-                if (!File.Exists(Path.GetFullPath(fileSavePath)))
+                if (!File.Exists((fileSavePath)))
                     File.Copy(openFileDialog.FileName, Path.GetFullPath(fileSavePath), true);
-
+                productService.Add(product);
                 MessageBox.Show("Thêm sản phẩm thành công.");
                 loadData();
                 UpdateStockLog(product);
@@ -142,6 +141,20 @@ namespace QuanLyBanHang_Admin.UserControls
                 product.C_Image = txtProductImage.Text;
                 product.Price = Double.Parse(txtProductPrice.Text);
                 product.Stock = Int32.Parse(txtProductStock.Text);
+
+                // save image to folder
+                string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+                string saveDirectory = Path.Combine(baseDirectory, "..\\..\\..\\QuanLyBanHang_Client\\Content\\img");
+                //string path = Path.GetFullPath(saveDirectory);
+
+                string fileName = Path.GetFileName(openFileDialog.FileName);
+                string fileSavePath = Path.Combine(saveDirectory, fileName);
+
+                //MessageBox.Show(fileSavePath);
+
+                if (!File.Exists((fileSavePath)))
+                    File.Copy(openFileDialog.FileName, Path.GetFullPath(fileSavePath), true);
+
                 productService.Update(product);
                 MessageBox.Show("Sửa đổi sản phẩm thành công.");
                 loadData();
