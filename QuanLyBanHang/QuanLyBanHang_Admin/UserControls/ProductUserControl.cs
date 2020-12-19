@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using Service;
 using Repository.Models;
 using System.Drawing.Imaging;
+using System.IO;
 
 namespace QuanLyBanHang_Admin.UserControls
 {
@@ -49,27 +50,14 @@ namespace QuanLyBanHang_Admin.UserControls
             // which type image format you want to upload in database
             openFileDialog.Filter = "Image Only(*.jpg; *.jpeg; *.gif; *.bmp; *.png)|*.jpg; *.jpeg; *.gif; *.bmp; *.png";
 
-            // FilterIndex property represents the index of the filter currently selected in the file dialog box.
-            openFileDialog.FilterIndex = 1;
-
-            try
+            if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
             {
-                if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                {
-                    if (openFileDialog.CheckFileExists)
-                    {
-                        string path = System.IO.Path.GetFullPath(openFileDialog.FileName);
-                        string filename = System.IO.Path.GetFileName(openFileDialog.FileName);
-                        txtProductImage.Text = filename;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                // it will give if file is already exits..
-                MessageBox.Show(ex.Message);
+                string path = Path.GetFullPath(openFileDialog.FileName);
+                string fileName = Path.GetFileName(openFileDialog.FileName);
+                txtProductImage.Text = fileName;
             }
         }
+
         private void txtSearchProduct_TextChanged(object sender, EventArgs e)
         {
             bdsProductModel.DataSource = productService.getAllProductModel(txtSearchProduct.Text);
@@ -109,6 +97,7 @@ namespace QuanLyBanHang_Admin.UserControls
                 stockLogService.UpdateStockLog(s);
             }
         }
+
         private void btnInsertProduct_Click(object sender, EventArgs e)
         {
             Product product = new Product();
@@ -122,6 +111,20 @@ namespace QuanLyBanHang_Admin.UserControls
                 product.Price = Double.Parse(txtProductPrice.Text);
                 product.Stock = Int32.Parse(txtProductStock.Text);
                 productService.Add(product);
+
+                // save image to folder
+                string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+                string saveDirectory = Path.Combine(baseDirectory, "..\\..\\..\\QuanLyBanHang_Client\\Content\\img");
+                //string path = Path.GetFullPath(saveDirectory);
+
+                string fileName = Path.GetFileName(openFileDialog.FileName);
+                string fileSavePath = Path.Combine(saveDirectory, fileName);
+                
+                //MessageBox.Show(fileSavePath);
+
+                if (!File.Exists(Path.GetFullPath(fileSavePath)))
+                    File.Copy(openFileDialog.FileName, Path.GetFullPath(fileSavePath), true);
+
                 MessageBox.Show("Thêm sản phẩm thành công.");
                 loadData();
                 UpdateStockLog(product);
